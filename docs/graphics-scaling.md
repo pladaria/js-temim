@@ -28,3 +28,9 @@ partially transparent images. See its
 
 Unknown saved algorithm IDs fall back to the configured default. A saved `original` choice remains
 valid and continues to disable filtering.
+
+The speaker-wave exception first assembles all visible wave frames at their original coordinates
+into a single 48×28 image. That complete image is scaled once, then its already-scaled upper half is
+reflected vertically to replace the lower half. Both the native group and the derived images are
+cached per volume level. The source assets and other controls stay unchanged; choosing original
+pixels draws the native group without mirroring.

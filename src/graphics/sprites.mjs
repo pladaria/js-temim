@@ -10,6 +10,7 @@ export class SpriteRenderer {
         this.context = context;
         this.resources = resources;
         this.rasters = new RasterCache(scalingAlgorithm);
+        this.mirroredImages = new WeakMap();
         this.ropeLengths = new RopeLengths((part) => this.attachmentOrigin(part));
     }
 
@@ -49,6 +50,26 @@ export class SpriteRenderer {
         context.drawImage(this.rasters.frame(shape, frameIndex), 0, 0, width, height);
         context.restore();
         return true;
+    }
+
+    // Speaker-wave exception: copy the already-filtered upper contour into the lower half.
+    mirrorUpperHalf(source) {
+        let image = this.mirroredImages.get(source);
+        if (!image) {
+            image = document.createElement('canvas');
+            image.width = source.width;
+            image.height = source.height;
+            const context = image.getContext('2d');
+            context.imageSmoothingEnabled = false;
+            const upper = Math.ceil(source.height / 2);
+            const lower = Math.floor(source.height / 2);
+            context.drawImage(source, 0, 0, source.width, upper, 0, 0, source.width, upper);
+            context.translate(0, source.height);
+            context.scale(1, -1);
+            context.drawImage(source, 0, 0, source.width, lower, 0, 0, source.width, lower);
+            this.mirroredImages.set(source, image);
+        }
+        return image;
     }
 
     image(source, x, y) {

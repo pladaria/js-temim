@@ -43,6 +43,7 @@ export class InterfaceRenderer {
         this.regions = [];
         this.cursorImages = new Map();
         this.panelLabels = new Map();
+        this.waveImages = new Map();
         this.paragraphLayouts = new Map();
     }
 
@@ -435,6 +436,44 @@ export class InterfaceRenderer {
         });
     }
 
+    speakerWaves(volume) {
+        if (!volume) return;
+        let source = this.waveImages.get(volume);
+        if (!source) {
+            source = document.createElement('canvas');
+            source.width = 48;
+            source.height = 28;
+            const context = source.getContext('2d');
+            context.imageSmoothingEnabled = false;
+            const shape = this.sprites.resources.shape(ASSET.PANEL);
+            const atlas = this.sprites.surface(shape);
+            const positions = [133, 136, 142, 148, 155, 163];
+            // 1058:1308: assemble all visible waves in their original order and coordinates.
+            for (let index = 1; index <= volume; index++) {
+                const frame = shape.frames[20 + index];
+                context.drawImage(
+                    atlas,
+                    frame.x,
+                    frame.y,
+                    frame.width,
+                    frame.height,
+                    positions[index - 1] - 132,
+                    10 - (index - 1) * 2,
+                    frame.width,
+                    frame.height,
+                );
+            }
+            this.waveImages.set(volume, source);
+        }
+        // Scale the complete native wave group first; mirror only that scaled result.
+        const scaled = this.sprites.rasters.get(source);
+        const image =
+            this.sprites.rasters.algorithm === 'original'
+                ? scaled
+                : this.sprites.mirrorUpperHalf(scaled);
+        this.context.drawImage(image, 132, 95, 48, 28);
+    }
+
     // 1058:0bc8/0dd0/0d30 and 1058:10c7..14a2.
     controlPanel(app) {
         const puzzle = app.world.puzzle;
@@ -481,10 +520,7 @@ export class InterfaceRenderer {
         this.image(app.pressedAction === 'volume-down' ? 40 : 39, 88, 111);
         this.image(20, 110, 96);
         const volume = app.save.data.preferences.volume ?? 4;
-        const positions = [133, 136, 142, 148, 155, 163];
-        for (let index = 1; index <= volume; index++) {
-            this.image(20 + index, positions[index - 1], 105 - (index - 1) * 2);
-        }
+        this.speakerWaves(volume);
         this.image(7, 65, 200);
         this.image(9, 61, 229);
         this.image(6, 61 + Math.trunc((puzzle.gravity * 160) / 512), 224);

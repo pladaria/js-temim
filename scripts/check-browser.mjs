@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { checkUpscaling } from '../test/browser-upscaling.mjs';
+import { checkSpeakerWaves } from '../test/browser-speaker-waves.mjs';
 import { checkGraphics } from '../test/browser-graphics.mjs';
 import { checkPhysics } from '../test/browser-physics.mjs';
 import { checkButtons } from '../test/browser-buttons.mjs';
@@ -142,6 +143,7 @@ try {
     assert.equal(await evaluate('temim.screen'), 'control-panel');
     const panelImage = await screenshot('control-panel');
     const upscaling = await evaluate(`(${checkUpscaling.toString()})(temim)`);
+    const speakerWaves = await evaluate(`(${checkSpeakerWaves.toString()})(temim)`);
     const graphics = await evaluate(`(${checkGraphics.toString()})(temim)`);
     // Pressed-control pixel assertions compare the unfiltered original resources.
     await evaluate("temim.setScalingAlgorithm('original')");
@@ -402,6 +404,7 @@ try {
                 logicalCanvas,
                 backingCanvas,
                 graphics,
+                speakerWaves,
                 upscaling,
                 buttons,
                 puzzleList,
