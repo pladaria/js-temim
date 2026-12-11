@@ -37,3 +37,16 @@ test('original paragraph capacity reserves a line and stops at the seven-line he
         y: 3,
     });
 });
+
+test('Chinese and Japanese descriptions wrap at word boundaries without spaces', () => {
+    for (const [locale, text] of [
+        ['zh-Hans', '让篮球穿过篮筐。'],
+        ['zh-Hant', '讓籃球穿過籃框。'],
+        ['ja', 'バスケットボールをゴールに通してください。'],
+    ]) {
+        const layout = layoutParagraph(text, 60, 100, 10, (value) => [...value].length * 5, locale);
+        assert.ok(layout.lines.length > 1 || text.length < 12);
+        assert.equal(layout.lines.join(''), text);
+        assert.ok(layout.lines.every((line) => !/^[、。，．！？）」』】]/.test(line)));
+    }
+});

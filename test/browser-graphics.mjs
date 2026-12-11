@@ -37,6 +37,50 @@ export async function checkGraphics(app) {
             }
         }
     }
+    // Compare opaque control pixels with the shipped atlas at the original 1058 coordinates.
+    const panel = app.resources.shape(74);
+    const atlas = one.ui.sprites.surface(panel).getContext('2d');
+    const verifyControl = (target, pixels, frame, x, y) => {
+        const bounds = panel.frames[frame];
+        const expected = atlas.getImageData(bounds.x, bounds.y, bounds.width, bounds.height).data;
+        for (let py = 0; py < bounds.height; py++) {
+            for (let px = 0; px < bounds.width; px++) {
+                const sourcePixel = (py * bounds.width + px) * 4;
+                if (expected[sourcePixel + 3] !== 255) continue;
+                const actualPixel = ((y + py) * target.canvas.width + x + px) * 4;
+                for (let channel = 0; channel < 4; channel++) {
+                    check(
+                        pixels[actualPixel + channel] === expected[sourcePixel + channel],
+                        `Original control sprite ${frame} must align at ${x},${y}`,
+                    );
+                }
+            }
+        }
+    };
+    for (const [volume, pressedAction, resetPressed] of [
+        [0, null, null],
+        [4, 'volume-up', null],
+        [6, 'volume-down', true],
+    ]) {
+        const target = surface(1);
+        target.ui.controlPanel({
+            ...app,
+            pressedAction,
+            save: { data: { preferences: { volume } } },
+        });
+        const pixels = pixelData(target);
+        verifyControl(target, pixels, pressedAction === 'volume-up' ? 38 : 37, 88, 93);
+        verifyControl(target, pixels, pressedAction === 'volume-down' ? 40 : 39, 88, 111);
+        const bomb = surface(1);
+        bomb.ui.controlPanel({ ...app, pressedAction: resetPressed ? 'confirm-reset' : null });
+        verifyControl(bomb, pixelData(bomb), resetPressed ? 32 : 31, 188, 92);
+        // The outermost sound wave is unobscured by the inner waves.
+        if (volume) {
+            const rightWave =
+                volume === 4 ? { frame: 24, x: 148, y: 99 } : { frame: 26, x: 163, y: 95 };
+            verifyControl(target, pixels, rightWave.frame, rightWave.x, rightWave.y);
+        }
+    }
     const text = surface(2, 100, 50);
     text.ui.text('HAMBURGER', 10, 20, { color: '#ffffff' });
     const ink = pixelData(text);

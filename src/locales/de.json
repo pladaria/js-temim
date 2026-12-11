@@ -1,0 +1,918 @@
+{
+    "interface": {
+        "newPassword": "Neues Passwort",
+        "clickToContinue": "(Klicken Sie auf die Schaltfläche, um fortzufahren)",
+        "replay": "WIEDERGABE",
+        "advance": "WEITER",
+        "replayTitle": "LÖSUNG WIEDERGEBEN",
+        "advanceQuestion": "Möchtest du zum nächsten Rätsel wechseln oder deine Lösung noch einmal ansehen?",
+        "solvedAllTitle": "ALLE RÄTSEL GELÖST",
+        "solvedAllMessage": "UNGLAUBLICH! Du hast alle Rätsel gelöst! Mit WEITER gelangst du in den freien Modus.",
+        "needPasswordTitle": "PASSWORT BENÖTIGT",
+        "needPassword": "Sie müssen das richtige Passwort eingeben, um dieses Rätsel auszuprobieren.",
+        "invalidScoreTitle": "UNGÜLTIGER PUNKTECODE",
+        "invalidScore": "Dieser Score-Code ist ungültig. Ihr Punktestand wird auf Null gesetzt.",
+        "continue": "WEITER",
+        "yes": "JA",
+        "no": "NEIN",
+        "quitTitle": "SPIEL BEENDEN",
+        "quitQuestion": "Möchten Sie das Spiel wirklich beenden?",
+        "restartTitle": "LEVEL NEU STARTEN",
+        "restartQuestion": "Möchten Sie wirklich alle Teile löschen und dieses Level neu starten?",
+        "freeform": "FREIER MODUS",
+        "freeformQuestion": "Möchten Sie wirklich in den Freiformmodus wechseln?",
+        "leaveFreeform": "FREIEN MODUS VERLASSEN",
+        "leaveFreeformQuestion": "Möchten Sie den Freiformmodus wirklich verlassen?",
+        "gravityTitle": "SCHWERKRAFT GESPERRT",
+        "gravityWarning": "Sie dürfen die Schwerkraft nur im Freiformmodus ändern.",
+        "pressureTitle": "LUFTDRUCK GESPERRT",
+        "pressureWarning": "Sie dürfen den Luftdruck nur im Freiformmodus ändern.",
+        "clearBinTitle": "TEILEVORRAT LEEREN",
+        "clearBinQuestion": "Möchten Sie den Teilebehälter wirklich leeren?",
+        "adjustBin": "TEILEVORRAT ANPASSEN",
+        "selectPuzzle": "RÄTSEL AUSWÄHLEN",
+        "password": "PASSWORT",
+        "descriptionPlaceholder": "(Klicken Sie hier, um eine Beschreibung einzugeben)",
+        "badPasswordTitle": "UNGÜLTIGES PASSWORT",
+        "badPassword": "Das ist kein gültiges Passwort.",
+        "about": "The Even More Incredible Machine\nVersion 1.02\n\nWindows-Version von Presage Dev.\nProgrammiert von Bruce von Kugelgen",
+        "puzzleTitle": "RÄTSEL {number}: {title}",
+        "puzzleCompleted": "RÄTSEL {number} GELÖST!",
+        "totalBonus": "Bonuspunkte gesamt: {points}",
+        "controlPanel": "Bedienfeld",
+        "gravity": "Schwerkraft",
+        "airPressure": "Luftdruck"
+    },
+    "menus": {
+        "groups": {
+            "file": "Datei",
+            "sound": "Ton",
+            "speed": "Geschwindigkeit",
+            "help": "Hilfe"
+        },
+        "commands": {
+            "newLevel": "Neues Level...",
+            "loadMachine": "Maschine laden...",
+            "saveMachine": "Maschine speichern...",
+            "exit": "Beenden",
+            "soundOn": "Ton an",
+            "musicOn": "Musik an",
+            "fasterRopeUpdate": "Seile schneller aktualisieren",
+            "help": "Hilfe",
+            "about": "Über TIM..."
+        }
+    },
+    "browser": {
+        "title": "The Even More Incredible Machine",
+        "language": "Sprache",
+        "gameMenu": "Spielmenü",
+        "gameCanvas": "Spiel The Even More Incredible Machine",
+        "canvasUnsupported": "Dieses Spiel erfordert einen Browser mit Canvas 2D-Unterstützung.",
+        "helpTopic": "Hilfethema",
+        "closeHelp": "Hilfe schließen"
+    },
+    "puzzles": {
+        "1": {
+            "title": "EINFÜHRUNG: DER BALL MUSS IN DEN KORB",
+            "objective": "Bringe den Basketball durch den Korb."
+        },
+        "2": {
+            "title": "TUTORIAL: SPIEGELBILDER",
+            "objective": "Legen Sie beide Bowlingkugeln in die Metallkörbe. Um dieses Rätsel zu lösen, müssen Sie den Käfig für Mäuse platzieren und umdrehen und dann den Antriebsriemen an das Förderband anschließen."
+        },
+        "3": {
+            "title": "TUTORIAL: BÄLGE UND BALLONS",
+            "objective": "Sie müssen alle Ballons platzen lassen."
+        },
+        "4": {
+            "title": "TUTORIAL: UMDREHEN, UMDREHEN, UMDREHEN",
+            "objective": "Ihr Ziel ist es, die Bowlingkugel vom unteren Bildschirmrand fallen zu lassen."
+        },
+        "5": {
+            "title": "TUTORIAL: AUSSTECHEN",
+            "objective": "Verwenden Sie die Boxhandschuhe, um den Baseball bis zu den Metallrohren zu schlagen."
+        },
+        "6": {
+            "title": "TUTORIAL: ÜBERSPRINGEN ZU MORT",
+            "objective": "Lass Mort die Maus in seinem Käfig rennen, indem du mit dem Basketball auf den Käfig schlägst."
+        },
+        "7": {
+            "title": "TUTORIAL: JACK SAGT: „HI BOB“",
+            "objective": "Lass den Springteufel das Goldfischglas von Bob dem Fisch zerbrechen."
+        },
+        "8": {
+            "title": "TUTORIAL: AN WINDMÜHLEN KIPPEN",
+            "objective": "Alles, was Sie tun müssen, ist, den Ballon platzen zu lassen. Beachten Sie, dass Sie die Windmühle umdrehen müssen, um auszuwählen, in welche Richtung sie sich dreht."
+        },
+        "9": {
+            "title": "TUTORIAL: ALLE EIMER SENKEN",
+            "objective": "Ihr Ziel ist es, alle drei Eimer abzusenken. Dazu müssen Sie beide Seile mit der Schere durchschneiden."
+        },
+        "10": {
+            "title": "TUTORIAL: BANG, BANG, BANG",
+            "objective": "Sie müssen alle drei Waffen abfeuern."
+        },
+        "11": {
+            "title": "TUTORIAL: WIE EIN HURRIKAN",
+            "objective": "Ihr Ziel ist es, alle Elektroventilatoren einzuschalten. Sie müssen den Lichtschalter umlegen, um die Steckdose mit Strom zu versorgen. Der Ausgangszustand aller Stecker ist ausgeschaltet."
+        },
+        "12": {
+            "title": "TUTORIAL: GENERATOREN UND MOTOREN",
+            "objective": "Lassen Sie den Tennisball in das Rohrloch fallen. Generatoren übernehmen Drehbewegungen und liefern Strom. Zum Betrieb muss der Elektromotor angeschlossen sein."
+        },
+        "13": {
+            "title": "TUTORIAL: DIE GÄDER IN BEWEGUNG SETZEN",
+            "objective": "Ihr Ziel ist es, alle Zahnräder auf dem Bildschirm zum Drehen zu bringen. Wenn Sie Licht auf das Solarpanel richten, wird der Netzstecker aktiviert."
+        },
+        "14": {
+            "title": "TUTORIAL: EINE SICHERUNG ANZÜNDEN",
+            "objective": "Ihr Ziel ist es, alle Kanonen abzufeuern. Sie müssen eine der Lupen umdrehen, damit das Licht richtig fokussiert wird."
+        },
+        "15": {
+            "title": "TUTORIAL: BOOM, BOOM, BANG",
+            "objective": "Alles was Sie tun müssen, ist die Kanone abzufeuern."
+        },
+        "16": {
+            "title": "TUTORIAL: BLASTOFF",
+            "objective": "Sie müssen die Kerze anzünden."
+        },
+        "17": {
+            "title": "TUTORIAL: EINIGE SPRENGEN",
+            "objective": "Ihr Ziel ist es, beide Dynamitzünder nach unten zu drücken und das Dynamit zu zünden. Stellen Sie sicher, dass Sie das gesamte Dynamit auf dem Spielfeld explodieren lassen."
+        },
+        "18": {
+            "title": "TUTORIAL: MORT DIE MAUS NACH HAUSE SCHICKEN",
+            "objective": "Bringen Sie Mort the Mouse sicher in den Mäusebau unten rechts auf dem Bildschirm. Ein zerbrochenes Goldfischglas wird Pokey, die Katze, anlocken."
+        },
+        "19": {
+            "title": "TUTORIAL: AFFENGESCHÄFT",
+            "objective": "Ihr Ziel ist es, beide Affen dazu zu bringen, Fahrrad zu fahren."
+        },
+        "20": {
+            "title": "TUTORIAL: DIE LÜCKE ÜBERBRÜCKEN",
+            "objective": "Der Basketball muss alle Lücken überwinden. Um dieses Rätsel zu lösen, müssen Sie zwei der Wippen mit einem Seil verbinden, das durch die Rollen verläuft. Sie müssen auch eine kleinere Steigung strecken, um eine der Lücken zu schließen."
+        },
+        "21": {
+            "title": "TUTORIAL: EINEN HÜGEL BEKLETTERN",
+            "objective": "Lass den Ball den Hügel hinaufklettern und Pokey, die Katze, von der Klippe stoßen. Um dieses Rätsel zu lösen, müssen Sie die Käfige für Mäuse so platzieren, dass der Ball darüber rollt."
+        },
+        "22": {
+            "title": "DREHEN, DREHEN, DREHEN... POP, POP, POP",
+            "objective": "3 beliebige der vier Ballons platzen lassen. Drehende Zahnräder lassen alle Ballons platzen, die mit ihnen in Kontakt kommen."
+        },
+        "23": {
+            "title": "TRICK-SHOOTING",
+            "objective": "Ihr Ziel ist es, dass die drei Baseballbälle, aber keiner der Tennisbälle, in den Behälter rechts gelangen."
+        },
+        "24": {
+            "title": "SPEICHERN SIE DIE BALLONS",
+            "objective": "Lass keinen der Ballons platzen."
+        },
+        "25": {
+            "title": "ZWEI BALLONS PLATZEN LASSEN",
+            "objective": "Zerplatzen Sie die beiden Luftballons ganz rechts."
+        },
+        "26": {
+            "title": "DEN BALL FALLEN LASSEN",
+            "objective": "Sie müssen die Bowlingkugel in die Höhle fallen lassen."
+        },
+        "27": {
+            "title": "LUFTBALLONS AUF DEM MOND PLATZEN LASSEN",
+            "objective": "Alle drei Ballons platzen lassen. Beachten Sie, dass Sie sich auf dem Mond befinden."
+        },
+        "28": {
+            "title": "EIN BASEBALL IN JEDEM TOPF",
+            "objective": "Ihr Ziel ist es, einen Baseball in jeden der Metallrohrbehälter zu legen."
+        },
+        "29": {
+            "title": "DIE SITUATION ABWÄGEN",
+            "objective": "Lass den Baseball vom unteren Bildschirmrand fallen."
+        },
+        "30": {
+            "title": "PLATZEN SIE ALLE BALLONS",
+            "objective": "Ihr Ziel ist es, beide Ballons platzen zu lassen."
+        },
+        "31": {
+            "title": "LEGEN SIE DIE BASKETBALLBÄLLE WEG",
+            "objective": "Legen Sie alle Basketbälle in den Holzbehälter auf der rechten Seite des Bildschirms."
+        },
+        "32": {
+            "title": "FÜNF SALUTSCHÜSSE",
+            "objective": "Ihr Ziel ist es, alle fünf Waffen abzufeuern."
+        },
+        "33": {
+            "title": "ABSCHIED VON BALLONS",
+            "objective": "Lass den Ballon platzen."
+        },
+        "34": {
+            "title": "POP GOES THE WEASEL",
+            "objective": "Sie müssen den Springteufel zum Springen bringen."
+        },
+        "35": {
+            "title": "WHEEEEEEE!",
+            "objective": "Legen Sie die Bowlingkugel in den Metallkorb."
+        },
+        "36": {
+            "title": "POKEY UND BOB SCHIESSEN ES AUS",
+            "objective": "Stoppen Sie die Schießerei zwischen Pokey the Cat und Bob the Fish. Sie müssen beide Waffen abfeuern lassen, aber Sie dürfen nicht zulassen, dass die Kugeln Bob oder Pokey treffen."
+        },
+        "37": {
+            "title": "MAUS IM HAUS",
+            "objective": "Schicken Sie Mort zu seinem Haus im unteren linken Teil des Bildschirms."
+        },
+        "38": {
+            "title": "INNERHALB DER WÄNDE",
+            "objective": "Sie müssen die Bowlingkugel innerhalb der Ziegelwände platzieren."
+        },
+        "39": {
+            "title": "FALLE POKEY DIE KATZE",
+            "objective": "Du musst Pokey, die Katze, im Käfig einsperren. Sie müssen auch dafür sorgen, dass die Kanonenkugel in den Eimer gelangt."
+        },
+        "40": {
+            "title": "INS LOCH GEHEN",
+            "objective": "Lass beide Basketbälle in das Ziegelloch fallen."
+        },
+        "41": {
+            "title": "HELF POKEY, NACH HAUSE ZU KOMMEN",
+            "objective": "Du musst Pokey der Katze helfen, den Weg nach Hause zum Haus in der unteren rechten Ecke des Bildschirms zu finden."
+        },
+        "42": {
+            "title": "FEUERRING",
+            "objective": "Lass das gesamte Dynamit explodieren."
+        },
+        "43": {
+            "title": "SENKEN SIE DEN EIMER",
+            "objective": "Ihr Ziel ist es, den Eimer so abzusenken, dass er auf der Mauer aufliegt."
+        },
+        "44": {
+            "title": "SPIELEN SIE EIN SET",
+            "objective": "Lassen Sie den Tennisball über das Netz fliegen."
+        },
+        "45": {
+            "title": "DU MUSST LÄCHELN",
+            "objective": "Ihr Ziel ist es, den Ballon platzen zu lassen."
+        },
+        "46": {
+            "title": "RETTE BOB DEN FISCH",
+            "objective": "Rette Bob den Fisch vor der Kanonenkugel, die sein Goldfischglas zerschmettert. Die Kanonenkugel muss vom unteren Bildschirmrand fallen."
+        },
+        "47": {
+            "title": "HOLEN SIE EINEN EIMER",
+            "objective": "Stellen Sie die beiden Eimer auf die Metallrohre unten am Sieb. Sie müssen einen Eimer auf jede Seite des Siebes stellen."
+        },
+        "48": {
+            "title": "ÜBEN SIE KELLY, DEN AFFEN",
+            "objective": "Kelly der Affe bekommt nicht genug Bewegung. Ihr Ziel ist es, sie dazu zu bringen, Fahrrad zu fahren."
+        },
+        "49": {
+            "title": "FÜHLE SICH EIN WENIG VERLASSEN",
+            "objective": "Sortiere alle Kugeln. Legen Sie die Baseballbälle in den linken Behälter und die Tennisbälle in den rechten Behälter."
+        },
+        "50": {
+            "title": "POP, POP, POP, POP, UND... POP",
+            "objective": "Sie müssen alle fünf Ballons platzen lassen."
+        },
+        "51": {
+            "title": "BOB'S SCHÜSSEL ERSETZEN",
+            "objective": "Bob möchte eine neue Schüssel. Zerbrich seine Schüssel, damit er Ersatz bekommt."
+        },
+        "52": {
+            "title": "FALLE MORT DIE MAUS",
+            "objective": "Ihr Ziel ist es, den Käfig auf Mort die Maus fallen zu lassen."
+        },
+        "53": {
+            "title": "ROTER ALARM!",
+            "objective": "Du musst alle Raketen abfeuern, bevor die Weltraumschurken den Planeten Erde angreifen!"
+        },
+        "54": {
+            "title": "FEUERWERK ENTZÜNDEN",
+            "objective": "Starte alle vier Raketen. Alle Raketen müssen über den oberen Bildschirmrand fliegen."
+        },
+        "55": {
+            "title": "SCHLAG DEN EIMER",
+            "objective": "Ihr Ziel ist es, den Boxhandschuh dazu zu bringen, in den Eimer zu schlagen."
+        },
+        "56": {
+            "title": "ALLES GUTE ZUM ZWEITEN GEBURTSTAG",
+            "objective": "Sie müssen beide Kerzen anzünden."
+        },
+        "57": {
+            "title": "LASSEN SIE MORT AUS DER BOX",
+            "objective": "Dein Ziel ist es, Mort von den Backsteinmauern zu befreien. Mort muss vom unteren Bildschirmrand fallen."
+        },
+        "58": {
+            "title": "ÜBEN SIE ALLE VIER MÄUSE",
+            "objective": "Ihr Ziel ist es, alle vier Mäuse gleichzeitig in ihren Käfigen laufen zu lassen."
+        },
+        "59": {
+            "title": "SENKEN SIE DEN... BOOM",
+            "objective": "Ihr Ziel ist es, eine Kanonenkugel in den Eimer und den Eimer in das Loch in der Mauer zu stecken."
+        },
+        "60": {
+            "title": "KATZAPULT",
+            "objective": "Hilf Pokey, sich seinen Freunden in Down Under anzuschließen."
+        },
+        "61": {
+            "title": "BRINGEN SIE MORT IN GEFÄNGNIS",
+            "objective": "Lassen Sie den Käfig auf Mort die Maus fallen."
+        },
+        "62": {
+            "title": "ENTFERNEN SIE DIE BALLONS",
+            "objective": "Sie müssen alle drei Ballons platzen lassen."
+        },
+        "63": {
+            "title": "STARTE ALLE RAKETEN",
+            "objective": "Starten Sie alle drei Raketen so, dass sie über den oberen Bildschirmrand fliegen."
+        },
+        "64": {
+            "title": "FEUERE DIE KANONE AB",
+            "objective": "Zünde die Kanone an und feuere sie auf jede erdenkliche Weise ab."
+        },
+        "65": {
+            "title": "ZERBRICH BOBS FISCHGLAS",
+            "objective": "Lass Bobs Goldfischglas auf jede erdenkliche Weise zerbrechen."
+        },
+        "66": {
+            "title": "SCHLAG ES",
+            "objective": "Sie müssen den Baseball von der kleinen Holzwand stoßen."
+        },
+        "67": {
+            "title": "ZEHN, NEUN, ACHT, ZÜNDSEQUENZ START...",
+            "objective": "Ihr Ziel ist es, die Rakete über den oberen Bildschirmrand fliegen zu lassen."
+        },
+        "68": {
+            "title": "MORT-FALLE",
+            "objective": "Falle Mort im Käfig."
+        },
+        "69": {
+            "title": "ETWAS LICHT INS DUNKEL BRINGEN",
+            "objective": "Schalten Sie alle Lichter im Haus ein."
+        },
+        "70": {
+            "title": "RETTE DIE BOB-MANNSCHAFT",
+            "objective": "Rette Bob den Fisch und alle seine Freunde. Achten Sie darauf, dass die Goldfischgläser nicht zerschlagen werden."
+        },
+        "71": {
+            "title": "DER HOLZSTIEL",
+            "objective": "Ihr Ziel ist es, alle Baseballbälle in den Holzschacht fallen zu lassen."
+        },
+        "72": {
+            "title": "EIN BRÖTCHEN NIEDERLEGEN",
+            "objective": "Legen Sie den Baseball in den Eimer."
+        },
+        "73": {
+            "title": "EIN PIRATENLEBEN FÜR MICH",
+            "objective": "Alles was Sie tun müssen, ist die Kanone abzufeuern."
+        },
+        "74": {
+            "title": "VERJAGT DIE MÄUSE",
+            "objective": "Ihr Ziel ist es, alle Mäuse vom unteren Bildschirmrand verschwinden zu lassen. Lassen Sie die Katze keine der Mäuse fressen."
+        },
+        "75": {
+            "title": "EXPLOSION",
+            "objective": "Lass das ganze Dynamit explodieren."
+        },
+        "76": {
+            "title": "BALLONS IN GEFAHR",
+            "objective": "Lassen Sie keinen der zunächst auf dem Bildschirm angezeigten Ballons platzen."
+        },
+        "77": {
+            "title": "DIE BÄLLE ZUSAMMENBRINGEN",
+            "objective": "Ihr Ziel ist es, die Bowlingkugel, den Basketball und die Kanonenkugel dort zusammenzubringen, wo sich der Ballon im unteren linken Teil des Bildschirms befindet. Möglicherweise müssen Sie den Ballon aus diesem Bereich entfernen, damit die Kugeln hineinpassen."
+        },
+        "78": {
+            "title": "KOSTENLOSER ARMER POKEY DIE KATZE",
+            "objective": "Sie müssen Pokey the Cat befreien, indem Sie den Käfig anheben, in dem er gefangen ist. Die Mäuse brauchen Bewegung, deshalb müssen Sie auch alle Mäuse in ihren Käfigen laufen lassen."
+        },
+        "79": {
+            "title": "LEGEN SIE DIE BÄLLE IN DIE KÖRBE",
+            "objective": "Legen Sie die Bowlingkugel in den höheren Korb und den Basketball in den kürzeren Korb."
+        },
+        "80": {
+            "title": "BASKETBALL AUF DEM MOND",
+            "objective": "Ihr Ziel ist es, den Basketball durch den Basketballkorb fliegen zu lassen."
+        },
+        "81": {
+            "title": "DIE MAUER EINREISSEN",
+            "objective": "Ihr Ziel ist es, die Kanonenkugel in den Eimer zu werfen."
+        },
+        "82": {
+            "title": "HÜPFEN, HÜPFEN, HÜPFEN, LOS GEHT’S MIT DEN BÄLLEN",
+            "objective": "Übertragen Sie den Basketball in den Metallkorb in der oberen linken Ecke des Bildschirms."
+        },
+        "83": {
+            "title": "ZÜNDE MEIN FEUER AN",
+            "objective": "Sie müssen alle Kerzen anzünden."
+        },
+        "84": {
+            "title": "ENTFERNEN DES MUSTERS",
+            "objective": "Sie müssen beide Kanonenkugeln in die Eimer legen und beide Eimer und das GESAMTE Seil müssen vom unteren Rand des Bildschirms fallen."
+        },
+        "85": {
+            "title": "SETZEN SIE DEN KÄFIG IN DAS LOCH",
+            "objective": "Sie müssen den Käfig in das Ziegelloch am unteren Rand des Bildschirms bringen."
+        },
+        "86": {
+            "title": "RETTE DEN TOD VOR DEN KATZEN",
+            "objective": "Ihr Ziel ist es, Mort die Maus sicher zu seinem Mäusebau im unteren rechten Teil des Bildschirms zu führen."
+        },
+        "87": {
+            "title": "AUF, AUF UND WEG",
+            "objective": "Ihr Ziel ist es, die Rakete zum Abheben zu bringen."
+        },
+        "88": {
+            "title": "TUTORIAL: BRING MEL NACH HAUSE",
+            "objective": "Führen Sie einen der vier „Mels“ ins Haus. (Beachten Sie, dass dieses Puzzle die Aktionen aller neuen Teile zeigt.)"
+        },
+        "89": {
+            "title": "HORROR-FLICK",
+            "objective": "Füttere jeden der vier Alligatoren."
+        },
+        "90": {
+            "title": "SPRINGENDER BALLON",
+            "objective": "Platzieren Sie den Ballon zwischen den beiden Stoßstangen."
+        },
+        "91": {
+            "title": "NEUES TENNIS",
+            "objective": "Legen Sie den Tennisball in den Eimer ganz links."
+        },
+        "92": {
+            "title": "WENN ES HART AUF HART KOMMT",
+            "objective": "Lass alle Kugeln vom unteren Bildschirmrand fallen."
+        },
+        "93": {
+            "title": "KATZENBOXEN",
+            "objective": "Punch Pokey Cat."
+        },
+        "94": {
+            "title": "EINE BESSERE MAUSEFALLE",
+            "objective": "Füttere Pokey Cat, indem du ihn Mort Mouse fangen lässt."
+        },
+        "95": {
+            "title": "AUF DEM WEG NACH HAUSE",
+            "objective": "Bring Mel und alle seine Freunde zum Haus."
+        },
+        "96": {
+            "title": "KANONKUGEL-CHOS",
+            "objective": "Lass eine der Kanonenkugeln vom Bildschirm fallen."
+        },
+        "97": {
+            "title": "MAUSTANZ",
+            "objective": "Halten Sie die Mäuse in Bewegung, aber lassen Sie sie nicht vom Bildschirm fallen."
+        },
+        "98": {
+            "title": "BALLON ZERSTÖRT",
+            "objective": "Lass den Ballon platzen."
+        },
+        "99": {
+            "title": "STOSS AUF",
+            "objective": "Schieße die Kanonenkugel aus dem verrohrten Bereich ab."
+        },
+        "100": {
+            "title": "ACHTBALL IN DER SCHÜSSEL",
+            "objective": "Zerstöre Bobs Goldfischglas."
+        },
+        "101": {
+            "title": "INFILTRATION",
+            "objective": "Hilf Pokey Cat, das Schloss zu zerstören."
+        },
+        "102": {
+            "title": "SCHIEBEN",
+            "objective": "Bring Mel zu sich nach Hause."
+        },
+        "103": {
+            "title": "OPFER",
+            "objective": "Rette mindestens 6 der Mäuse, indem du sie in ihren Mäusebau bringst."
+        },
+        "104": {
+            "title": "GUTER SCHUSS",
+            "objective": "Schieße die Kanonenkugel in den Eimer."
+        },
+        "105": {
+            "title": "MORGEN-AEROBIK",
+            "objective": "Üben Sie Mort Mouse aus, ohne die „Fish Squad“ zu stören."
+        },
+        "106": {
+            "title": "LASS DEN EIMER FALLEN",
+            "objective": "Lass den Eimer fallen."
+        },
+        "107": {
+            "title": "GEFÄNGNISPAUSE",
+            "objective": "Befreien Sie Pokey Cat, indem Sie den Käfig anheben."
+        },
+        "108": {
+            "title": "ANGRIFF BOB",
+            "objective": "Zerstöre Bobs Goldfischglas."
+        },
+        "109": {
+            "title": "EINE WINDMÜHLE DREHEN",
+            "objective": "Drehen Sie die Windmühlenflügel."
+        },
+        "110": {
+            "title": "BEFREIEN SIE DIE MÄUSE",
+            "objective": "Befreie die Mäuse aus dem Gefängnis. Sie müssen alle vom unteren Bildschirmrand fallen."
+        },
+        "111": {
+            "title": "PRÜFEN, FEUERN, POP",
+            "objective": "Starte die Rakete und schlage Bob Fish."
+        },
+        "112": {
+            "title": "ACHT BALL IN DER SEITENTASCHE",
+            "objective": "Schleudern Sie die Acht in die linke Seitentasche und verschließen Sie die Tasche, damit die Kugel nicht herauskommen kann."
+        },
+        "113": {
+            "title": "BONK THE AFFE",
+            "objective": "Bonke mit der Bowlingkugel auf den Kopf des Affen."
+        },
+        "114": {
+            "title": "ZEIT ZUM AUFRÄUMEN",
+            "objective": "Saugen Sie alle Tennisbälle auf."
+        },
+        "115": {
+            "title": "LOCH IM BODEN",
+            "objective": "Lass einen der Baseballbälle vom Bildschirm fallen."
+        },
+        "116": {
+            "title": "3-PUNKT-SCHUSS",
+            "objective": "Legen Sie einen Basketball in den Pfeifenkorb."
+        },
+        "117": {
+            "title": "KRANKENWAGENFAHRER",
+            "objective": "Bring Bob Fish ins Krankenhaus. Schalten Sie die „Scheinwerfer“ (Taschenlampe) des Autos ein und starten Sie seinen „Motor“ (drehen Sie das Zahnrad im Hinterrad)."
+        },
+        "118": {
+            "title": "KUNSTSCHUSS",
+            "objective": "Nimm den Basketball in den Eimer."
+        },
+        "119": {
+            "title": "BALLONVERKÄMPFER",
+            "objective": "Entfernen Sie alle Ballons aus dem eingespritzten Bereich."
+        },
+        "120": {
+            "title": "ALLIGATORLAND",
+            "objective": "Führe Mel sicher zu seinem Zuhause."
+        },
+        "121": {
+            "title": "DER START",
+            "objective": "Feuer die Rakete auf der rechten Seite des Bildschirms ab."
+        },
+        "122": {
+            "title": "VERTIKALES BOWLING",
+            "objective": "Lass die Bowlingkugel vom unteren Bildschirmrand fallen."
+        },
+        "123": {
+            "title": "AFFEN-AEROBIK",
+            "objective": "Übung Kelley Monkey."
+        },
+        "124": {
+            "title": "RAKETENWERFER",
+            "objective": "Starte die Rakete."
+        },
+        "125": {
+            "title": "ZIEHEN MORT",
+            "objective": "Lass Mort in die Metallrohre fallen."
+        },
+        "126": {
+            "title": "SCHIESSEN",
+            "objective": "Feuere die Kanone rechts auf dem Bildschirm ab."
+        },
+        "127": {
+            "title": "DAS IST SCHEISSE",
+            "objective": "Sauge Mort ins Vakuum."
+        },
+        "128": {
+            "title": "STARTEN SIE DIE RAKETEN III",
+            "objective": "Schick die Rakete hoch."
+        },
+        "129": {
+            "title": "VENTILATORZAUBER",
+            "objective": "Befreien Sie den Ballon, ohne dass er platzt."
+        },
+        "130": {
+            "title": "MEL FEUERT DIE KANONE AB",
+            "objective": "Feuer die Kanone ab."
+        },
+        "131": {
+            "title": "TEAMARBEIT",
+            "objective": "Rakete abfeuern. Es muss über den oberen Bildschirmrand fliegen."
+        },
+        "132": {
+            "title": "COUNTDOWN ZUM ABHEBEN",
+            "objective": "Lass die Rakete über den oberen Bildschirmrand fliegen."
+        },
+        "133": {
+            "title": "TRANSPORT",
+            "objective": "Legen Sie den Basketball in den Metallbehälter."
+        },
+        "134": {
+            "title": "KREISVERKEHR",
+            "objective": "Lassen Sie die Bowlingkugel in den Holzbehälter unten rechts auf dem Bildschirm fallen."
+        },
+        "135": {
+            "title": "POKEY SPIELT FLIPPER",
+            "objective": "Lass den Baseball in den Eimer fallen."
+        },
+        "136": {
+            "title": "ABBRUCH",
+            "objective": "Sprengen Sie die Mauer in die Luft."
+        },
+        "137": {
+            "title": "DIE FALLE",
+            "objective": "Fangen Sie den Superball im Rohrkäfig ein, indem Sie den Käfig schließen, nachdem der Ball eingetreten ist."
+        },
+        "138": {
+            "title": "TRIFF ZWEI STOSSFÄNGER",
+            "objective": "Treffen Sie mit der Kanonenkugel die beiden Flipper-Stoßstangen."
+        },
+        "139": {
+            "title": "SCHÜSSEL ZERSTÖRT",
+            "objective": "Zerstöre Bobs Goldfischglas."
+        },
+        "140": {
+            "title": "BÄLLE IN TÖPFE",
+            "objective": "Legen Sie jeweils eine Kugel in die Rohre."
+        },
+        "141": {
+            "title": "FÜTTERFREUDE",
+            "objective": "Füttere jeden Ernie-Alligator mit 1 Maus."
+        },
+        "142": {
+            "title": "NAGELT",
+            "objective": "Verhindern Sie, dass die Ballons platzen."
+        },
+        "143": {
+            "title": "RAKETENWERFER",
+            "objective": "Starte die Rakete."
+        },
+        "144": {
+            "title": "BLASEN NACH HAUSE",
+            "objective": "Hilf Mel, nach Hause zu kommen."
+        },
+        "145": {
+            "title": "BALLON EXTERMINATOR II",
+            "objective": "Nehmen Sie beide Ballons vom Bildschirm."
+        },
+        "146": {
+            "title": "ESS MICH NICHT",
+            "objective": "Bring Mel sicher zu seinem Haus."
+        },
+        "147": {
+            "title": "WIE EIN GUTER NACHBAR",
+            "objective": "Sprengen Sie die Wände des Holzhauses rechts in die Luft."
+        },
+        "148": {
+            "title": "EIMER-TRAINING",
+            "objective": "Feuer die Rakete ab."
+        },
+        "149": {
+            "title": "MEL ZUR RETTUNG",
+            "objective": "Begleite Mel und seinen Bruder sicher nach Hause."
+        },
+        "150": {
+            "title": "TEE-ZEIT",
+            "objective": "Es ist Teezeit. Kochen Sie das Wasser im Teekessel."
+        },
+        "151": {
+            "title": "KORB-SCHÜSSEL",
+            "objective": "Schieße den Basketball in die Ziegelkiste."
+        },
+        "152": {
+            "title": "BALLONFAHRT HERUM",
+            "objective": "Legen Sie den Ballon in den Pfeifenkorb unten rechts auf dem Bildschirm."
+        },
+        "153": {
+            "title": "EIMERARBEIT",
+            "objective": "Schicke den Basketball vom Bildschirm."
+        },
+        "154": {
+            "title": "KOMM NACH HAUSE MEL",
+            "objective": "Hilf Mel, sein Haus zu erreichen."
+        },
+        "155": {
+            "title": "KÄSE",
+            "objective": "Führe Mort und seine Freunde zu ihrem Mäusebau."
+        },
+        "156": {
+            "title": "EXPERTE: WO IST MEIN ZUHAUSE?",
+            "objective": "Hilf Mel und seinen Freunden, nach Hause zu kommen. Liefern Sie in jedes Haus einen kleinen Kerl."
+        },
+        "157": {
+            "title": "EXPERTE: MACHEN SIE DEN WEG FREI",
+            "objective": "Fliege beide Raketen über den oberen Bildschirmrand."
+        },
+        "158": {
+            "title": "EXPERTE: 10-9-8...",
+            "objective": "Starte die Rakete."
+        },
+        "159": {
+            "title": "EXPERTE: MACHEN SIE DEN WEG FREI II",
+            "objective": "Hilf der Rakete, vom oberen Bildschirmrand abzufeuern."
+        },
+        "160": {
+            "title": "EXPERTE: EIN LANGER SPAZIERGANG",
+            "objective": "Begleiten Sie Mel und seine Freunde zu seinem Haus."
+        }
+    },
+    "help": {
+        "title": "TIM Windows",
+        "topics": {
+            "16": {
+                "title": "Inhalt",
+                "paragraphs": {
+                    "1": {
+                        "1": "The Incredible Machine",
+                        "2": " für Microsoft Windows (tm)"
+                    },
+                    "2": {
+                        "1": "Inhalt"
+                    },
+                    "3": {
+                        "1": "Bedienfeld",
+                        "3": "Rätsel auswählen",
+                        "5": "Freier Modus",
+                        "7": "Schwerkraft und Luftdruck",
+                        "9": "Rätsel spielen",
+                        "11": "Verwenden der intelligenten Cursorgriffe",
+                        "13": "Objekte verbinden",
+                        "15": "Ihre Maschine laufen lassen",
+                        "17": "Beispiellösung"
+                    }
+                }
+            },
+            "17": {
+                "title": "Bedienfeld",
+                "paragraphs": {
+                    "1": {
+                        "1": "Bedienfeld"
+                    },
+                    "2": {
+                        "1": "Die ",
+                        "3": " führt Sie sofort zum ausgewählten Rätsel, klicken Sie auf ",
+                        "5": " um die Lautstärke anzupassen. Die ",
+                        "7": " löscht alle derzeit auf dem Bildschirm angezeigten Teile und ermöglicht Ihnen, ein Puzzle neu zu starten. Die ",
+                        "9": " beendet Incredible Machine. Die ",
+                        "11": " führt Sie zum Puzzle-Auswahlmenü. Die ",
+                        "13": " führt Sie dorthin ",
+                        "14": "Freier Modus",
+                        "15": "."
+                    }
+                }
+            },
+            "18": {
+                "title": "Wählen Sie Rätsel",
+                "paragraphs": {
+                    "1": {
+                        "1": "Rätsel auswählen"
+                    },
+                    "2": {
+                        "1": "So wählen Sie das voreingestellte Puzzle Nummer Eins aus:"
+                    },
+                    "3": {
+                        "1": "Von der ",
+                        "2": "Bedienfeld",
+                        "3": ", klicken Sie auf ",
+                        "5": " Pfeilsymbol oder klicken Sie auf eine beliebige Stelle auf dem Bildschirm, wo der intelligente Cursor sagt ",
+                        "6": "spielen",
+                        "7": ". Die Ziele jedes Puzzles werden auf dem Bedienfeld beschrieben. Um zur Systemsteuerung zurückzukehren, klicken Sie mit der rechten Maustaste. Voreingestellte Teile können nicht verschoben werden."
+                    },
+                    "4": {
+                        "1": "Um andere voreingestellte Rätsel auszuwählen"
+                    },
+                    "5": {
+                        "1": "Klicken Sie im Bedienfeld auf das Puzzle-Symbol ",
+                        "3": ". Dadurch gelangen Sie zum Puzzle-Auswahlmenü. Markieren Sie das Puzzle, das Sie spielen möchten, und klicken Sie dann auf den großen grünen Pfeil ",
+                        "5": " in der unteren rechten Ecke des Bildschirms. Sie müssen vorgegebene Rätsel der Reihe nach lösen, beginnend mit Nummer eins. Es gibt mehr als 75 Rätselstufen. Nachdem Sie ein Rätsel gelöst haben, erhalten Sie ein Passwort für den späteren Zugriff. Passwörter sind nützlich, wenn Sie zu einem Level springen oder ein Rätsel ausprobieren möchten, das einer Ihrer Freunde bereits gelöst hat. Deine Version von ",
+                        "6": "The Incredible Machine",
+                        "7": " erfährt, welche Rätsel gelöst wurden und ermöglicht Ihnen jederzeit freien Zugriff darauf."
+                    }
+                }
+            },
+            "19": {
+                "title": "Freier Modus",
+                "paragraphs": {
+                    "1": {
+                        "1": "Freier Modus"
+                    },
+                    "2": {
+                        "1": "Von der ",
+                        "2": "Bedienfeld",
+                        "3": ", klicken Sie auf das Schraubenschlüssel-Symbol. Sie werden gefragt, ob Sie in den Freiformmodus wechseln möchten. In diesem Modus können Sie jede Maschine bauen, die Sie sich vorstellen können.",
+                        "5": "Um Ihr Gerät für die spätere Verwendung zu speichern, klicken Sie mit der rechten Maustaste auf den Hauptspielbildschirm, um auf das Bedienfeld zuzugreifen, und klicken Sie dann auf das Speichersymbol. ",
+                        "8": "Um eine zuvor gespeicherte Freiformmaschine abzuspielen, klicken Sie auf das Ladesymbol. ",
+                        "10": "  Wählen Sie die Maschine aus, die Sie laden möchten, und klicken Sie dann auf die Schaltfläche „Laden“. Für Ihr Sehvergnügen sind einige verrückte Beispielmaschinen enthalten."
+                    }
+                }
+            },
+            "20": {
+                "title": "Schwerkraft und Luftdruck",
+                "paragraphs": {
+                    "1": {
+                        "1": "Schwerkraft und Luftdruck"
+                    },
+                    "2": {
+                        "1": "In ",
+                        "2": "Freier Modus",
+                        "3": ", Sie können die Schwerkraft anpassen ",
+                        "5": " von der Schwerelosigkeit (Schwerelosigkeit) bis zur Schwerkraft, die so stark ist wie die auf dem Planeten Saturn. Sie können den Luftdruck anpassen ",
+                        "7": " von keinem Druck, wie im Weltraum, bis zu einem Druck, der so groß ist, wie er unter dem Ozean herrscht. Diese Faktoren wirken sich auf die Physik Ihrer Maschine aus. Um die Schwerkraft und den Luftdruck anzupassen, bewegen Sie die Schieberegler entlang der Diagramme auf dem nach links oder rechts ",
+                        "8": "Bedienfeld",
+                        "9": "."
+                    }
+                }
+            },
+            "21": {
+                "title": "Rätsel spielen",
+                "paragraphs": {
+                    "1": {
+                        "1": "Rätsel spielen"
+                    },
+                    "2": {
+                        "1": "Sobald Sie ein Puzzle ausgewählt haben, gelangen Sie zum Hauptspielbildschirm. Von hier aus werden alle Aktionen mit der Maus und den intelligenten Cursor-„Griffen“ gesteuert.",
+                        "3": "  Dies sind die kleinen illustrierten „Griffe“, die neben einem Objekt erscheinen, wenn Sie es auf den Wiedergabebildschirm ziehen. Durch Klicken auf die „Griffe“ können Sie ein Objekt auf verschiedene Arten manipulieren."
+                    }
+                }
+            },
+            "22": {
+                "title": "Verwenden der intelligenten Cursorgriffe",
+                "paragraphs": {
+                    "1": {
+                        "1": "Um die intelligenten Cursorgriffe zu verwenden"
+                    },
+                    "2": {
+                        "1": "Ziehen Sie ein Objekt an seinen Platz, klicken Sie einmal mit der linken Maustaste, um das Objekt zu platzieren, und klicken Sie dann einmal mit dem Zeiger über den abgebildeten „Griff“, den Sie verwenden möchten. „Griffe“ kommen in folgenden Grundformen vor:",
+                        "3": "Größentool:",
+                        "4": " ",
+                        "6": " Ändert die Größe der Maschinenteile.",
+                        "8": "Mülleimer:",
+                        "9": " ",
+                        "11": " Platziert ein Objekt zurück im Teilebehälter. Ihr Cursor verwandelt sich in einen Zeiger mit Recycling-Pfeilen.",
+                        "13": "Rote Pfeile:",
+                        "14": " ",
+                        "16": " Drehen Sie ein Objekt um oder ändern Sie seine Richtung."
+                    },
+                    "3": {
+                        "1": "Sperre:",
+                        "2": " ",
+                        "4": " Ein Objekt an Ort und Stelle „sperren“. Dies ist nur in verfügbar ",
+                        "5": "Freier Modus",
+                        "6": ".",
+                        "9": "Ihr Cursor kann auch die folgenden Formen annehmen. Diese werden nicht als Handles angezeigt:",
+                        "11": "Ansehen:",
+                        "12": " ",
+                        "14": " „Bitte warten“ – dieses Symbol zeigt an, dass das Spiel auf Informationen von der Festplatte zugreifen muss.",
+                        "16": "Pfeil/Hand:",
+                        "17": " ",
+                        "19": " Objekte von Ort zu Ort bewegen. Klicken Sie einmal mit der linken Maustaste, um ein Objekt aufzunehmen oder fallen zu lassen."
+                    }
+                }
+            },
+            "23": {
+                "title": "Objekte verbinden",
+                "paragraphs": {
+                    "1": {
+                        "1": "Objekte verbinden"
+                    },
+                    "2": {
+                        "1": "Um Ihre Maschine zu bauen, können Sie Objekte zusammenfügen, indem Sie sie nebeneinander an ihren Platz ziehen. Um Gegenstände wie Antriebsriemen oder Seile zu befestigen, ziehen Sie diese zu dem Teil, an dem Sie sie befestigen möchten. Klicken Sie einmal auf den Punkt, an dem Sie eine Verbindung herstellen möchten, und das Zeigersymbol ändert sich in eine rote Linie. Ziehen Sie die Linie zwischen den gewünschten Teilen und klicken Sie zum Anhängen einmal mit der linken Maustaste.",
+                        "4": "Schließen Sie elektrische Teile an, indem Sie sie in die Nähe einer Steckdose bringen. Platzieren Sie beispielsweise einen elektrischen Ventilator in der Nähe einer Steckdose und ein elektrischer Stecker erscheint, wenn das Teil nahe genug ist, um angeschlossen zu werden. Bewegen Sie das Teil von der Steckdose weg und der Stecker verschwindet."
+                    }
+                }
+            },
+            "24": {
+                "title": "Ihre Maschine laufen lassen",
+                "paragraphs": {
+                    "1": {
+                        "1": "So betreiben Sie Ihre Maschine:"
+                    },
+                    "2": {
+                        "1": "Klicken Sie auf das Startersymbol – ein Läufer in Startblöcken – in der oberen rechten Ecke Ihres Spielbildschirms. Um Ihre Maschine anzuhalten, klicken Sie einmal mit der linken Maustaste an eine beliebige Stelle."
+                    }
+                }
+            },
+            "25": {
+                "title": "Beispiellösung",
+                "paragraphs": {
+                    "1": {
+                        "1": "Eine Beispiellösung:"
+                    },
+                    "2": {
+                        "3": "Beschreibung:",
+                        "5": "Ball fällt und erschreckt Maus Nummer eins. Sie beginnt in ihrem Käfig zu laufen, der an das erste Förderband angeschlossen ist, das dann in Betrieb geht.",
+                        "7": "Dadurch beginnt sich die zweite Bowlingkugel zu bewegen. Die zweite Bowlingkugel trifft auf den zweiten mausbetriebenen Motor, der Maus Nummer zwei in seinem Käfig in Bewegung setzt, der am zweiten Förderband befestigt ist und sich dann zu drehen beginnt.",
+                        "9": "Dadurch beginnt sich die dritte Bowlingkugel zu bewegen. Die dritte Bowlingkugel trifft auf den dritten mausbetriebenen Motor, wodurch Maus Nummer drei in ihrem Käfig zu laufen beginnt, der am dritten Förderband befestigt ist, das sich dann zu drehen beginnt."
+                    },
+                    "3": {
+                        "1": "Dadurch rollt der Basketball die Rampe hinunter und durch den Basketballkorb!  Hurra!!!",
+                        "3": "Anleitung:",
+                        "5": "1. Platzieren Sie mausbetriebene Motoren wie im obigen Diagramm, indem Sie mit der linken Maustaste darauf klicken und sie an die richtige Position ziehen. Klicken Sie erneut mit der linken Maustaste, um sie zu platzieren.",
+                        "7": "2. Verbinden Sie Antriebsriemen zwischen den Förderbändern und mausbetriebenen Motoren, indem Sie die Antriebsriemen mit der linken Maustaste in Position ziehen und einmal auf die Stelle klicken, an der Sie sie angreifen möchten. Der Cursor ändert sich in eine rote Linie. Ziehen Sie die Linie zwischen den Teilen und klicken Sie einmal mit der linken Maustaste auf die Stelle, an der der Antriebsriemen platziert werden soll."
+                    },
+                    "4": {
+                        "1": "3. Klicken Sie mit der linken Maustaste auf die Rampe und ziehen Sie sie neben das oberste Förderband. Zum Platzieren einmal mit der linken Maustaste klicken.",
+                        "3": "4. Klicken Sie auf das Ausführen-Symbol in der oberen rechten Ecke, um Ihre Maschine zu starten. Genießen!"
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,4 +1,11 @@
 import { ORIGINAL_INTERFACE } from '../data/interface.mjs';
+import {
+    texts as TEXT,
+    formatText,
+    puzzleText,
+    puzzleHeading,
+    language,
+} from '../localization.mjs';
 import { ORIGINAL_CURSORS } from '../data/cursors.mjs';
 import { PartType, partDefinition } from '../game/parts.mjs';
 import { PLAYFIELD } from '../game/editor.mjs';
@@ -14,7 +21,6 @@ const ASSET = Object.freeze({
     HANDLES: 80,
 });
 const COLOR = ORIGINAL_INTERFACE.palette;
-const TEXT = ORIGINAL_INTERFACE.texts;
 const PANEL_LABEL_BASELINE = 14;
 // Glyph rectangles inside the three original, prelettered control-panel plaques.
 const PANEL_LABEL_GLYPHS = Object.freeze({
@@ -35,6 +41,7 @@ export class InterfaceRenderer {
         this.regions = [];
         this.cursorImages = new Map();
         this.panelLabels = new Map();
+        this.paragraphLayouts = new Map();
     }
 
     begin() {
@@ -51,14 +58,14 @@ export class InterfaceRenderer {
         this.context.textBaseline = 'top';
     }
 
-    text(text, x, y, { color = COLOR[0], align = 'left' } = {}) {
-        this.context.font = INTERFACE_FONT;
+    text(text, x, y, { color = COLOR[0], align = 'left', font = INTERFACE_FONT, maxWidth } = {}) {
+        this.context.font = font;
         this.context.fillStyle = color;
         this.context.textAlign = align;
         this.context.textBaseline = 'top';
         // 1040:0b3c removes GDI's internal leading to address the character box.
         // Canvas 'top' already addresses the em box: do not subtract a GDI offset.
-        this.context.fillText(text, Math.round(x), Math.round(y));
+        this.context.fillText(text, Math.round(x), Math.round(y), maxWidth);
     }
 
     clip(x, y, width, height, draw) {
@@ -176,6 +183,22 @@ export class InterfaceRenderer {
         this.image(51, x + width - 16, y);
         this.image(52, x, y + height - 16);
         this.image(53, x + width - 16, y + height - 16);
+        if (height > 32) {
+            // Repair the shipped middle tile's yellow stripe using the clean corner edge.
+            const shape = this.sprites.resources.shape(ASSET.PANEL);
+            const corner = shape.frames[50];
+            this.context.drawImage(
+                this.sprites.surface(shape),
+                corner.x,
+                corner.y + corner.height - 1,
+                8,
+                1,
+                x,
+                y + 16,
+                8,
+                height - 32,
+            );
+        }
     }
 
     // 1060:025a: size is supplied by the caller, not by a redesigned button layout.
@@ -185,9 +208,11 @@ export class InterfaceRenderer {
             this.image(1, column, y + 2);
         }
         this.image(2, x + width - 24, y);
-        const left = x + ((width - this.context.measureText(text).width) >> 1);
-        this.text(text, left - 1, y + 6, { color: COLOR[15] });
-        this.text(text, left, y + 5, { color: COLOR[5] });
+        const maxWidth = width - 32;
+        const extent = Math.min(maxWidth, this.context.measureText(text).width);
+        const left = x + ((width - extent) >> 1);
+        this.text(text, left - 1, y + 6, { color: COLOR[15], maxWidth });
+        this.text(text, left, y + 5, { color: COLOR[5], maxWidth });
     }
 
     panelLabel(frameIndex, text, x, y) {
@@ -234,32 +259,76 @@ export class InterfaceRenderer {
         this.context.textAlign = 'center';
         this.context.textBaseline = 'alphabetic';
         this.context.fillStyle = COLOR[5];
-        this.context.fillText(text, x + plate.width / 2, y + PANEL_LABEL_BASELINE);
+        const metrics = this.context.measureText(text);
+        const height = metrics.actualBoundingBoxAscent + metrics.actualBoundingBoxDescent;
+        if (height > 10) this.context.font = `bold ${(11 * 10) / height}px serif`;
+        this.context.fillText(
+            text,
+            x + plate.width / 2,
+            y + PANEL_LABEL_BASELINE,
+            plate.width - 28,
+        );
         this.context.restore();
     }
 
     // 1060:033b: original CONTINUE/YES/NO buttons use these cap and stem images.
-    labelButton(text, x, y, action) {
+    labelButton(text, x, y, action, pressed = false) {
         const measured = Math.ceil(this.context.measureText(text).width);
         const rounded = (measured + 7) & ~7;
-        this.image(44, x, y);
+        const state = Number(pressed);
+        this.image(44 + state, x, y);
         for (let column = x + 8; column < x + rounded + 8; column += 8) {
-            this.image(46, column, y);
+            this.image(46 + state, column, y);
         }
-        this.image(48, x + rounded + 8, y);
-        this.text(text, x + ((rounded - measured) >> 1) + 8, y + 4, { color: COLOR[5] });
+        this.image(48 + state, x + rounded + 8, y);
+        this.text(text, x + ((rounded - measured) >> 1) + 8 - state, y + 4 + state * 2, {
+            color: COLOR[5],
+        });
         this.region(x, y, x + rounded + 23, y + 16, action);
     }
 
     // 10b0:0676/0795: center the wrapped block, not each individual line.
-    paragraph(text, x, y, width, height) {
-        const layout = layoutParagraph(text, width, height, this.lineHeight, (value) =>
-            Math.round(this.context.measureText(value).width),
-        );
+    paragraph(text, x, y, width, height, { lineSpacing = 0 } = {}) {
+        const key = JSON.stringify([language, text, width, height, lineSpacing]);
+        let cached = this.paragraphLayouts.get(key);
+        if (!cached) {
+            let font = INTERFACE_FONT;
+            let lineHeight = this.lineHeight + lineSpacing;
+            let layout;
+            for (let size = 9; size >= 6; size -= 0.5) {
+                if (size < 9) {
+                    font = `${ORIGINAL_INTERFACE.font.weight} ${size}px sans-serif`;
+                    this.context.font = font;
+                    this.context.textBaseline = 'alphabetic';
+                    const metrics = this.context.measureText(
+                        /^(zh|ja)/.test(language) ? '国Mg' : 'Mg',
+                    );
+                    lineHeight = Math.round(metrics.fontBoundingBoxAscent) + 1 + lineSpacing;
+                    this.context.textBaseline = 'top';
+                }
+                layout = layoutParagraph(
+                    text,
+                    width,
+                    height,
+                    lineHeight,
+                    (value) => Math.round(this.context.measureText(value).width),
+                    language,
+                );
+                const visible = layout.lines.join('').replace(/\s/g, '');
+                if (language === 'en' || visible === text.replace(/\s/g, '')) break;
+            }
+            this.context.font = INTERFACE_FONT;
+            cached = { layout, font, lineHeight };
+            if (this.paragraphLayouts.size >= 128)
+                this.paragraphLayouts.delete(this.paragraphLayouts.keys().next().value);
+            this.paragraphLayouts.set(key, cached);
+        }
+        const { layout, font, lineHeight } = cached;
         this.clip(x, y, width, height, () => {
             for (const [index, line] of layout.lines.entries()) {
-                this.text(line, x + layout.x, y + layout.y + index * this.lineHeight, {
+                this.text(line, x + layout.x, y + layout.y + index * lineHeight, {
                     color: COLOR[5],
+                    font,
                 });
             }
         });
@@ -284,6 +353,8 @@ export class InterfaceRenderer {
         this.line(568, 63, 639, 63, COLOR[0]);
         for (const y of [0, 59, 89]) this.image(10, 568, y, border);
         this.image(11, 575, 66, border);
+        if (app.pressedAction === 'inventory-up') this.image(40, 584, 69, border);
+        else if (app.pressedAction === 'inventory-down') this.image(41, 605, 69, border);
         this.image(9, 576, 360, border);
         this.image(0, 576, 10, ASSET.RUNNER);
         this.region(576, 0, 632, 63, 'run', 27);
@@ -364,17 +435,16 @@ export class InterfaceRenderer {
         const pressed = (action) => (app.pressedAction === action ? 1 : 0);
         this.woodenPanel(32, 32, 544, 344, true);
         this.inset(272, 72, 256, 160, COLOR[3]);
-        const title = puzzle.freeform
-            ? TEXT.freeform
-            : `${TEXT.puzzlePrefix}${puzzle.id}: ${puzzle.title}`;
+        const title = puzzle.freeform ? TEXT.freeform : puzzleHeading(puzzle);
         this.plaque(title, 60, 39, 444);
         this.paper(272, 255, 256, 76);
         this.paragraph(
-            puzzle.objective || (puzzle.freeform ? TEXT.descriptionPlaceholder : ''),
-            276,
+            puzzleText(puzzle).objective || (puzzle.freeform ? TEXT.descriptionPlaceholder : ''),
+            280,
             260,
-            248,
+            240,
             68,
+            { lineSpacing: 2 },
         );
         const extent = Math.max(...(puzzle.scrollLimits ?? [-8, -8]));
         const scale = Math.trunc(262144 / (extent + 560));
@@ -385,11 +455,12 @@ export class InterfaceRenderer {
             projection: { x: 272, y: 72, scale },
         });
         this.paper(44, 66, 208, 265);
-        this.panelLabel(3, 'Control Panel', 83, 66);
-        this.panelLabel(5, 'Gravity', 100, 178);
-        this.panelLabel(4, 'Air Pressure', 91, 254);
+        this.panelLabel(3, TEXT.controlPanel, 83, 66);
+        this.panelLabel(5, TEXT.gravity, 100, 178);
+        this.panelLabel(4, TEXT.airPressure, 91, 254);
         this.image(16 + pressed('edit'), 58, 91);
         this.image(18 + pressed('quit'), 216, 96);
+        // 1058:1148: the bomb's spark starts at y=92; keep the original sprite alignment.
         this.image(31 + pressed('confirm-reset'), 188, 92);
         this.image(41 + pressed('puzzles'), 109, 133);
         if (puzzle.freeform) {
@@ -399,14 +470,14 @@ export class InterfaceRenderer {
             this.image(29 + pressed('save'), 216, 139);
         } else this.image(27 + pressed('confirm-freeform'), 57, 134);
         // Volume control layers, 1058:1308. Initial Windows setting is four.
-        this.tile(43, 132, 95, 48, 25);
-        this.image(app.volumeHold === 'volume-up' ? 38 : 37, 88, 93);
-        this.image(0, 88, 93);
+        this.tile(43, 132, 95, 48, 32);
+        this.image(app.pressedAction === 'volume-up' ? 38 : 37, 88, 93);
+        this.image(app.pressedAction === 'volume-down' ? 40 : 39, 88, 111);
         this.image(20, 110, 96);
         const volume = app.save.data.preferences.volume ?? 4;
         const positions = [133, 136, 142, 148, 155, 163];
         for (let index = 1; index <= volume; index++) {
-            this.image(20 + index, positions[index - 1], 105 - index * 2);
+            this.image(20 + index, positions[index - 1], 105 - (index - 1) * 2);
         }
         this.image(7, 65, 200);
         this.image(9, 61, 229);
@@ -435,15 +506,16 @@ export class InterfaceRenderer {
 
     // 1088:055a/07c1: 21 rows, not a grid of newly designed buttons.
     puzzleSelection(app) {
+        const pressed = (action) => (app.pressedAction === action ? 1 : 0);
         this.woodenPanel(32, 32, 544, 344);
         this.plaque(TEXT.selectPuzzle, 168, 39, 192);
         this.plaque(TEXT.password, 32, 316, 96);
         this.raised(460, 66, 32, 32);
         this.raised(460, 264, 32, 32);
         this.raised(496, 300, 40, 40);
-        this.image(37, 468, 70);
-        this.image(39, 468, 272);
-        this.image(16, 512, 302);
+        this.image(37 + pressed('previous'), 468, 70);
+        this.image(39 + pressed('next'), 468, 272);
+        this.image(16 + pressed('choose-puzzle'), 512, 302);
         this.inset(48, 72, 400, 216, COLOR[0]);
         const start = app.page * 21 + 1;
         const current = app.selectionId ?? app.world?.puzzle.id ?? 1;
@@ -457,12 +529,7 @@ export class InterfaceRenderer {
                       ? COLOR[10]
                       : COLOR[12];
             this.clip(48, 72, 400, 216, () => {
-                this.text(
-                    `${TEXT.puzzlePrefix}${puzzle.id}: ${puzzle.title}`,
-                    52,
-                    76 + index * 10,
-                    { color },
-                );
+                this.text(puzzleHeading(puzzle), 52, 76 + index * 10, { color });
             });
             this.region(48, 76 + index * 10, 448, 85 + index * 10, `select:${puzzle.id}`);
         }
@@ -480,6 +547,7 @@ export class InterfaceRenderer {
 
     // 1088:1b1b/1bc6/1c07: original freeform parts chooser, seven columns by four rows.
     catalog(app) {
+        const pressed = (action) => (app.pressedAction === action ? 1 : 0);
         this.woodenPanel(32, 32, 544, 344, true);
         this.plaque(TEXT.adjustBin, 100, 39, 364);
         this.paper(56, 64, 460, 200);
@@ -498,9 +566,9 @@ export class InterfaceRenderer {
             this.region(x, y, x + 63, y + 49, `catalog-part:${type}`, 2);
         }
         this.paper(384, 284, 128, 48);
-        this.image(16, 400, 292);
-        this.image(39, 436, 304);
-        this.image(31, 476, 292);
+        this.image(16 + pressed('edit'), 400, 292);
+        this.image(39 + pressed('catalog-next'), 436, 304);
+        this.image(31 + pressed('confirm-clear-bin'), 476, 292);
         this.region(400, 292, 432, 327, 'edit', 17);
         this.region(436, 292, 468, 327, 'catalog-next', 38);
         this.region(476, 292, 508, 327, 'confirm-clear-bin', 39);
@@ -510,12 +578,12 @@ export class InterfaceRenderer {
     completion(app) {
         this.woodenPanel(176, 112, 400, 248, true);
         this.plaque(
-            `${TEXT.puzzlePrefix}${app.world.puzzle.id}${TEXT.completedSuffix}`,
+            formatText(TEXT.puzzleCompleted, { number: app.world.puzzle.id }),
             184,
             128,
             208,
         );
-        this.plaque(`${TEXT.totalBonus}${app.victory.bonus}`, 184, 156, 208);
+        this.plaque(formatText(TEXT.totalBonus, { points: app.victory.bonus }), 184, 156, 208);
         if (app.victory.password) {
             this.plaque(TEXT.newPassword, 184, 196, 208);
             this.plaque(app.victory.password, 184, 216, 208);
@@ -525,15 +593,32 @@ export class InterfaceRenderer {
     }
 
     // 1060:0991. Original timber/paper message box, without Windows title chrome.
-    dialog(title, text, buttons = [{ label: TEXT.continue, action: 'close' }]) {
+    dialog(
+        title,
+        text,
+        buttons = [{ label: TEXT.continue, action: 'close' }],
+        pressedAction = null,
+    ) {
         this.woodenPanel(176, 112, 400, 248, true);
         this.plaque(title, 184, 116, 208);
         this.paper(184, 144, 208, 90);
         this.paragraph(text, 188, 148, 200, 60);
-        this.labelButton(buttons[0].label, 200, 212, buttons[0].action);
+        this.labelButton(
+            buttons[0].label,
+            200,
+            212,
+            buttons[0].action,
+            pressedAction === buttons[0].action,
+        );
         if (buttons[1]) {
             const width = (Math.ceil(this.context.measureText(buttons[1].label).width) + 7) & ~7;
-            this.labelButton(buttons[1].label, 360 - width, 212, buttons[1].action);
+            this.labelButton(
+                buttons[1].label,
+                360 - width,
+                212,
+                buttons[1].action,
+                pressedAction === buttons[1].action,
+            );
         }
     }
 

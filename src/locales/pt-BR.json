@@ -1,0 +1,918 @@
+{
+    "interface": {
+        "newPassword": "Nova senha",
+        "clickToContinue": "(clique no botão para continuar)",
+        "replay": "REVER",
+        "advance": "AVANÇAR",
+        "replayTitle": "REVER SOLUÇÃO",
+        "advanceQuestion": "Você quer avançar para a próxima fase ou rever sua solução para esta fase?",
+        "solvedAllTitle": "TODAS AS FASES RESOLVIDAS",
+        "solvedAllMessage": "Um trabalho INCRÍVEL! Você resolveu todas as fases! Selecione AVANÇAR para entrar no modo livre.",
+        "needPasswordTitle": "SENHA NECESSÁRIA",
+        "needPassword": "Você precisa digitar a senha correta para jogar esta fase.",
+        "invalidScoreTitle": "CÓDIGO DE PONTUAÇÃO INVÁLIDO",
+        "invalidScore": "Esse código de pontuação é inválido. Sua pontuação será zerada.",
+        "continue": "CONTINUAR",
+        "yes": "SIM",
+        "no": "NÃO",
+        "quitTitle": "SAIR DO JOGO",
+        "quitQuestion": "Tem certeza que deseja sair do jogo?",
+        "restartTitle": "REINICIAR NÍVEL",
+        "restartQuestion": "Tem certeza de que deseja limpar todas as partes e reiniciar este nível?",
+        "freeform": "MODO LIVRE",
+        "freeformQuestion": "Tem certeza de que deseja entrar no modo de forma livre?",
+        "leaveFreeform": "SAIR DO MODO LIVRE",
+        "leaveFreeformQuestion": "Tem certeza de que deseja sair do modo de forma livre?",
+        "gravityTitle": "GRAVIDADE BLOQUEADA",
+        "gravityWarning": "Você só tem permissão para alterar a força gravitacional no modo de forma livre.",
+        "pressureTitle": "PRESSÃO BLOQUEADA",
+        "pressureWarning": "Você só tem permissão para alterar a pressão do ar no modo de forma livre.",
+        "clearBinTitle": "ESVAZIAR CAIXA DE PEÇAS",
+        "clearBinQuestion": "Tem certeza de que deseja limpar a caixa de peças?",
+        "adjustBin": "AJUSTAR CAIXA DE PEÇAS",
+        "selectPuzzle": "SELECIONAR FASE",
+        "password": "SENHA",
+        "descriptionPlaceholder": "(Clique aqui para inserir a descrição)",
+        "badPasswordTitle": "SENHA INVÁLIDA",
+        "badPassword": "Essa não é uma senha válida.",
+        "about": "The Even More Incredible Machine\nVersão 1.02\n\nVersão para Windows por Presage Dev.\nProgramado por Bruce von Kugelgen",
+        "puzzleTitle": "FASE {number}: {title}",
+        "puzzleCompleted": "FASE {number} CONCLUÍDA!",
+        "totalBonus": "Total de pontos de bônus: {points}",
+        "controlPanel": "Painel de controle",
+        "gravity": "Gravidade",
+        "airPressure": "Pressão do ar"
+    },
+    "menus": {
+        "groups": {
+            "file": "Arquivo",
+            "sound": "Som",
+            "speed": "Velocidade",
+            "help": "Ajuda"
+        },
+        "commands": {
+            "newLevel": "Novo nível...",
+            "loadMachine": "Carregar máquina...",
+            "saveMachine": "Salvar máquina...",
+            "exit": "Sair",
+            "soundOn": "Som ligado",
+            "musicOn": "Música ligada",
+            "fasterRopeUpdate": "Atualizar cordas mais rápido",
+            "help": "Ajuda",
+            "about": "Sobre o TIM..."
+        }
+    },
+    "browser": {
+        "title": "The Even More Incredible Machine",
+        "language": "Idioma",
+        "gameMenu": "Menu do jogo",
+        "gameCanvas": "Jogo The Even More Incredible Machine",
+        "canvasUnsupported": "Este jogo requer um navegador com suporte para Canvas 2D.",
+        "helpTopic": "Tópico de ajuda",
+        "closeHelp": "Fechar ajuda"
+    },
+    "puzzles": {
+        "1": {
+            "title": "TUTORIAL: COLOQUE A BOLA NA CESTA",
+            "objective": "Faça a bola de basquete passar pela cesta."
+        },
+        "2": {
+            "title": "TUTORIAL: IMAGENS ESPELHADAS",
+            "objective": "Coloque as duas bolas de boliche nas cestas de metal. Para resolver este quebra-cabeça você deve colocar e virar a gaiola para ratos e depois conectar a correia de transmissão à correia transportadora."
+        },
+        "3": {
+            "title": "TUTORIAL: FOLES E BALÕES",
+            "objective": "Você deve estourar todos os balões."
+        },
+        "4": {
+            "title": "TUTORIAL: VIRAR, VIRAR, VIRAR",
+            "objective": "Seu objetivo é fazer a bola de boliche cair da parte inferior da tela."
+        },
+        "5": {
+            "title": "TUTORIAL: PUNCH OUT",
+            "objective": "Use as luvas de boxe para socar a bola de beisebol até os tubos de metal."
+        },
+        "6": {
+            "title": "TUTORIAL: SALTO PARA MORT",
+            "objective": "Faça Mort, o Rato, correr em sua jaula acertando a jaula com a bola de basquete."
+        },
+        "7": {
+            "title": "TUTORIAL: JACK DIZ, \"OI BOB\"",
+            "objective": "Faça a caixa surpresa quebrar o aquário de Bob, o Peixe."
+        },
+        "8": {
+            "title": "TUTORIAL: INCLINAÇÃO EM MOINHOS DE VENTO",
+            "objective": "Tudo o que você precisa fazer é estourar o balão. Observe que você deve virar o moinho de vento para selecionar a direção em que ele gira."
+        },
+        "9": {
+            "title": "TUTORIAL: BAIXE TODOS OS BALDES",
+            "objective": "Seu objetivo é abaixar todos os três baldes. Para fazer isso você deve cortar as duas cordas com a tesoura."
+        },
+        "10": {
+            "title": "TUTORIAL: BANG, BANG, BANG",
+            "objective": "Você deve atirar nas três armas."
+        },
+        "11": {
+            "title": "TUTORIAL: COMO UM FURACÃO",
+            "objective": "Seu objetivo é ligar todos os ventiladores elétricos. Você deve acionar o interruptor da luz para fornecer energia ao plugue elétrico. O estado inicial de todos os plugues é desligado."
+        },
+        "12": {
+            "title": "TUTORIAL: GERADORES E MOTORES",
+            "objective": "Faça a bola de tênis cair no buraco do cano. Os geradores assumirão o movimento giratório e fornecerão eletricidade. O motor elétrico deve estar conectado para funcionar."
+        },
+        "13": {
+            "title": "TUTORIAL: COLOCANDO AS ENGRENAGENS EM MOVIMENTO",
+            "objective": "Seu objetivo é fazer com que todas as engrenagens da tela girem. A luz brilhante no painel solar ativará o plugue elétrico."
+        },
+        "14": {
+            "title": "TUTORIAL: ACENDENDO UM FUSÍVEL",
+            "objective": "Seu objetivo é disparar todos os canhões. Você precisará virar uma das lupas para que a luz fique focada corretamente."
+        },
+        "15": {
+            "title": "TUTORIAL: BOOM, BOOM, BANG",
+            "objective": "Tudo o que você precisa fazer é disparar o canhão."
+        },
+        "16": {
+            "title": "TUTORIAL: DESCOLAGEM",
+            "objective": "Você deve acender a vela."
+        },
+        "17": {
+            "title": "TUTORIAL: FAZENDO ALGUMAS EXPLOSÃO",
+            "objective": "Seu objetivo é empurrar os dois detonadores de dinamite para baixo e detonar a dinamite. Certifique-se de explodir toda a dinamite que estiver no campo de jogo."
+        },
+        "18": {
+            "title": "TUTORIAL: ENVIANDO MORT THE MOUSE PARA CASA",
+            "objective": "Leve Mort the Mouse com segurança para a toca do mouse na parte inferior direita da tela. Um aquário quebrado atrairá Pokey, o Gato."
+        },
+        "19": {
+            "title": "TUTORIAL: MACACO DE NEGÓCIO",
+            "objective": "Seu objetivo é fazer com que os dois macacos andem de bicicleta."
+        },
+        "20": {
+            "title": "TUTORIAL: PREENCHENDO A LACUNA",
+            "objective": "A bola de basquete deve cruzar todas as lacunas. Para resolver este quebra-cabeça você deve conectar duas gangorras com uma corda que passa pelas roldanas. Você também deve esticar uma inclinação menor para preencher uma das lacunas."
+        },
+        "21": {
+            "title": "TUTORIAL: ESCALANDO UMA COLINA",
+            "objective": "Faça a bola subir a colina e derrube Pokey, o Gato, do penhasco. Para resolver este quebra-cabeça você precisa colocar as gaiolas dos ratos de forma que a bola role sobre elas."
+        },
+        "22": {
+            "title": "GIRA, GIRA, GIRA... PUM, PUM, PUM",
+            "objective": "Estoure três dos quatro balões. As engrenagens que estão girando estourarão todos os balões que entrarem em contato com elas."
+        },
+        "23": {
+            "title": "TRUQUE DE TIRO",
+            "objective": "Seu objetivo é fazer com que as três bolas de beisebol, mas nenhuma das bolas de tênis, entrem no contêiner à direita."
+        },
+        "24": {
+            "title": "SALVE OS BALÕES",
+            "objective": "Não deixe nenhum balão estourar."
+        },
+        "25": {
+            "title": "POP DOIS BALÕES",
+            "objective": "Estoure os dois balões mais à direita."
+        },
+        "26": {
+            "title": "DEIXANDO CAIR A BOLA",
+            "objective": "Você precisa fazer a bola de boliche cair na caverna."
+        },
+        "27": {
+            "title": "ESTANDO BALÕES NA LUA",
+            "objective": "Estoure todos os três balões. Observe que você está na lua."
+        },
+        "28": {
+            "title": "UM BASEBOL EM CADA POTE",
+            "objective": "Seu objetivo é colocar uma bola de beisebol em cada um dos recipientes de tubos de metal."
+        },
+        "29": {
+            "title": "PESANDO A SITUAÇÃO",
+            "objective": "Faça a bola de beisebol cair da parte inferior da tela."
+        },
+        "30": {
+            "title": "POP TODOS OS BALÕES",
+            "objective": "Seu objetivo é estourar os dois balões."
+        },
+        "31": {
+            "title": "COLOQUE AS BOLAS DE BASQUETE",
+            "objective": "Coloque todas as bolas de basquete no recipiente de madeira no lado direito da tela."
+        },
+        "32": {
+            "title": "SAUDAÇÃO DE CINCO ARMAS",
+            "objective": "Seu objetivo é atirar em todas as cinco armas."
+        },
+        "33": {
+            "title": "UM ADEUS AOS BALÕES",
+            "objective": "Estoure o balão."
+        },
+        "34": {
+            "title": "POP VAI A DOINHA",
+            "objective": "Você deve fazer com que a caixa surpresa apareça."
+        },
+        "35": {
+            "title": "WHEEEEEEE!",
+            "objective": "Coloque a bola de boliche na cesta de metal."
+        },
+        "36": {
+            "title": "POKEY E BOB DISPARAM",
+            "objective": "Pare o tiroteio entre Pokey, o Gato, e Bob, o Peixe. Você deve deixar as duas armas dispararem, mas não pode deixar que as balas atinjam Bob ou Pokey."
+        },
+        "37": {
+            "title": "RATO NA CASA",
+            "objective": "Envie Mort para sua casa na parte inferior esquerda da tela."
+        },
+        "38": {
+            "title": "DENTRO DAS PAREDES",
+            "objective": "Você deve colocar a bola de boliche dentro das paredes de tijolos."
+        },
+        "39": {
+            "title": "TRAP POKEY O GATO",
+            "objective": "Você deve prender Pokey, o Gato, na gaiola. Você também deve fazer a bala do canhão entrar no balde."
+        },
+        "40": {
+            "title": "ENTRANDO NO BURACO",
+            "objective": "Faça as duas bolas de basquete caírem no buraco do tijolo."
+        },
+        "41": {
+            "title": "AJUDE POKEY A CHEGAR EM CASA",
+            "objective": "Você deve ajudar Pokey, o Gato, a encontrar o caminho de casa para a casa no canto inferior direito da tela."
+        },
+        "42": {
+            "title": "ANEL DE FOGO",
+            "objective": "Explodir toda a dinamite."
+        },
+        "43": {
+            "title": "BAIXE O BALDE",
+            "objective": "Seu objetivo é abaixar o balde para que ele fique apoiado na parede de tijolos."
+        },
+        "44": {
+            "title": "JOGUE UM CONJUNTO",
+            "objective": "Faça a bola de tênis passar por cima da rede."
+        },
+        "45": {
+            "title": "VOCÊ PRECISA SORRIR",
+            "objective": "Seu objetivo é estourar o balão."
+        },
+        "46": {
+            "title": "SALVE BOB O PEIXE",
+            "objective": "Salve Bob, o Peixe, da bala de canhão que destruirá seu aquário. A bala de canhão deve cair da parte inferior da tela."
+        },
+        "47": {
+            "title": "BUSCAR UM BALDE",
+            "objective": "Entregue os dois baldes nos tubos de metal na parte inferior da tela. Você deve entregar um balde para cada lado da tela."
+        },
+        "48": {
+            "title": "EXERCÍCIO KELLY, O MACACO",
+            "objective": "Kelly, a Macaca, não está fazendo exercícios suficientes. Seu objetivo é fazê-la andar de bicicleta."
+        },
+        "49": {
+            "title": "SENTINDO-SE UM POUCO FORA",
+            "objective": "Classifique todas as bolas. Coloque as bolas de beisebol no recipiente da esquerda e as bolas de tênis no recipiente da direita."
+        },
+        "50": {
+            "title": "POP, POP, POP, POP, E... POP",
+            "objective": "Você deve estourar todos os cinco balões."
+        },
+        "51": {
+            "title": "SUBSTITUINDO A TAÇA DO BOB",
+            "objective": "Bob quer uma tigela nova. Quebre sua tigela para que ele possa conseguir uma substituta."
+        },
+        "52": {
+            "title": "TRAP MORT O RATO",
+            "objective": "Seu objetivo é colocar a gaiola em Mort, o Rato."
+        },
+        "53": {
+            "title": "ALERTA VERMELHA!",
+            "objective": "Você deve lançar todos os foguetes antes que os vilões do espaço sideral ataquem o planeta Terra!"
+        },
+        "54": {
+            "title": "DEFINIR FOGOS DE ARTIFÍCIO",
+            "objective": "Lançar todos os quatro foguetes. Todos os foguetes devem voar do topo da tela."
+        },
+        "55": {
+            "title": "PERFURE O BALDE",
+            "objective": "Seu objetivo é fazer a luva de boxe dar um soco no balde."
+        },
+        "56": {
+            "title": "FELIZ SEGUNDO ANIVERSÁRIO",
+            "objective": "Você deve acender ambas as velas."
+        },
+        "57": {
+            "title": "DEIXE MORT FORA DA CAIXA",
+            "objective": "Seu objetivo é libertar Mort das paredes de tijolos. Mort deve cair da parte inferior da tela."
+        },
+        "58": {
+            "title": "EXERCITE TODOS OS QUATRO RATOS",
+            "objective": "Seu objetivo é fazer com que todos os quatro ratos corram em suas gaiolas ao mesmo tempo."
+        },
+        "59": {
+            "title": "BAIXE O... BOOM",
+            "objective": "Seu objetivo é colocar uma bala de canhão no balde e o balde no buraco na parede de tijolos."
+        },
+        "60": {
+            "title": "CATAPULTA DE GATOS",
+            "objective": "Ajude Pokey a se juntar a seus amigos."
+        },
+        "61": {
+            "title": "COLOQUE MORT NA PRISÃO",
+            "objective": "Solte a gaiola em Mort, o Rato."
+        },
+        "62": {
+            "title": "ELIMINE OS BALÕES",
+            "objective": "Você deve fazer todos os três balões estourarem."
+        },
+        "63": {
+            "title": "LANÇAR TODOS OS FOGUETES",
+            "objective": "Lança os três foguetes para que eles voem acima do topo da tela."
+        },
+        "64": {
+            "title": "DISPARE O CANHÃO",
+            "objective": "Acenda e dispare o canhão de qualquer maneira que puder."
+        },
+        "65": {
+            "title": "QUEBRE O PEIXE DO BOB",
+            "objective": "Faça o aquário do Bob quebrar do jeito que puder."
+        },
+        "66": {
+            "title": "PARE COM ISSO",
+            "objective": "Você deve derrubar a bola de beisebol da pequena parede de madeira."
+        },
+        "67": {
+            "title": "DEZ, NOVE, OITO, INICIAÇÃO DA SEQUÊNCIA DE IGNIÇÃO...",
+            "objective": "Seu objetivo é fazer o foguete voar do topo da tela."
+        },
+        "68": {
+            "title": "ARMADILHA PARA MORT",
+            "objective": "Aprisione Mort na jaula."
+        },
+        "69": {
+            "title": "DERRAMANDO ALGUMA LUZ",
+            "objective": "Acenda todas as luzes da casa."
+        },
+        "70": {
+            "title": "SALVE O ESQUADRÃO BOB",
+            "objective": "Salve Bob, o Peixe, e todos os seus amigos. Não permita que nenhum dos aquários seja quebrado."
+        },
+        "71": {
+            "title": "O EIXO DE MADEIRA",
+            "objective": "Seu objetivo é fazer com que todas as bolas de beisebol caiam na haste de madeira."
+        },
+        "72": {
+            "title": "COLOCANDO UM BOLO",
+            "objective": "Coloque a bola de beisebol no balde."
+        },
+        "73": {
+            "title": "A VIDA DE PIRATA PARA MIM",
+            "objective": "Tudo o que você precisa fazer é disparar o canhão."
+        },
+        "74": {
+            "title": "PERSEGUE OS RATOS",
+            "objective": "Seu objetivo é fazer com que todos os ratos saiam da parte inferior da tela. Não deixe o gato comer nenhum dos ratos."
+        },
+        "75": {
+            "title": "EXPLOSÃO",
+            "objective": "Faça toda a dinamite explodir."
+        },
+        "76": {
+            "title": "BALÕES EM PERIGO",
+            "objective": "Não deixe nenhum dos balões inicialmente na tela estourar."
+        },
+        "77": {
+            "title": "JUNTANDO AS BOLAS",
+            "objective": "Seu objetivo é juntar a bola de boliche, a bola de basquete e a bala de canhão onde o balão está na parte inferior esquerda da tela. Pode ser necessário retirar o balão desta área para permitir que as bolas caibam."
+        },
+        "78": {
+            "title": "GRÁTIS POBRE POKEY O GATO",
+            "objective": "Você deve libertar Pokey, o Gato, levantando a gaiola que o prende. Os ratos precisam de exercício, então você também deve fazer todos os ratos correrem em suas gaiolas."
+        },
+        "79": {
+            "title": "COLOQUE AS BOLAS NAS CESTAS",
+            "objective": "Coloque a bola de boliche na cesta mais alta e a bola de basquete na cesta mais curta."
+        },
+        "80": {
+            "title": "BASQUETEBOL NA LUA",
+            "objective": "Seu objetivo é fazer a bola de basquete passar pela cesta."
+        },
+        "81": {
+            "title": "QUEBRANDO A PAREDE",
+            "objective": "Seu objetivo é fazer a bala de canhão entrar no balde."
+        },
+        "82": {
+            "title": "SALTO, SALTO, SALTO VAI AS BOLAS",
+            "objective": "Transfira a bola de basquete para a cesta de metal no canto superior esquerdo da tela."
+        },
+        "83": {
+            "title": "ACENDE MEU FOGO",
+            "objective": "Você deve acender todas as velas."
+        },
+        "84": {
+            "title": "REMOVENDO O PADRÃO",
+            "objective": "Você deve colocar as duas balas de canhão nos baldes, e ambos os baldes e TODA a corda devem cair da parte inferior da tela."
+        },
+        "85": {
+            "title": "COLOQUE A GAIOLA NO FURO",
+            "objective": "Você deve transferir a gaiola para o buraco do tijolo na parte inferior da tela."
+        },
+        "86": {
+            "title": "SALVE MORT DOS GATOS",
+            "objective": "Seu objetivo é guiar Mort the Mouse com segurança até sua toca de rato na parte inferior direita da tela."
+        },
+        "87": {
+            "title": "PARA CIMA, PARA CIMA E PARA FORA",
+            "objective": "Seu objetivo é fazer o foguete decolar."
+        },
+        "88": {
+            "title": "TUTORIAL: LEVAR MEL PARA CASA",
+            "objective": "Mostre um dos quatro 'Mels' para dentro de casa. (Observe que este quebra-cabeça mostra as ações de todas as novas peças.)"
+        },
+        "89": {
+            "title": "FILME DE HORROR",
+            "objective": "Alimente cada um dos quatro crocodilos."
+        },
+        "90": {
+            "title": "BALÃO SALTO",
+            "objective": "Estoure o balão entre os dois amortecedores."
+        },
+        "91": {
+            "title": "NOVO TÊNIS",
+            "objective": "Coloque a bola de tênis no balde mais à esquerda."
+        },
+        "92": {
+            "title": "QUANDO O EMPURRO CHEGA A EMPURRAR",
+            "objective": "Faça todas as bolas caírem da parte inferior da tela."
+        },
+        "93": {
+            "title": "BOXE DE GATO",
+            "objective": "Soco no Gato Pokey."
+        },
+        "94": {
+            "title": "UMA ARMADILHA DE RATO MELHOR",
+            "objective": "Alimente Pokey Cat deixando-o pegar Mort Mouse."
+        },
+        "95": {
+            "title": "A CAMINHO PARA CASA",
+            "objective": "Entregue Mel e todos os seus amigos para casa."
+        },
+        "96": {
+            "title": "CAOS DE BOLA DE CANHÃO",
+            "objective": "Faça com que uma das balas de canhão caia da tela."
+        },
+        "97": {
+            "title": "DANÇA DO RATO",
+            "objective": "Mantenha os ratos em movimento, mas não os deixe cair da tela."
+        },
+        "98": {
+            "title": "BALÃO QUEBRANDO",
+            "objective": "Estoure o balão."
+        },
+        "99": {
+            "title": "AUMENTANDO",
+            "objective": "Atire a bala de canhão para fora da área canalizada."
+        },
+        "100": {
+            "title": "EIGHTBALL NA TAÇA",
+            "objective": "Quebre o aquário de Bob."
+        },
+        "101": {
+            "title": "INFILTRAÇÃO",
+            "objective": "Ajude Pokey Cat a destruir o castelo."
+        },
+        "102": {
+            "title": "EMPURRAR",
+            "objective": "Leve Mel para sua casa."
+        },
+        "103": {
+            "title": "SACRIFÍCIO",
+            "objective": "Salve pelo menos 6 ratos levando-os para sua toca."
+        },
+        "104": {
+            "title": "BOM TIRO",
+            "objective": "Atire a bala de canhão no balde."
+        },
+        "105": {
+            "title": "AERÓBICA DA MANHÃ",
+            "objective": "Exercite Mort Mouse sem perturbar o 'Esquadrão de Peixes'."
+        },
+        "106": {
+            "title": "SOLTE O BALDE",
+            "objective": "Solte o balde."
+        },
+        "107": {
+            "title": "FUPURA DA PRISÃO",
+            "objective": "Liberte o Pokey Cat levantando a gaiola."
+        },
+        "108": {
+            "title": "BOB DE ATAQUE",
+            "objective": "Quebre o aquário de Bob."
+        },
+        "109": {
+            "title": "GIRANDO UM MOINHO DE VENTO",
+            "objective": "Gire as pás do moinho de vento."
+        },
+        "110": {
+            "title": "LIBERE OS RATOS",
+            "objective": "Liberte os ratos da prisão. Todos eles devem cair da parte inferior da tela."
+        },
+        "111": {
+            "title": "SALTO, FOGO, POP",
+            "objective": "Lançar o foguete e dar um soco em Bob Fish."
+        },
+        "112": {
+            "title": "OITO BOLA NO BOLSO LATERAL",
+            "objective": "Bata a bola oito na caçapa lateral esquerda e feche a caçapa para que a bola não saia."
+        },
+        "113": {
+            "title": "BONK O MACACO",
+            "objective": "Bata na cabeça do macaco com a bola de boliche."
+        },
+        "114": {
+            "title": "TEMPO DE LIMPAR",
+            "objective": "Aspire todas as bolas de tênis."
+        },
+        "115": {
+            "title": "BURACO NO CHÃO",
+            "objective": "Faça uma das bolas de beisebol cair da tela."
+        },
+        "116": {
+            "title": "TIRO DE 3 PONTOS",
+            "objective": "Coloque uma bola de basquete na cesta de canos."
+        },
+        "117": {
+            "title": "MOTORISTA DE AMBULÂNCIA",
+            "objective": "Leve Bob Fish para o hospital. Acender os 'faróis' (lanterna) do carro e ligar o seu 'motor' (girar a marcha na roda traseira)."
+        },
+        "118": {
+            "title": "TIRO DE TRUQUE",
+            "objective": "Coloque a bola de basquete no balde."
+        },
+        "119": {
+            "title": "EXTERMINADOR DE BALÃO",
+            "objective": "Remova todos os balões da área canalizada."
+        },
+        "120": {
+            "title": "PAÍS DO JACARÉ",
+            "objective": "Guie Mel com segurança até sua casa."
+        },
+        "121": {
+            "title": "O LANÇAMENTO",
+            "objective": "Dispare o foguete no lado direito da tela."
+        },
+        "122": {
+            "title": "BOLICHE VERTICAL",
+            "objective": "Faça a bola de boliche cair da parte inferior da tela."
+        },
+        "123": {
+            "title": "AERÓBICA DE MACACO",
+            "objective": "Exercício Macaco Kelley."
+        },
+        "124": {
+            "title": "LANÇADOR DE FOGUETES",
+            "objective": "Lançar o foguete."
+        },
+        "125": {
+            "title": "ATRAINDO MORT",
+            "objective": "Faça Mort cair nos canos de metal."
+        },
+        "126": {
+            "title": "ATIRAR",
+            "objective": "Dispare o canhão à direita da tela."
+        },
+        "127": {
+            "title": "ISSO É UMA SUGA",
+            "objective": "Chupe Mort no vácuo."
+        },
+        "128": {
+            "title": "LANÇAR OS FOGUETES III",
+            "objective": "Envie o foguete."
+        },
+        "129": {
+            "title": "VENTILADORES COM ESTILO",
+            "objective": "Libere o balão sem estourá-lo."
+        },
+        "130": {
+            "title": "MEL DISPARA O CANHÃO",
+            "objective": "Dispare o canhão."
+        },
+        "131": {
+            "title": "TRABALHO EM EQUIPE",
+            "objective": "Dispare o foguete. Ele deve voar do topo da tela."
+        },
+        "132": {
+            "title": "CONTAGEM REGRESSIVA PARA DESCOLAGEM",
+            "objective": "Faça o foguete voar do topo da tela."
+        },
+        "133": {
+            "title": "TRANSPORTE",
+            "objective": "Coloque a bola de basquete no recipiente de metal."
+        },
+        "134": {
+            "title": "DANDO VOLTAS",
+            "objective": "Jogue a bola de boliche na caixa de madeira no canto inferior direito da tela."
+        },
+        "135": {
+            "title": "POKEY JOGA PINBALL",
+            "objective": "Faça a bola cair no balde."
+        },
+        "136": {
+            "title": "DEMOLIÇÃO",
+            "objective": "Explodir a parede de tijolos."
+        },
+        "137": {
+            "title": "A ARMADILHA",
+            "objective": "Prenda a superbola na gaiola fechando a gaiola depois que a bola entrar."
+        },
+        "138": {
+            "title": "BATE 2 PÁRA-CHOQUES",
+            "objective": "Acerte os dois pára-choques de pinball com a bala de canhão."
+        },
+        "139": {
+            "title": "QUEBRA DA TAÇA",
+            "objective": "Quebre o aquário de Bob."
+        },
+        "140": {
+            "title": "BOLAS EM POTES",
+            "objective": "Coloque uma bola em cada um dos canos."
+        },
+        "141": {
+            "title": "FRENESI DE ALIMENTAÇÃO",
+            "objective": "Alimente 1 rato para cada Ernie Alligator."
+        },
+        "142": {
+            "title": "PREGADO",
+            "objective": "Evite que os balões estourem."
+        },
+        "143": {
+            "title": "LANÇADOR DE FOGUETES",
+            "objective": "Lançar o foguete."
+        },
+        "144": {
+            "title": "SOPRANDO PARA CASA",
+            "objective": "Ajude Mel a chegar em casa."
+        },
+        "145": {
+            "title": "EXTERMINADOR DE BALÕES II",
+            "objective": "Tire os dois balões da tela."
+        },
+        "146": {
+            "title": "NÃO ME COMA",
+            "objective": "Mostre Mel em segurança para sua casa."
+        },
+        "147": {
+            "title": "COMO UM BOM VIZINHO",
+            "objective": "Explodir as paredes da casa de madeira à direita."
+        },
+        "148": {
+            "title": "TREINAMENTO DE BALDE",
+            "objective": "Dispare o foguete."
+        },
+        "149": {
+            "title": "MEL AO RESGATE",
+            "objective": "Acompanhe Mel e seu irmão em segurança para casa."
+        },
+        "150": {
+            "title": "HORA DO CHÁ",
+            "objective": "É hora do chá. Ferva a água na chaleira."
+        },
+        "151": {
+            "title": "BASQUETE E BOLICHE",
+            "objective": "Jogue a bola de basquete na caixa de tijolos."
+        },
+        "152": {
+            "title": "BALÃO AO REDOR",
+            "objective": "Coloque o balão na cesta de tubos no canto inferior direito da tela."
+        },
+        "153": {
+            "title": "TRABALHO DE BALDE",
+            "objective": "Mande a bola de basquete para fora da tela."
+        },
+        "154": {
+            "title": "VEM PARA CASA MEL",
+            "objective": "Ajude Mel a chegar em sua casa."
+        },
+        "155": {
+            "title": "QUEIJO",
+            "objective": "Guie Mort e seus amigos até a toca do rato."
+        },
+        "156": {
+            "title": "EXPERITO: ONDE FICA MINHA CASA?",
+            "objective": "Ajude Mel e seus amigos a voltar para casa. Entregue um carinha em cada casa."
+        },
+        "157": {
+            "title": "EXPERT: LIMPAR O CAMINHO",
+            "objective": "Tire os dois foguetes do topo da tela."
+        },
+        "158": {
+            "title": "EXPERITO: 10-9-8...",
+            "objective": "Lançar o foguete."
+        },
+        "159": {
+            "title": "EXPERT: LIMPAR O CAMINHO II",
+            "objective": "Ajude o foguete a explodir no topo da tela."
+        },
+        "160": {
+            "title": "EXPERT: UMA LONGA CAMINHADA",
+            "objective": "Acompanhe Mel e seus amigos até sua casa."
+        }
+    },
+    "help": {
+        "title": "TIM Windows",
+        "topics": {
+            "16": {
+                "title": "Conteúdo",
+                "paragraphs": {
+                    "1": {
+                        "1": "The Incredible Machine",
+                        "2": " para Microsoft Windows (tm)"
+                    },
+                    "2": {
+                        "1": "Conteúdo"
+                    },
+                    "3": {
+                        "1": "Painel de controle",
+                        "3": "Selecionando quebra-cabeças",
+                        "5": "Modo livre",
+                        "7": "Gravidade e pressão do ar",
+                        "9": "Jogando quebra-cabeças",
+                        "11": "Usando as alças do cursor inteligente",
+                        "13": "Unindo objetos",
+                        "15": "Operando sua máquina",
+                        "17": "Exemplo de solução"
+                    }
+                }
+            },
+            "17": {
+                "title": "Painel de controle",
+                "paragraphs": {
+                    "1": {
+                        "1": "Painel de controle"
+                    },
+                    "2": {
+                        "1": "O ",
+                        "3": " leva você imediatamente ao quebra-cabeça selecionado, clique em ",
+                        "5": " para ajustar o volume. O ",
+                        "7": " limpa todas as partes atualmente na tela e permite reiniciar um quebra-cabeça. O ",
+                        "9": " sai de Incredible Machine. O ",
+                        "11": " leva você ao menu de seleção de quebra-cabeças. O ",
+                        "13": " leva você para ",
+                        "14": "Modo livre",
+                        "15": "."
+                    }
+                }
+            },
+            "18": {
+                "title": "Selecionar quebra-cabeças",
+                "paragraphs": {
+                    "1": {
+                        "1": "Selecionando quebra-cabeças"
+                    },
+                    "2": {
+                        "1": "Para selecionar o quebra-cabeça predefinido número um:"
+                    },
+                    "3": {
+                        "1": "Do ",
+                        "2": "Painel de controle",
+                        "3": ", clique no ",
+                        "5": " ícone de seta ou clique em qualquer lugar da tela onde o cursor inteligente diz ",
+                        "6": "jogar",
+                        "7": ". Os objetivos de cada quebra-cabeça estão descritos no painel de controle. Para retornar ao painel de controle clique com o botão direito do mouse. As peças predefinidas não podem ser movidas."
+                    },
+                    "4": {
+                        "1": "Para selecionar outros quebra-cabeças predefinidos"
+                    },
+                    "5": {
+                        "1": "No painel de controle, clique no ícone do quebra-cabeça ",
+                        "3": ". Isso o levará ao menu de seleção de quebra-cabeças. Destaque o quebra-cabeça que deseja jogar e clique na grande seta verde ",
+                        "5": " no canto inferior direito da tela. Você deve resolver os quebra-cabeças predefinidos em ordem, começando pelo número um. Existem mais de 75 níveis de quebra-cabeças. Depois de resolver um quebra-cabeça, você receberá uma senha para acesso posterior. As senhas são úteis se você quiser passar de nível ou experimentar um quebra-cabeça que um de seus amigos já resolveu. Sua versão de ",
+                        "6": "The Incredible Machine",
+                        "7": " saberá quais quebra-cabeças foram resolvidos e permitirá acesso gratuito a eles a qualquer momento."
+                    }
+                }
+            },
+            "19": {
+                "title": "Modo livre",
+                "paragraphs": {
+                    "1": {
+                        "1": "Modo livre"
+                    },
+                    "2": {
+                        "1": "Do ",
+                        "2": "Painel de controle",
+                        "3": ", clique no ícone de chave inglesa. Você será perguntado se deseja entrar no modo de formato livre. Neste modo, você pode construir qualquer máquina que imaginar.",
+                        "5": "Para salvar sua máquina para uso posterior, clique com o botão direito do mouse na tela principal do jogo para acessar o painel de controle e clique no ícone salvar. ",
+                        "8": "Para reproduzir uma máquina de formato livre salva anteriormente, clique no ícone de carregamento. ",
+                        "10": "  Selecione a máquina que deseja carregar e clique no botão carregar. Alguns exemplos de máquinas malucas estão incluídos para seu prazer visual."
+                    }
+                }
+            },
+            "20": {
+                "title": "Gravidade e pressão do ar",
+                "paragraphs": {
+                    "1": {
+                        "1": "Gravidade e pressão do ar"
+                    },
+                    "2": {
+                        "1": "Em ",
+                        "2": "Modo livre",
+                        "3": ", você pode ajustar a gravidade ",
+                        "5": " da gravidade zero (ausência de peso) até uma gravidade tão forte quanto a do planeta Saturno. Você pode ajustar a pressão do ar ",
+                        "7": " desde nenhuma pressão, como no espaço profundo, até uma pressão tão grande quanto a encontrada no fundo do oceano. Esses fatores afetarão a física da sua máquina. Para ajustar a gravidade e a pressão do ar, mova os controles deslizantes para a esquerda ou para a direita ao longo dos gráficos na ",
+                        "8": "Painel de controle",
+                        "9": "."
+                    }
+                }
+            },
+            "21": {
+                "title": "Jogando quebra-cabeças",
+                "paragraphs": {
+                    "1": {
+                        "1": "Jogando quebra-cabeças"
+                    },
+                    "2": {
+                        "1": "Depois de selecionar um quebra-cabeça, você irá para a tela principal do jogo. A partir daqui, todas as ações são controladas pelo mouse e pelas \"alças\" do cursor inteligente.",
+                        "3": "  Estas são as pequenas \"alças\" ilustradas que aparecem ao lado de um objeto quando você o arrasta para a tela de jogo. clicando nas \"alças\" você pode manipular um objeto de várias maneiras."
+                    }
+                }
+            },
+            "22": {
+                "title": "Usando as alças do cursor inteligente",
+                "paragraphs": {
+                    "1": {
+                        "1": "Para usar as alças do cursor inteligente"
+                    },
+                    "2": {
+                        "1": "Arraste um objeto para o lugar, clique uma vez com o botão esquerdo do mouse para posicionar o objeto e, a seguir, clique uma vez com o ponteiro sobre a \"alça\" ilustrada que deseja usar. As \"alças\" aparecem nas seguintes formas básicas:",
+                        "3": "Ferramenta de tamanho:",
+                        "4": " ",
+                        "6": " Altera o tamanho das peças da máquina.",
+                        "8": "Lixo:",
+                        "9": " ",
+                        "11": " Coloca um objeto de volta no compartimento de peças. Seu cursor se transformará em um ponteiro com setas de reciclagem.",
+                        "13": "Setas Vermelhas:",
+                        "14": " ",
+                        "16": " Vire um objeto ou mude sua direção."
+                    },
+                    "3": {
+                        "1": "Bloquear:",
+                        "2": " ",
+                        "4": " \"Bloquear\" um objeto no lugar. Isto só está disponível em ",
+                        "5": "Modo livre",
+                        "6": ".",
+                        "9": "Seu cursor também pode assumir as seguintes formas. Eles não aparecem como alças:",
+                        "11": "Assistir:",
+                        "12": " ",
+                        "14": " \"Aguarde\" - este ícone indica que o jogo precisa acessar informações do disco.",
+                        "16": "Seta/Mão:",
+                        "17": " ",
+                        "19": " Mova objetos de um lugar para outro. Clique uma vez com o botão esquerdo do mouse para pegar ou soltar um objeto."
+                    }
+                }
+            },
+            "23": {
+                "title": "Unindo objetos",
+                "paragraphs": {
+                    "1": {
+                        "1": "Unindo objetos"
+                    },
+                    "2": {
+                        "1": "Para construir sua máquina, você pode unir objetos arrastando-os um ao lado do outro. Para prender itens como correias de transmissão ou corda, arraste-os até a parte onde deseja prendê-los. Clique uma vez no ponto onde deseja anexar e o ícone do ponteiro mudará para uma linha vermelha. Estique a linha entre as partes desejadas e clique uma vez com o botão esquerdo do mouse para anexar.",
+                        "4": "Conecte as peças elétricas movendo-as para perto de uma tomada. Por exemplo, coloque um ventilador elétrico próximo a uma tomada e um plugue elétrico aparecerá quando a peça estiver próxima o suficiente para ser conectada. Afaste a peça da tomada e o plugue desaparecerá."
+                    }
+                }
+            },
+            "24": {
+                "title": "Operando sua máquina",
+                "paragraphs": {
+                    "1": {
+                        "1": "Para operar sua máquina:"
+                    },
+                    "2": {
+                        "1": "Clique no ícone inicial – Um corredor nos blocos iniciais – no canto superior direito da tela de jogo. Para parar sua máquina, clique uma vez com o botão esquerdo do mouse, em qualquer lugar."
+                    }
+                }
+            },
+            "25": {
+                "title": "Exemplo de solução",
+                "paragraphs": {
+                    "1": {
+                        "1": "Um exemplo de solução:"
+                    },
+                    "2": {
+                        "3": "Descrição:",
+                        "5": "A bola cai e assusta o mouse número um. Ela começa a correr em sua gaiola, que está presa à primeira esteira que começa a funcionar.",
+                        "7": "Isso faz com que a segunda bola de boliche comece a se mover. A segunda bola de boliche atinge o segundo motor movido pelo mouse, que faz o mouse número dois correr em sua gaiola, que é enganchado no segundo transportador, que então começa a girar.",
+                        "9": "Isso faz com que a terceira bola de boliche comece a se mover. A terceira bola de boliche atinge o terceiro motor movido pelo mouse, o que faz com que o mouse número três comece a correr em sua gaiola, que está presa ao terceiro transportador, que então começa a girar."
+                    },
+                    "3": {
+                        "1": "Isso faz com que a bola de basquete role pela rampa e passe pela cesta de basquete!  Viva!!!",
+                        "3": "Instruções:",
+                        "5": "1. Coloque os motores movidos pelo mouse como no diagrama acima, clicando neles com o botão esquerdo do mouse e arrastando-os para a posição. Clique novamente com o botão esquerdo do mouse para posicioná-los.",
+                        "7": "2. Conecte as correias de transmissão entre os transportadores e os motores movidos pelo mouse arrastando as correias de transmissão para a posição com o botão esquerdo do mouse e clicando uma vez onde deseja atacá-las. O cursor muda para uma linha vermelha. Estique a linha entre as peças e clique uma vez com o botão esquerdo do mouse no destino para colocar a correia de transmissão."
+                    },
+                    "4": {
+                        "1": "3. Clique na rampa com o botão esquerdo do mouse e arraste-a para o lugar ao lado da esteira superior. Clique uma vez com o botão esquerdo do mouse para posicionar.",
+                        "3": "4. Clique no ícone de execução no canto superior direito para iniciar sua máquina. Aproveitar!"
+                    }
+                }
+            }
+        }
+    }
+}

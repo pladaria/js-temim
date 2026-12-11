@@ -1,4 +1,6 @@
 export const configuration = Object.freeze({
+    // A saved choice wins; otherwise match the browser's preferred languages.
+    language: 'auto',
     assetsUrl: new URL('../win31/', import.meta.url),
     width: 640,
     height: 440,

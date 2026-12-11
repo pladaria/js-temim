@@ -10,12 +10,12 @@ import { Simulation, UnsupportedPartError } from './game/simulation.mjs';
 import { SpriteRenderer } from './graphics/sprites.mjs';
 import { InterfaceRenderer } from './graphics/interface.mjs';
 import { ORIGINAL_INTERFACE } from './data/interface.mjs';
+import { texts as TEXT } from './localization.mjs';
 import { SaveStore } from './storage.mjs';
 import { AudioBackend } from './audio.mjs';
 import { decodePuzzle } from './io/puzzle.mjs';
 import { encodeMachine } from './io/write-puzzle.mjs';
 
-const TEXT = ORIGINAL_INTERFACE.texts;
 const PANEL_BUTTONS = new Set([
     'edit',
     'quit',
@@ -24,6 +24,17 @@ const PANEL_BUTTONS = new Set([
     'confirm-freeform',
     'load',
     'save',
+]);
+const SELECTOR_BUTTONS = new Set(['previous', 'next', 'choose-puzzle']);
+const CATALOG_BUTTONS = new Set(['edit', 'catalog-next', 'confirm-clear-bin']);
+// Original update counts: 1088:00dd, 1068:1a15/1a92, and 1058:0000.
+const BUTTON_REPEAT_TICKS = new Map([
+    ['previous', 4],
+    ['next', 4],
+    ['inventory-up', 3],
+    ['inventory-down', 3],
+    ['volume-up', 8],
+    ['volume-down', 8],
 ]);
 export const Screen = Object.freeze({
     LOADING: 'loading',
@@ -75,6 +86,8 @@ export class TemimApp {
         this.pendingPart = null;
         this.hoveredPart = null;
         this.slider = null;
+        this.heldButton = null;
+        this.pressedAction = null;
         this.simulation = null;
         this.lastFrame = null;
         this.accumulator = 0;
@@ -132,15 +145,19 @@ export class TemimApp {
             options,
         );
         const release = (event) => {
-            const action = this.pressedAction;
+            const button = this.heldButton;
+            this.heldButton = null;
             this.pressedAction = null;
-            this.volumeHold = null;
             if (
-                action &&
+                button &&
                 event?.type === 'pointerup' &&
-                this.ui.hit(this.pointer.x, this.pointer.y)?.action === action
+                event.button === 0 &&
+                button.screen === this.screen &&
+                button.dialog === this.dialog &&
+                !button.repeatTicks &&
+                this.ui.hit(this.pointer.x, this.pointer.y)?.action === button.action
             )
-                this.command(action);
+                this.command(button.action);
             this.slider = null;
             if (this.editor?.resizing) {
                 this.editor.endResize();
@@ -217,7 +234,7 @@ export class TemimApp {
         if (event.button !== 0) return;
         if (this.dialog) {
             const region = this.ui.hit(this.pointer.x, this.pointer.y);
-            if (region) this.command(region.action);
+            if (region) this.pressButton(region.action, event);
             return;
         }
         if (this.playback === Playback.RUNNING || this.playback === Playback.PAUSED) {
@@ -227,15 +244,14 @@ export class TemimApp {
         const { x, y } = this.pointer;
         const region = this.ui.hit(x, y);
         if (region) {
-            if (this.screen === Screen.CONTROL_PANEL && PANEL_BUTTONS.has(region.action)) {
-                this.pressedAction = region.action;
-                this.canvas.setPointerCapture(event.pointerId);
+            if (
+                (this.screen === Screen.CONTROL_PANEL && PANEL_BUTTONS.has(region.action)) ||
+                (this.screen === Screen.PUZZLES && SELECTOR_BUTTONS.has(region.action)) ||
+                (this.screen === Screen.CATALOG && CATALOG_BUTTONS.has(region.action)) ||
+                BUTTON_REPEAT_TICKS.has(region.action)
+            ) {
+                this.pressButton(region.action, event);
                 return;
-            }
-            if (region.action === 'volume-up' || region.action === 'volume-down') {
-                this.volumeHold = region.action;
-                this.volumeAccumulator = 0;
-                this.canvas.setPointerCapture(event.pointerId);
             }
             if (/^(grow|shrink)-[xy]$/.test(region.action)) {
                 this.editor.beginResize(
@@ -305,11 +321,51 @@ export class TemimApp {
         } else if (!part) this.editor.selection = null;
     }
 
+    pressButton(action, event) {
+        this.heldButton = {
+            action,
+            screen: this.screen,
+            dialog: this.dialog,
+            repeatTicks: this.dialog ? 0 : (BUTTON_REPEAT_TICKS.get(action) ?? 0),
+            elapsed: 0,
+        };
+        this.pressedAction = action;
+        this.canvas.setPointerCapture(event.pointerId);
+        if (this.heldButton.repeatTicks) this.command(action);
+    }
+
+    buttonIsActive() {
+        const button = this.heldButton;
+        return (
+            button &&
+            button.screen === this.screen &&
+            button.dialog === this.dialog &&
+            this.pointer.inside &&
+            this.ui.hit(this.pointer.x, this.pointer.y)?.action === button.action
+        );
+    }
+
+    updateButtonRepeat(elapsed) {
+        const button = this.heldButton;
+        if (!button?.repeatTicks) return;
+        if (!this.buttonIsActive()) {
+            button.elapsed = 0;
+            return;
+        }
+        button.elapsed += elapsed;
+        const interval = (button.repeatTicks * 1000) / this.options.updatesPerSecond;
+        while (button.elapsed >= interval) {
+            button.elapsed -= interval;
+            this.command(button.action);
+        }
+    }
+
     keyDown(event) {
         this.audio.unlock();
         if (
             event.target instanceof HTMLInputElement ||
             event.target instanceof HTMLTextAreaElement ||
+            event.target instanceof HTMLSelectElement ||
             this.suspended
         )
             return;
@@ -321,9 +377,23 @@ export class TemimApp {
         }
         if (this.victory && !this.dialog) return;
         if (this.dialog) {
-            if (key === 'enter' || key === 'y')
-                this.command(this.dialog.buttons?.[0]?.action ?? 'close');
-            if (key === 'escape' || key === 'n') this.command('close');
+            const buttons = this.dialog.buttons ?? [{ label: TEXT.continue, action: 'close' }];
+            if (key === 'enter') {
+                event.preventDefault();
+                this.command(buttons[0].action);
+            } else if (key === 'escape') {
+                event.preventDefault();
+                this.command('close');
+            } else if (key.length === 1) {
+                // 1060:0991 compares the buttons' initial letters, provided they differ.
+                const matches = buttons.filter((button) =>
+                    button.label.trim().toLowerCase().startsWith(key),
+                );
+                if (matches.length === 1) {
+                    event.preventDefault();
+                    this.command(matches[0].action);
+                }
+            }
             return;
         }
         if ((event.ctrlKey || event.metaKey) && ['s', 'm', 'x'].includes(key)) {
@@ -343,9 +413,15 @@ export class TemimApp {
                 }
                 return;
             }
-            if (key === 'enter') this.command('choose-puzzle');
-            else if (key === 'arrowup') this.command('previous');
-            else if (key === 'arrowdown') this.command('next');
+            if (key === 'enter' || key === ' ') {
+                event.preventDefault();
+                this.command('choose-puzzle');
+                return;
+            } else if (key === 'arrowup' || key === 'arrowdown') {
+                event.preventDefault();
+                this.command(key === 'arrowup' ? 'previous' : 'next');
+                return;
+            }
         }
         if (this.descriptionFocus && this.world?.puzzle.freeform) {
             if (key === 'enter' || key === 'escape') {
@@ -657,7 +733,7 @@ export class TemimApp {
                 this.canvas.dispatchEvent(new CustomEvent('temim-help', { bubbles: true }));
                 break;
             case 'about':
-                console.info(ORIGINAL_INTERFACE.texts.about);
+                console.info(TEXT.about);
                 break;
             default:
                 console.warn('Unhandled TEMIM command:', action);
@@ -1008,14 +1084,8 @@ export class TemimApp {
                 }
             }
         }
-        if (this.volumeHold && this.lastFrame !== null && !this.suspended) {
-            this.volumeAccumulator += Math.min(250, timestamp - this.lastFrame);
-            const interval = 8000 / this.options.updatesPerSecond;
-            while (this.volumeAccumulator >= interval) {
-                if (this.ui.hit(this.pointer.x, this.pointer.y)?.action === this.volumeHold)
-                    this.command(this.volumeHold);
-                this.volumeAccumulator -= interval;
-            }
+        if (this.lastFrame !== null && !this.suspended && !document.hidden) {
+            this.updateButtonRepeat(Math.min(250, timestamp - this.lastFrame));
         }
         if (
             this.lastFrame !== null &&
@@ -1070,6 +1140,7 @@ export class TemimApp {
     }
 
     draw() {
+        this.pressedAction = this.buttonIsActive() ? this.heldButton.action : null;
         this.ui.begin();
         this.context.fillStyle = ORIGINAL_INTERFACE.palette[3];
         this.context.fillRect(0, 0, this.options.width, this.options.height);
@@ -1100,7 +1171,12 @@ export class TemimApp {
         }
         if (this.dialog) {
             this.ui.regions.length = 0;
-            this.ui.dialog(this.dialog.title, this.dialog.text, this.dialog.buttons);
+            this.ui.dialog(
+                this.dialog.title,
+                this.dialog.text,
+                this.dialog.buttons,
+                this.pressedAction,
+            );
         }
         this.canvas.style.cursor = this.ui.cursor(this.pointer) ? 'none' : 'default';
     }

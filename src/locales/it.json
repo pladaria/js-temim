@@ -1,0 +1,918 @@
+{
+    "interface": {
+        "newPassword": "Nuova password",
+        "clickToContinue": "(clicca sul pulsante per continuare)",
+        "replay": "RIVEDI",
+        "advance": "AVANTI",
+        "replayTitle": "RIVEDI LA SOLUZIONE",
+        "advanceQuestion": "Vuoi passare al livello successivo o rivedere la tua soluzione a questo livello?",
+        "solvedAllTitle": "TUTTI I LIVELLI RISOLTI",
+        "solvedAllMessage": "Un lavoro INCREDIBILE! Hai risolto tutti i livelli! Scegli AVANTI per entrare nella modalità libera.",
+        "needPasswordTitle": "PASSWORD RICHIESTA",
+        "needPassword": "Devi inserire la password corretta per provare questo puzzle.",
+        "invalidScoreTitle": "CODICE PUNTEGGIO NON VALIDO",
+        "invalidScore": "Quel codice punteggio non è valido. Il tuo punteggio verrà impostato su zero.",
+        "continue": "CONTINUA",
+        "yes": "SI",
+        "no": "NO",
+        "quitTitle": "ESCI DAL GIOCO",
+        "quitQuestion": "Sei sicuro di voler abbandonare il gioco?",
+        "restartTitle": "LIVELLO RIAVVIO",
+        "restartQuestion": "Sei sicuro di voler cancellare tutte le parti e riavviare questo livello?",
+        "freeform": "MODALITÀ LIBERA",
+        "freeformQuestion": "Sei sicuro di voler accedere alla modalità a mano libera?",
+        "leaveFreeform": "ESCI DALLA MODALITÀ LIBERA",
+        "leaveFreeformQuestion": "Sei sicuro di voler uscire dalla modalità a mano libera?",
+        "gravityTitle": "GRAVITÀ BLOCCATA",
+        "gravityWarning": "Puoi modificare la forza gravitazionale solo in modalità forma libera.",
+        "pressureTitle": "PRESSIONE BLOCCATA",
+        "pressureWarning": "È consentito modificare la pressione dell'aria solo in modalità a mano libera.",
+        "clearBinTitle": "SVUOTA IL CONTENITORE",
+        "clearBinQuestion": "Sei sicuro di voler svuotare il contenitore delle parti?",
+        "adjustBin": "MODIFICA I PEZZI",
+        "selectPuzzle": "SCEGLI UN LIVELLO",
+        "password": "PASSWORD",
+        "descriptionPlaceholder": "(Clicca qui per inserire la descrizione)",
+        "badPasswordTitle": "PASSWORD NON VALIDA",
+        "badPassword": "Questa non è una password valida.",
+        "about": "The Even More Incredible Machine\nVersione 1.02\n\nVersione Windows di Presage Dev.\nProgrammato da Bruce von Kugelgen",
+        "puzzleTitle": "LIVELLO {number}: {title}",
+        "puzzleCompleted": "LIVELLO {number} COMPLETATO!",
+        "totalBonus": "Punti bonus totali: {points}",
+        "controlPanel": "Pannello di controllo",
+        "gravity": "Gravità",
+        "airPressure": "Pressione dell'aria"
+    },
+    "menus": {
+        "groups": {
+            "file": "File",
+            "sound": "Suono",
+            "speed": "Velocità",
+            "help": "Aiuto"
+        },
+        "commands": {
+            "newLevel": "Nuovo livello...",
+            "loadMachine": "Carica macchina...",
+            "saveMachine": "Salva macchina...",
+            "exit": "Esci",
+            "soundOn": "Suono attivato",
+            "musicOn": "Musica attiva",
+            "fasterRopeUpdate": "Aggiorna le corde più velocemente",
+            "help": "Aiuto",
+            "about": "Informazioni su TIM..."
+        }
+    },
+    "browser": {
+        "title": "The Even More Incredible Machine",
+        "language": "Lingua",
+        "gameMenu": "Menu di gioco",
+        "gameCanvas": "Gioco The Even More Incredible Machine",
+        "canvasUnsupported": "Questo gioco richiede un browser con supporto Canvas 2D.",
+        "helpTopic": "Argomento della guida",
+        "closeHelp": "Chiudi aiuto"
+    },
+    "puzzles": {
+        "1": {
+            "title": "TUTORIAL: MANDA LA PALLA NEL CANESTRO",
+            "objective": "Fai passare la palla da basket nel canestro."
+        },
+        "2": {
+            "title": "TUTORIAL: IMMAGINI SPECULARI",
+            "objective": "Metti entrambe le palle da bowling nei cestini di metallo. Per risolvere questo enigma devi posizionare e capovolgere la gabbia per topi e poi agganciare la cinghia di trasmissione al nastro trasportatore."
+        },
+        "3": {
+            "title": "TUTORIAL: SOFFIETTI E PALLONCINI",
+            "objective": "Devi far scoppiare tutti i palloncini."
+        },
+        "4": {
+            "title": "TUTORIAL: CAPOVOLGI, CAPOVOLGI, CAPOVOLGI",
+            "objective": "Il tuo obiettivo è far cadere la palla da bowling dal fondo dello schermo."
+        },
+        "5": {
+            "title": "TUTORIAL: PUNCH OUT",
+            "objective": "Usa i guantoni da boxe per colpire con la palla da baseball i tubi di metallo."
+        },
+        "6": {
+            "title": "TUTORIAL: RIMBALZARE SU MORT",
+            "objective": "Fai correre Mort il topo nella sua gabbia colpendo la gabbia con la palla da basket."
+        },
+        "7": {
+            "title": "TUTORIAL: JACK DICE \"CIAO BOB\"",
+            "objective": "Fai in modo che il jack-in-the-box rompa la boccia di Bob the Fish."
+        },
+        "8": {
+            "title": "TUTORIAL: INCLINAZIONE DEI MULINI A VENTO",
+            "objective": "Tutto quello che devi fare è far scoppiare il palloncino. Tieni presente che devi girare il mulino a vento per selezionare la direzione in cui gira."
+        },
+        "9": {
+            "title": "TUTORIAL: ABBASSARE TUTTI I SECCHI",
+            "objective": "Il tuo obiettivo è abbassare tutti e tre i secchi. Per fare questo devi tagliare entrambe le corde con le forbici."
+        },
+        "10": {
+            "title": "TUTORIAL: BANG, BANG, BANG",
+            "objective": "Devi sparare con tutte e tre le pistole."
+        },
+        "11": {
+            "title": "TUTORIAL: COME UN URAGANO",
+            "objective": "Il tuo obiettivo è accendere tutti i ventilatori elettrici. È necessario premere l'interruttore della luce per fornire alimentazione alla presa elettrica. Lo stato iniziale di tutte le spine è spento."
+        },
+        "12": {
+            "title": "TUTORIAL: GENERATORI E MOTORI",
+            "objective": "Fai cadere la pallina da tennis nel foro del tubo. I generatori prenderanno il movimento di rotazione e forniranno elettricità. Il motore elettrico deve essere collegato per funzionare."
+        },
+        "13": {
+            "title": "TUTORIAL: METTERE GLI INGRANAGGI IN MOTO",
+            "objective": "Il tuo obiettivo è far girare tutti gli ingranaggi sullo schermo. La luce brillante sul pannello solare renderà attiva la spina elettrica."
+        },
+        "14": {
+            "title": "TUTORIAL: ACCENSIONE DI UNA FUSIBILE",
+            "objective": "Il tuo obiettivo è sparare con tutti i cannoni. Dovrai capovolgere una delle lenti d'ingrandimento in modo che la luce sia focalizzata correttamente."
+        },
+        "15": {
+            "title": "TUTORIAL: BOOM, BOOM, BANG",
+            "objective": "Tutto quello che devi fare è sparare con il cannone."
+        },
+        "16": {
+            "title": "TUTORIAL: BLASTOFF",
+            "objective": "Devi accendere la candela."
+        },
+        "17": {
+            "title": "TUTORIAL: FARE UN PO' DI ESPLOSIONE",
+            "objective": "Il tuo obiettivo è spingere verso il basso entrambi i detonatori di dinamite e far esplodere la dinamite. Assicurati di far esplodere tutta la dinamite presente sul campo di gioco."
+        },
+        "18": {
+            "title": "TUTORIAL: INVIARE A MORT IL TOPO A CASA",
+            "objective": "Porta Mort il topo in sicurezza nella tana del topo nella parte in basso a destra dello schermo. Un acquario rotto attirerà Pokey il gatto."
+        },
+        "19": {
+            "title": "TUTORIAL: AFFARI DELLE SCIMMIE",
+            "objective": "Il tuo obiettivo è far sì che entrambe le scimmie vadano in bicicletta."
+        },
+        "20": {
+            "title": "TUTORIAL: COLMARE IL GAP",
+            "objective": "Il basket deve superare tutti gli spazi vuoti. Per risolvere questo enigma devi collegare due delle bilance con una corda che passa attraverso le pulegge. È inoltre necessario allungare una pendenza più piccola per riempire uno degli spazi vuoti."
+        },
+        "21": {
+            "title": "TUTORIAL: SALIRE SU UNA COLLINA",
+            "objective": "Fai in modo che la palla salga sulla collina e butti giù il gatto Pokey dal dirupo. Per risolvere questo enigma devi posizionare le gabbie per topi in modo che la pallina ci rotoli sopra."
+        },
+        "22": {
+            "title": "GIRA, GIRA, GIRA... POP, POP, POP",
+            "objective": "Fai scoppiare tre dei quattro palloncini. Gli ingranaggi che girano faranno scoppiare tutti i palloncini che entrano in contatto con loro."
+        },
+        "23": {
+            "title": "TRUCCO DI TIRO",
+            "objective": "Il tuo obiettivo è far sì che le tre palline da baseball, ma nessuna pallina da tennis, vadano nel contenitore a destra."
+        },
+        "24": {
+            "title": "SALVA I PALLONCINI",
+            "objective": "Non far scoppiare i palloncini."
+        },
+        "25": {
+            "title": "FAI DUE PALLONCINI",
+            "objective": "Fai scoppiare i due palloncini più a destra."
+        },
+        "26": {
+            "title": "LASCIA LA PALLA",
+            "objective": "Devi far cadere la palla da bowling nella grotta."
+        },
+        "27": {
+            "title": "PALLONCINI SULLA LUNA",
+            "objective": "Fai scoppiare tutti e tre i palloncini. Tieni presente che sei sulla luna."
+        },
+        "28": {
+            "title": "UN BASEBALL IN OGNI PENTOLA",
+            "objective": "Il tuo obiettivo è mettere una palla da baseball in ciascuno dei contenitori di tubi di metallo."
+        },
+        "29": {
+            "title": "PESARE LA SITUAZIONE",
+            "objective": "Fai cadere la palla da baseball dal fondo dello schermo."
+        },
+        "30": {
+            "title": "SPOSTA TUTTI I PALLONCINI",
+            "objective": "Il tuo obiettivo è far scoppiare entrambi i palloncini."
+        },
+        "31": {
+            "title": "METTETE VIA LE PALLONE",
+            "objective": "Metti tutti i palloni da basket nel contenitore di legno sul lato destro dello schermo."
+        },
+        "32": {
+            "title": "SALUTO CON CINQUE PISTOLE",
+            "objective": "Il tuo obiettivo è sparare con tutte e cinque le pistole."
+        },
+        "33": {
+            "title": "UN ADDIO AI PALLONCINI",
+            "objective": "Fai scoppiare il palloncino."
+        },
+        "34": {
+            "title": "POP FA LA DONNOLA",
+            "objective": "Devi far scattare la scatola a molla."
+        },
+        "35": {
+            "title": "WHEEEEEEE!",
+            "objective": "Metti la palla da bowling nel cestino di metallo."
+        },
+        "36": {
+            "title": "POKEY E BOB SPARANO",
+            "objective": "Ferma la sparatoria tra Pokey il gatto e Bob il pesce. Devi lasciare che entrambe le pistole sparino, ma non puoi lasciare che i proiettili colpiscano Bob o Pokey."
+        },
+        "37": {
+            "title": "TOPO IN CASA",
+            "objective": "Invia Mort a casa sua nella parte in basso a sinistra dello schermo."
+        },
+        "38": {
+            "title": "DENTRO LE MURA",
+            "objective": "Devi mettere la palla da bowling all'interno dei muri di mattoni."
+        },
+        "39": {
+            "title": "TRAPPOLA POKEY IL GATTO",
+            "objective": "Devi intrappolare Pokey il gatto nella gabbia. Devi anche far entrare la palla di cannone nel secchio."
+        },
+        "40": {
+            "title": "ANDANDO IN BUCA",
+            "objective": "Fai cadere entrambi i palloni da basket nel buco del mattone."
+        },
+        "41": {
+            "title": "AIUTA POKEY A TORNARE A CASA",
+            "objective": "Devi aiutare Pokey il gatto a ritrovare la strada di casa nell'angolo in basso a destra dello schermo."
+        },
+        "42": {
+            "title": "ANELLO DI FUOCO",
+            "objective": "Fai esplodere tutta la dinamite."
+        },
+        "43": {
+            "title": "ABBASSA IL SECCHIO",
+            "objective": "Il tuo obiettivo è abbassare il secchio in modo che poggi sul muro di mattoni."
+        },
+        "44": {
+            "title": "GIOCA UN SET",
+            "objective": "Fai passare la pallina da tennis sopra la rete."
+        },
+        "45": {
+            "title": "DEVI SORRIDERE",
+            "objective": "Il tuo obiettivo è far scoppiare il palloncino."
+        },
+        "46": {
+            "title": "SALVA BOB IL PESCE",
+            "objective": "Salva Bob il pesce dalla palla di cannone che gli distruggerà la boccia dei pesci. La palla di cannone deve cadere dal fondo dello schermo."
+        },
+        "47": {
+            "title": "PRENDI UN SECCHIO",
+            "objective": "Consegna i due secchi sui tubi metallici sul fondo dello schermo. Devi consegnare un secchio su ciascun lato dello schermo."
+        },
+        "48": {
+            "title": "ESERCIZIO KELLY LA SCIMMIA",
+            "objective": "Kelly la Scimmia non fa abbastanza esercizio. Il tuo obiettivo è farla andare in bicicletta."
+        },
+        "49": {
+            "title": "SENTIRSI UN PO' FUORI",
+            "objective": "Ordina tutte le palline. Metti le palle da baseball nel contenitore di sinistra e le palline da tennis nel contenitore di destra."
+        },
+        "50": {
+            "title": "POP, POP, POP, POP E... POP",
+            "objective": "Devi far scoppiare tutti e cinque i palloncini."
+        },
+        "51": {
+            "title": "SOSTITUZIONE DELLA CIOTOLA DI BOB",
+            "objective": "Bob vuole una nuova ciotola. Rompi la sua ciotola in modo che possa ottenerne una sostitutiva."
+        },
+        "52": {
+            "title": "TRAPPOLA MORT IL TOPO",
+            "objective": "Il tuo obiettivo è far cadere la gabbia su Mort il topo."
+        },
+        "53": {
+            "title": "ALLARME ROSSO!",
+            "objective": "Devi lanciare tutti i razzi prima che i malvagi dello spazio attacchino il pianeta Terra!"
+        },
+        "54": {
+            "title": "SPEGNERE FUOCHI D'ARTIFICIO",
+            "objective": "Lancia tutti e quattro i razzi. Tutti i razzi devono volare dalla parte superiore dello schermo."
+        },
+        "55": {
+            "title": "PRENDI IL SECCHIO",
+            "objective": "Il tuo obiettivo è far sì che il guantone da boxe colpisca il secchio."
+        },
+        "56": {
+            "title": "BUON SECONDO COMPLEANNO",
+            "objective": "Devi accendere entrambe le candele."
+        },
+        "57": {
+            "title": "LASCIA MORT USCIRE DAGLI SCATOLE",
+            "objective": "Il tuo obiettivo è liberare Mort dai muri di mattoni. Mort deve cadere dal fondo dello schermo."
+        },
+        "58": {
+            "title": "ESERCIZIO TUTTI E QUATTRO I TOPI",
+            "objective": "Il tuo obiettivo è far correre tutti e quattro i topi nelle loro gabbie contemporaneamente."
+        },
+        "59": {
+            "title": "ABBASSA IL... BOOM",
+            "objective": "Il tuo obiettivo è mettere una palla di cannone nel secchio e il secchio nel buco nel muro di mattoni."
+        },
+        "60": {
+            "title": "CATAPULTA FELINA",
+            "objective": "Aiuta Pokey a raggiungere i suoi amici laggiù."
+        },
+        "61": {
+            "title": "METTI MORT IN PRIGIONE",
+            "objective": "Lascia cadere la gabbia su Mort il topo."
+        },
+        "62": {
+            "title": "ELIMINA I PALLONCINI",
+            "objective": "Devi far scoppiare tutti e tre i palloncini."
+        },
+        "63": {
+            "title": "LANCIA TUTTI I RAZZI",
+            "objective": "Lancia tutti e tre i razzi in modo che volino sopra la parte superiore dello schermo."
+        },
+        "64": {
+            "title": "SPARARE CON IL CANNONO",
+            "objective": "Accendi e spara con il cannone in ogni modo possibile."
+        },
+        "65": {
+            "title": "BREAK LA CIOTOLA DEL PESCE DI BOB",
+            "objective": "Fai in modo che la boccia dei pesci di Bob si rompa in ogni modo possibile."
+        },
+        "66": {
+            "title": "STACCATELO",
+            "objective": "Devi far cadere la palla da baseball dal piccolo muro di legno."
+        },
+        "67": {
+            "title": "DIECI, NOVE, OTTO, INIZIO SEQUENZA DI ACCENSIONE...",
+            "objective": "Il tuo obiettivo è far volare il razzo dalla parte superiore dello schermo."
+        },
+        "68": {
+            "title": "MORT-TRAPPOLA",
+            "objective": "Intrappola Mort nella gabbia."
+        },
+        "69": {
+            "title": "SPENDERE UN PO' DI LUCE",
+            "objective": "Accendi tutte le luci della casa."
+        },
+        "70": {
+            "title": "SALVA LA SQUADRA DI BOB",
+            "objective": "Salva Bob il pesce e tutti i suoi amici. Non permettere che le bocce dei pesci vengano frantumate."
+        },
+        "71": {
+            "title": "L'ALBERO DI LEGNO",
+            "objective": "Il tuo obiettivo è far cadere tutte le palline da baseball nell'asta di legno."
+        },
+        "72": {
+            "title": "POSIZIONE DI UN BUNT",
+            "objective": "Metti la palla da baseball nel secchio."
+        },
+        "73": {
+            "title": "PER ME UNA VITA DA PIRATA",
+            "objective": "Tutto quello che devi fare è sparare con il cannone."
+        },
+        "74": {
+            "title": "SCACCIA VIA I TOPI",
+            "objective": "Il tuo obiettivo è far uscire tutti i topi dalla parte inferiore dello schermo. Non lasciare che il gatto mangi nessuno dei topi."
+        },
+        "75": {
+            "title": "ESPLOSIONE",
+            "objective": "Fai esplodere tutta la dinamite."
+        },
+        "76": {
+            "title": "PALLONCINI IN PERICOLO",
+            "objective": "Non far scoppiare nessuno dei palloncini inizialmente sullo schermo."
+        },
+        "77": {
+            "title": "METTERE INSIEME LE PALLE",
+            "objective": "Il tuo obiettivo è mettere insieme la palla da bowling, la palla da basket e la palla di cannone dove si trova il palloncino nella parte in basso a sinistra dello schermo. Potrebbe essere necessario rimuovere il palloncino da quest'area per far entrare le palline."
+        },
+        "78": {
+            "title": "LIBERO POVERO POKEY IL GATTO",
+            "objective": "Devi liberare Pokey il gatto sollevando la gabbia che lo intrappola. I topi hanno bisogno di esercizio, quindi devi anche far correre tutti i topi nelle loro gabbie."
+        },
+        "79": {
+            "title": "METTI LE PALLINE NEI CESTI",
+            "objective": "Metti la palla da bowling nel canestro più alto e la palla da basket nel canestro più basso."
+        },
+        "80": {
+            "title": "BASKET SULLA LUNA",
+            "objective": "Il tuo obiettivo è far passare la palla attraverso il canestro."
+        },
+        "81": {
+            "title": "ABBATTERE IL MURO",
+            "objective": "Il tuo obiettivo è far finire la palla di cannone nel secchio."
+        },
+        "82": {
+            "title": "RIMBALZO, RIMBALZO, RIMBALZO, VANNO LE PALLINE",
+            "objective": "Trasferisci la palla da basket nel canestro di metallo nell'angolo in alto a sinistra dello schermo."
+        },
+        "83": {
+            "title": "ACCENDI IL MIO FUOCO",
+            "objective": "Devi accendere tutte le candele."
+        },
+        "84": {
+            "title": "RIMOZIONE DEL MODELLO",
+            "objective": "Devi mettere entrambe le palle di cannone nei secchi, ed entrambi i secchi e TUTTA la corda devono cadere dal fondo dello schermo."
+        },
+        "85": {
+            "title": "METTI LA GABBIA NEL BUCO",
+            "objective": "Devi trasferire la gabbia nel buco del mattone nella parte inferiore dello schermo."
+        },
+        "86": {
+            "title": "SALVA MORTE DAI GATTI",
+            "objective": "Il tuo obiettivo è guidare Mort il topo in sicurezza nella sua tana nella parte in basso a destra dello schermo."
+        },
+        "87": {
+            "title": "SU, SU E VIA",
+            "objective": "Il tuo obiettivo è far decollare il razzo."
+        },
+        "88": {
+            "title": "TUTORIAL: PORTA MEL A CASA",
+            "objective": "Mostra uno dei quattro 'Mels' nella casa. (Nota che questo puzzle mostra le azioni di tutte le nuove parti.)"
+        },
+        "89": {
+            "title": "FILM HORROR",
+            "objective": "Dai da mangiare a ciascuno dei quattro alligatori."
+        },
+        "90": {
+            "title": "PALLONCINO CHE RIMBALZA",
+            "objective": "Fai scoppiare il palloncino tra i due paraurti."
+        },
+        "91": {
+            "title": "NUOVO TENNIS",
+            "objective": "Metti la pallina da tennis nel secchio all'estrema sinistra."
+        },
+        "92": {
+            "title": "QUANDO ARRIVA IL FIASCO",
+            "objective": "Fai cadere tutte le palline dal fondo dello schermo."
+        },
+        "93": {
+            "title": "BOXE DEL GATTO",
+            "objective": "Punch Pokey Gatto."
+        },
+        "94": {
+            "title": "UNA TRAPPOLA PER TOPI MIGLIORE",
+            "objective": "Dai da mangiare a Pokey Cat lasciandogli catturare Mort Mouse."
+        },
+        "95": {
+            "title": "SULLA VIA DI CASA",
+            "objective": "Consegna Mel e tutti i suoi amici a casa."
+        },
+        "96": {
+            "title": "CAOS PALLA DI CANNONE",
+            "objective": "Fai cadere una delle palle di cannone dallo schermo."
+        },
+        "97": {
+            "title": "DANZA DEL TOPO",
+            "objective": "Mantieni i topi in movimento, ma non lasciarli cadere dallo schermo."
+        },
+        "98": {
+            "title": "ROTTURA DEL PALLONCINO",
+            "objective": "Fai scoppiare il palloncino."
+        },
+        "99": {
+            "title": "BUMING UP",
+            "objective": "Spara la palla di cannone fuori dall'area convogliata."
+        },
+        "100": {
+            "title": "OTTOPALLA NELLA BOTOLA",
+            "objective": "Rompi la boccia dei pesci di Bob."
+        },
+        "101": {
+            "title": "INFILTRAZIONE",
+            "objective": "Aiuta Pokey Cat a distruggere il castello."
+        },
+        "102": {
+            "title": "SPINGERE",
+            "objective": "Porta Mel a casa sua."
+        },
+        "103": {
+            "title": "SACRIFICIO",
+            "objective": "Salva almeno 6 topi portandoli nella loro tana."
+        },
+        "104": {
+            "title": "BUON COLPO",
+            "objective": "Spara la palla di cannone nel secchio."
+        },
+        "105": {
+            "title": "AEROBICA MATTINA",
+            "objective": "Esercita Mort Mouse senza disturbare la \"Squadra Pesci\"."
+        },
+        "106": {
+            "title": "LASCIA IL SECCHIO",
+            "objective": "Lascia cadere il secchio."
+        },
+        "107": {
+            "title": "EVASIONE",
+            "objective": "Libera Pokey Cat sollevando la gabbia."
+        },
+        "108": {
+            "title": "BOB D'ATTACCO",
+            "objective": "Rompi la boccia dei pesci di Bob."
+        },
+        "109": {
+            "title": "FARE GIRARE UN MULINO A VENTO",
+            "objective": "Ruota le pale del mulino a vento."
+        },
+        "110": {
+            "title": "LIBERA I TOPI",
+            "objective": "Libera i topi dalla prigione. Devono cadere tutti dal fondo dello schermo."
+        },
+        "111": {
+            "title": "RIMBALZO, FUOCO, POP",
+            "objective": "Lancia il razzo e colpisci Bob Fish."
+        },
+        "112": {
+            "title": "OTTO PALLA NELLA TASCA LATERALE",
+            "objective": "Butta la pallina otto nella tasca laterale sinistra, quindi sigilla la buca in modo che la pallina non possa uscire."
+        },
+        "113": {
+            "title": "BONK LA SCIMMIA",
+            "objective": "Colpisci la testa della scimmia con la palla da bowling."
+        },
+        "114": {
+            "title": "È TEMPO DI PULIRE",
+            "objective": "Aspira tutte le palline da tennis."
+        },
+        "115": {
+            "title": "BUCO NEL PAVIMENTO",
+            "objective": "Fai cadere una delle palle da baseball dallo schermo."
+        },
+        "116": {
+            "title": "TIRO DA 3 PUNTI",
+            "objective": "Metti un pallone da basket nel cestino del tubo."
+        },
+        "117": {
+            "title": "AUTISTA DI AMBULANZA",
+            "objective": "Porta Bob Fish all'ospedale. Accendi i \"fari\" dell'auto (torcia elettrica) e avvia il suo \"motore\" (gira la marcia nella ruota posteriore)."
+        },
+        "118": {
+            "title": "COLPO TRUCCO",
+            "objective": "Metti la palla da basket nel secchio."
+        },
+        "119": {
+            "title": "STERMINATORE DI PALLONCINI",
+            "objective": "Rimuovi tutti i palloncini dall'area convogliata."
+        },
+        "120": {
+            "title": "PAESE DELL'ALLIGATORE",
+            "objective": "Guida Mel sano e salvo a casa sua."
+        },
+        "121": {
+            "title": "IL LANCIO",
+            "objective": "Spara il razzo sul lato destro dello schermo."
+        },
+        "122": {
+            "title": "BOWLING VERTICALE",
+            "objective": "Fai cadere la palla da bowling dal fondo dello schermo."
+        },
+        "123": {
+            "title": "AEROBICA DELLA SCIMMIA",
+            "objective": "Esercizio Kelley Scimmia."
+        },
+        "124": {
+            "title": "LANCIAROCKET",
+            "objective": "Lancia il razzo."
+        },
+        "125": {
+            "title": "ATTRARE MORT",
+            "objective": "Fai cadere Mort nei tubi di metallo."
+        },
+        "126": {
+            "title": "SPARARE",
+            "objective": "Spara con il cannone a destra dello schermo."
+        },
+        "127": {
+            "title": "QUESTO FA SCHIFO",
+            "objective": "Risucchia Mort nel vuoto."
+        },
+        "128": {
+            "title": "LANCIA I RAZZI III",
+            "objective": "Invia il razzo."
+        },
+        "129": {
+            "title": "VENTILATORI FANTASIOSI",
+            "objective": "Libera il palloncino senza farlo scoppiare."
+        },
+        "130": {
+            "title": "MEL SPARA CON IL CANNONO",
+            "objective": "Spara con il cannone."
+        },
+        "131": {
+            "title": "LAVORO DI SQUADRA",
+            "objective": "Spara il razzo. Deve volare dalla parte superiore dello schermo."
+        },
+        "132": {
+            "title": "CONTO ALLA ROVESCIA PER IL DECOLLO",
+            "objective": "Fai volare il razzo dalla parte superiore dello schermo."
+        },
+        "133": {
+            "title": "TRASPORTI",
+            "objective": "Metti la palla da basket nel contenitore di metallo."
+        },
+        "134": {
+            "title": "ROTONDA",
+            "objective": "Lascia cadere la palla da bowling nel contenitore di legno in basso a destra sullo schermo."
+        },
+        "135": {
+            "title": "POKEY GIOCA A FLIPPER",
+            "objective": "Fai cadere la palla da baseball nel secchio."
+        },
+        "136": {
+            "title": "DEMOLIZIONE",
+            "objective": "Fai saltare in aria il muro di mattoni."
+        },
+        "137": {
+            "title": "LA TRAPPOLA",
+            "objective": "Intrappola la superball nella gabbia del tubo chiudendo la gabbia dopo che la palla è entrata."
+        },
+        "138": {
+            "title": "COLPISCI 2 PARAURTI",
+            "objective": "Colpisci i due respingenti del flipper con la palla di cannone."
+        },
+        "139": {
+            "title": "ROTTURA CIOTOLA",
+            "objective": "Rompi la boccia dei pesci di Bob."
+        },
+        "140": {
+            "title": "PALLE IN VASO",
+            "objective": "Metti una pallina in ciascuno dei tubi."
+        },
+        "141": {
+            "title": "FRENZIA DI ALIMENTAZIONE",
+            "objective": "Dai da mangiare 1 topo a ciascun Ernie Alligator."
+        },
+        "142": {
+            "title": "INCHIODATO",
+            "objective": "Evita che i palloncini scoppino."
+        },
+        "143": {
+            "title": "LANCIAROCKET",
+            "objective": "Lancia il razzo."
+        },
+        "144": {
+            "title": "BALLANDO A CASA",
+            "objective": "Aiuta Mel a tornare a casa."
+        },
+        "145": {
+            "title": "STERMINATORE DI PALLONCINI II",
+            "objective": "Togli entrambi i palloncini dallo schermo."
+        },
+        "146": {
+            "title": "NON MANGIARMI",
+            "objective": "Accompagna Mel sano e salvo a casa sua."
+        },
+        "147": {
+            "title": "COME UN BUON VICINO",
+            "objective": "Fai saltare in aria i muri della casa di legno a destra."
+        },
+        "148": {
+            "title": "FORMAZIONE A BENNA",
+            "objective": "Spara il razzo."
+        },
+        "149": {
+            "title": "MEL IN SALVATAGGIO",
+            "objective": "Scorta Mel e suo fratello sani e salvi a casa."
+        },
+        "150": {
+            "title": "L’ORA DEL TÈ",
+            "objective": "È l'ora del tè. Fai bollire l'acqua nel bollitore."
+        },
+        "151": {
+            "title": "CESTO-CIOTOLA",
+            "objective": "Spara la palla da basket nella scatola di mattoni."
+        },
+        "152": {
+            "title": "IN MONGOLFIERA",
+            "objective": "Metti il palloncino nel cestello del tubo in basso a destra sullo schermo."
+        },
+        "153": {
+            "title": "LAVORO A SECCO",
+            "objective": "Manda la palla da basket fuori dallo schermo."
+        },
+        "154": {
+            "title": "TORNA A CASA MEL",
+            "objective": "Aiuta Mel a raggiungere casa sua."
+        },
+        "155": {
+            "title": "FORMAGGIO",
+            "objective": "Guida Mort e i suoi amici nella tana dei topi."
+        },
+        "156": {
+            "title": "ESPERTO: DOV'È CASA MIA?",
+            "objective": "Aiuta Mel e i suoi amici a tornare a casa. Consegna un piccoletto in ogni casa."
+        },
+        "157": {
+            "title": "ESPERTO: SGANCIA IL PERCORSO",
+            "objective": "Fai volare entrambi i razzi dalla parte superiore dello schermo."
+        },
+        "158": {
+            "title": "ESPERTO: 10-9-8...",
+            "objective": "Lancia il razzo."
+        },
+        "159": {
+            "title": "ESPERTO: LIBERARE IL PERCORSO II",
+            "objective": "Aiuta il razzo a esplodere dalla parte superiore dello schermo."
+        },
+        "160": {
+            "title": "ESPERTO: UNA LUNGA CAMMINATA",
+            "objective": "Scorta Mel e i suoi amici a casa sua."
+        }
+    },
+    "help": {
+        "title": "TIM Windows",
+        "topics": {
+            "16": {
+                "title": "Indice",
+                "paragraphs": {
+                    "1": {
+                        "1": "The Incredible Machine",
+                        "2": " per Microsoft Windows (tm)"
+                    },
+                    "2": {
+                        "1": "Indice"
+                    },
+                    "3": {
+                        "1": "Pannello di controllo",
+                        "3": "Selezione dei puzzle",
+                        "5": "Modalità libera",
+                        "7": "Gravità e pressione dell'aria",
+                        "9": "Giocare ai puzzle",
+                        "11": "Utilizzo delle maniglie del cursore intelligente",
+                        "13": "Unione di oggetti",
+                        "15": "Funzionamento della macchina",
+                        "17": "Soluzione di esempio"
+                    }
+                }
+            },
+            "17": {
+                "title": "Pannello di controllo",
+                "paragraphs": {
+                    "1": {
+                        "1": "Pannello di controllo"
+                    },
+                    "2": {
+                        "1": "Il ",
+                        "3": " ti porta immediatamente al puzzle selezionato, clicca su ",
+                        "5": " per regolare il volume. Il ",
+                        "7": " cancella tutte le parti attualmente sullo schermo e ti consente di ricominciare un puzzle. Il ",
+                        "9": " esce da Incredible Machine. Il ",
+                        "11": " ti porta al menu di selezione del puzzle. Il ",
+                        "13": " ti porta a ",
+                        "14": "Modalità libera",
+                        "15": "."
+                    }
+                }
+            },
+            "18": {
+                "title": "Seleziona Puzzle",
+                "paragraphs": {
+                    "1": {
+                        "1": "Selezione dei puzzle"
+                    },
+                    "2": {
+                        "1": "Per selezionare il puzzle preimpostato numero uno:"
+                    },
+                    "3": {
+                        "1": "Dal ",
+                        "2": "Pannello di controllo",
+                        "3": ", fare clic su ",
+                        "5": " icona freccia o fai clic in qualsiasi punto dello schermo dove dice il cursore intelligente ",
+                        "6": "gioca",
+                        "7": ". Gli obiettivi di ogni puzzle sono descritti sul pannello di controllo. Per tornare al pannello di controllo cliccare con il tasto destro del mouse. Le parti preimpostate non possono essere spostate."
+                    },
+                    "4": {
+                        "1": "Per selezionare altri puzzle preimpostati"
+                    },
+                    "5": {
+                        "1": "Dal pannello di controllo clicca sull'icona del puzzle ",
+                        "3": ". Questo ti porterà al menu di selezione del puzzle. Evidenzia il puzzle a cui desideri giocare, quindi fai clic sulla grande freccia verde ",
+                        "5": " nell'angolo in basso a destra dello schermo. Devi risolvere i puzzle preimpostati in ordine, iniziando dal numero uno. Ci sono più di 75 livelli di puzzle. Dopo aver risolto un puzzle ti verrà data una password per l'accesso successivo. Le password sono utili se vuoi passare a un livello o provare un puzzle che uno dei tuoi amici ha già risolto. La tua versione di ",
+                        "6": "The Incredible Machine",
+                        "7": " saprà quali enigmi sono stati risolti e ti permetterà di accedervi gratuitamente in qualsiasi momento."
+                    }
+                }
+            },
+            "19": {
+                "title": "Modalità libera",
+                "paragraphs": {
+                    "1": {
+                        "1": "Modalità libera"
+                    },
+                    "2": {
+                        "1": "Dal ",
+                        "2": "Pannello di controllo",
+                        "3": ", fai clic sull'icona della chiave inglese. Ti verrà chiesto se desideri accedere alla modalità in formato libero. In questa modalità puoi costruire qualsiasi macchina tu possa immaginare.",
+                        "5": "Per salvare la macchina per un uso successivo, fare clic con il pulsante destro del mouse nella schermata di riproduzione principale per accedere al pannello di controllo, quindi fare clic sull'icona di salvataggio. ",
+                        "8": "Per riprodurre una macchina a forma libera precedentemente salvata, fare clic sull'icona di caricamento. ",
+                        "10": "  Seleziona la macchina che desideri caricare, quindi fai clic sul pulsante Carica. Alcuni esempi di macchine stravaganti sono inclusi per il tuo piacere di visione."
+                    }
+                }
+            },
+            "20": {
+                "title": "Gravità e pressione dell'aria",
+                "paragraphs": {
+                    "1": {
+                        "1": "Gravità e pressione dell'aria"
+                    },
+                    "2": {
+                        "1": "In ",
+                        "2": "Modalità libera",
+                        "3": ", puoi regolare la gravità ",
+                        "5": " da gravità zero (assenza di peso) a gravità forte come quella del pianeta Saturno. È possibile regolare la pressione dell'aria ",
+                        "7": " da nessuna pressione, come quella dello spazio profondo, a una pressione grande come quella che si trova sotto l'oceano. Questi fattori influenzeranno la fisica della tua macchina. Per regolare la gravità e la pressione dell'aria, spostare i cursori a sinistra o a destra lungo i grafici sul ",
+                        "8": "Pannello di controllo",
+                        "9": "."
+                    }
+                }
+            },
+            "21": {
+                "title": "Giocare ai puzzle",
+                "paragraphs": {
+                    "1": {
+                        "1": "Giocare ai puzzle"
+                    },
+                    "2": {
+                        "1": "Una volta selezionato un puzzle, passerai alla schermata di gioco principale. Da qui tutte le azioni sono controllate dal mouse e dalle \"maniglie\" del cursore intelligente.",
+                        "3": "  Queste sono le piccole \"maniglie\" illustrate che appaiono accanto a un oggetto quando lo trascini sulla schermata di riproduzione. cliccando sulle \"maniglie\" è possibile manipolare un oggetto in vari modi."
+                    }
+                }
+            },
+            "22": {
+                "title": "Utilizzo delle maniglie del cursore intelligente",
+                "paragraphs": {
+                    "1": {
+                        "1": "Per utilizzare le maniglie del cursore intelligente"
+                    },
+                    "2": {
+                        "1": "Trascina un oggetto in posizione, fai clic una volta con il pulsante sinistro del mouse per posizionare l'oggetto, quindi fai clic una volta con il puntatore sulla \"maniglia\" illustrata che desideri utilizzare. Le \"maniglie\" appaiono nelle seguenti forme base:",
+                        "3": "Strumento dimensione:",
+                        "4": " ",
+                        "6": " Cambia la dimensione delle parti della macchina.",
+                        "8": "Cestino:",
+                        "9": " ",
+                        "11": " Rimette un oggetto nel contenitore delle parti. Il cursore si trasformerà in un puntatore con frecce di riciclo.",
+                        "13": "Frecce rosse:",
+                        "14": " ",
+                        "16": " Capovolgi un oggetto o cambiane la direzione."
+                    },
+                    "3": {
+                        "1": "Blocca:",
+                        "2": " ",
+                        "4": " \"Blocca\" un oggetto sul posto. Questo è disponibile solo in ",
+                        "5": "Modalità libera",
+                        "6": ".",
+                        "9": "Il tuo cursore può anche assumere le seguenti forme. Questi non vengono visualizzati come maniglie:",
+                        "11": "Guarda:",
+                        "12": " ",
+                        "14": " \"Attendere prego\": questa icona indica che il gioco deve accedere alle informazioni dal disco.",
+                        "16": "Freccia/Mano:",
+                        "17": " ",
+                        "19": " Sposta oggetti da un posto all'altro. Fare clic una volta con il pulsante sinistro del mouse per raccogliere o rilasciare un oggetto."
+                    }
+                }
+            },
+            "23": {
+                "title": "Unione di oggetti",
+                "paragraphs": {
+                    "1": {
+                        "1": "Unione di oggetti"
+                    },
+                    "2": {
+                        "1": "Per costruire la tua macchina, puoi unire insieme gli oggetti trascinandoli in posizione uno accanto all'altro. Per attaccare elementi come cinghie di trasmissione o funi, trascinali sulla parte a cui desideri attaccarli. Fare clic una volta sul punto in cui si desidera allegare e l'icona del puntatore cambierà in una linea rossa. Allunga la linea tra le parti desiderate e fai clic una volta con il pulsante sinistro del mouse per collegarla.",
+                        "4": "Collegare le parti elettriche avvicinandole ad una presa. Ad esempio, posiziona un ventilatore elettrico vicino a una presa e una spina elettrica apparirà quando la parte sarà abbastanza vicina per essere collegata. Allontana la parte dalla presa e la spina scompare."
+                    }
+                }
+            },
+            "24": {
+                "title": "Funzionamento della macchina",
+                "paragraphs": {
+                    "1": {
+                        "1": "Per far funzionare la macchina:"
+                    },
+                    "2": {
+                        "1": "Fai clic sull'icona di partenza (Un corridore ai blocchi di partenza) nell'angolo in alto a destra della schermata di gioco. Per fermare la macchina, fai clic una volta con il pulsante sinistro del mouse, in un punto qualsiasi."
+                    }
+                }
+            },
+            "25": {
+                "title": "Soluzione di esempio",
+                "paragraphs": {
+                    "1": {
+                        "1": "Una soluzione campione:"
+                    },
+                    "2": {
+                        "3": "Descrizione:",
+                        "5": "La palla cade e spaventa il topo numero uno. Inizia a correre nella sua gabbia agganciata al primo nastro trasportatore che inizia a funzionare.",
+                        "7": "Questo fa sì che la seconda palla da bowling inizi a muoversi. La seconda palla da bowling colpisce il secondo motore alimentato dal topo che fa correre il topo numero due nella sua gabbia che è agganciata al secondo trasportatore che poi inizia a girare.",
+                        "9": "Questo fa sì che la terza palla da bowling inizi a muoversi. La terza palla da bowling colpisce il terzo motore alimentato dal topo che fa iniziare a correre il topo numero tre nella sua gabbia che è agganciata al terzo trasportatore che poi inizia a girare."
+                    },
+                    "3": {
+                        "1": "Questo fa rotolare la palla lungo la rampa e attraverso il canestro!  Evviva!!!",
+                        "3": "Istruzioni:",
+                        "5": "1. Posiziona i motori alimentati dal mouse come nel diagramma sopra facendo clic su di essi con il pulsante sinistro del mouse e trascinandoli in posizione. Fare nuovamente clic con il pulsante sinistro del mouse per posizionarli.",
+                        "7": "2. Collega le cinghie di trasmissione tra i trasportatori e i motori alimentati dal mouse trascinando le cinghie di trasmissione in posizione con il pulsante sinistro del mouse e facendo clic una volta nel punto in cui desideri attaccarle. Il cursore si trasforma in una linea rossa. Allunga la linea tra le parti e fai clic una volta con il pulsante sinistro del mouse sulla destinazione per posizionare la cinghia di trasmissione."
+                    },
+                    "4": {
+                        "1": "3. Fai clic sulla rampa con il pulsante sinistro del mouse e trascinala in posizione accanto al trasportatore più in alto. Fare clic una volta con il pulsante sinistro del mouse per posizionarlo.",
+                        "3": "4. Fare clic sull'icona Esegui nell'angolo in alto a destra per avviare la macchina. Godere!"
+                    }
+                }
+            }
+        }
+    }
+}

@@ -51,6 +51,22 @@ without an extra vertical offset. Plaque labels retain the original one-pixel hi
 vertically. Lines share its left edge and advance by the selected font's ascent plus one pixel. The
 port preserves the original integer centering and line-capacity rules.
 
+Button state and repetition follow the individual Windows routines:
+
+- `1060:033b/0991`: message buttons use frames 44/46/48 at rest and 45/47/49 when pressed. Pressed
+  text moves one pixel left and two down. An unambiguous initial letter activates its button,
+  including Replay and Advance; translated labels use their own initials.
+- `1088:060f/0653/069a` and `1088:1c4c/1c90/1cd4`: selector and catalog controls use the original
+  paired sprites. Release outside, capture cancellation, focus loss or a changed modal dialog cannot
+  activate a stale button.
+- `1088:00dd`: selector paging repeats every four updates. `1068:1a15/1a92`: bin paging repeats
+  every three updates. `1058:0000`: volume repeats every eight updates. Each starts on press.
+- `1060:1044`: held bin arrows overlay border-atlas frames 40 and 41 at (584, 69) and (605, 69).
+
+The large Play button's defective middle left-border tile is repaired with a clean strip from its
+original corner sprite. Objective text has eight pixels of horizontal inset and two additional
+pixels of line spacing, as requested adaptations.
+
 Pressed control frames, score reels, password checks and selection restrictions are implemented. The
 runner control has one supplied sprite frame; the port does not invent an animation for it. Browser
 font fallback and GDI driver rasterization remain comparison limits, described in the

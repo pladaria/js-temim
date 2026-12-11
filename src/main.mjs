@@ -1,13 +1,34 @@
 import { HelpArchive } from './io/help.mjs';
 import { HelpViewer } from './graphics/help.mjs';
 import { TemimApp, Screen } from './app.mjs';
-import { ORIGINAL_INTERFACE } from './data/interface.mjs';
+import {
+    catalog,
+    language,
+    menus,
+    texts,
+    LANGUAGES,
+    initializeLanguage,
+    setLanguage,
+    onLanguageChange,
+} from './localization.mjs';
 
 const app = new TemimApp(document.querySelector('#game'));
+await initializeLanguage(app.save.data.preferences);
 let helpViewer = null;
 let helpLoading = null;
 const settings = document.querySelector('#settings');
 const container = settings.querySelector('.settings-menu');
+function localizeBrowser() {
+    document.documentElement.lang = language;
+    document.title = catalog.browser.title;
+    const menuButton = settings.querySelector('summary');
+    menuButton.setAttribute('aria-label', catalog.browser.gameMenu);
+    menuButton.title = catalog.browser.gameMenu;
+    container.setAttribute('aria-label', catalog.browser.gameMenu);
+    app.canvas.setAttribute('aria-label', catalog.browser.gameCanvas);
+    app.canvas.textContent = catalog.browser.canvasUnsupported;
+}
+localizeBrowser();
 const commands = new Map([
     [102, 'puzzles'],
     [104, 'load'],
@@ -27,7 +48,39 @@ const preference = new Map([
 
 function renderMenu() {
     container.replaceChildren();
-    for (const group of ORIGINAL_INTERFACE.menus) {
+    const languageGroup = document.createElement('label');
+    languageGroup.className = 'menu-group language-setting';
+    const languageLabel = document.createElement('span');
+    languageLabel.textContent = catalog.browser.language;
+    const languageSelect = document.createElement('select');
+    languageSelect.id = 'language';
+    for (const locale of LANGUAGES) {
+        const option = document.createElement('option');
+        option.value = locale.code;
+        option.lang = locale.code;
+        option.textContent = locale.name;
+        languageSelect.append(option);
+    }
+    languageSelect.value = language;
+    languageSelect.addEventListener('change', async () => {
+        const wasFocused = document.activeElement === languageSelect;
+        languageSelect.disabled = true;
+        try {
+            if (await setLanguage(languageSelect.value)) {
+                app.save.data.preferences.language = language;
+                app.save.write();
+            }
+        } catch (error) {
+            languageSelect.value = language;
+            console.warn('Could not change language:', error);
+        } finally {
+            languageSelect.disabled = false;
+            if (wasFocused && settings.open) document.querySelector('#language')?.focus();
+        }
+    });
+    languageGroup.append(languageLabel, languageSelect);
+    container.append(languageGroup);
+    for (const group of menus) {
         const section = document.createElement('section');
         section.className = 'menu-group';
         const heading = document.createElement('div');
@@ -36,7 +89,7 @@ function renderMenu() {
         section.append(heading);
         for (const item of group.items) {
             if (!item.id) continue;
-            const [label, shortcut] = item.label.split(/[\t\b]/);
+            const { label, shortcut } = item;
             const button = document.createElement('button');
             button.type = 'button';
             button.className = 'menu-item';
@@ -72,7 +125,7 @@ function renderMenu() {
                     else {
                         const about = document.createElement('div');
                         about.className = 'about-text';
-                        about.textContent = ORIGINAL_INTERFACE.texts.about;
+                        about.textContent = texts.about;
                         section.append(about);
                     }
                 } else if (preference.has(item.id)) {
@@ -88,6 +141,22 @@ function renderMenu() {
         container.append(section);
     }
 }
+
+onLanguageChange(({ previousTexts }) => {
+    localizeBrowser();
+    if (app.dialog) {
+        const translate = (value) => {
+            const entry = Object.entries(previousTexts).find(([, text]) => text === value);
+            return entry ? texts[entry[0]] : value;
+        };
+        app.dialog.title = translate(app.dialog.title);
+        app.dialog.text = translate(app.dialog.text);
+        for (const button of app.dialog.buttons ?? []) button.label = translate(button.label);
+    }
+    helpViewer?.localize();
+    if (settings.open) renderMenu();
+    app.draw();
+});
 
 settings.addEventListener('toggle', () => {
     app.suspended = settings.open || !!helpViewer?.open;

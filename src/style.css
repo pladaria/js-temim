@@ -78,6 +78,30 @@ canvas {
     padding: 0 0 6px;
     border-bottom: 1px solid #383838;
 }
+.language-setting {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 5px 8px 12px;
+    font-size: 12px;
+    color: #aaa;
+}
+.language-setting select {
+    width: 100%;
+    min-width: 0;
+    padding: 6px;
+    border: 1px solid #555;
+    border-radius: 4px;
+    background: #262626;
+    color: #eee;
+    font:
+        14px system-ui,
+        sans-serif;
+}
+.language-setting select:focus-visible {
+    outline: 1px solid #aaa;
+    outline-offset: 2px;
+}
 .menu-group:last-child {
     border-bottom: 0;
     margin-bottom: 0;

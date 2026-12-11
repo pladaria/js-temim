@@ -60,9 +60,27 @@ Direct comparison with a running Win16 original has not been performed. In parti
   every solution accepted by the Windows version. Complex rope/teeter/contact chains need broader
   differential fixtures before claiming complete behavioral equivalence.
 
+## Remaining interface differences
+
+- Original Tab navigation (`1058:0ada`, `1088:0508`, `1060:0bb9`) cycles control targets by
+  repositioning the game pointer. The port currently implements direct keyboard shortcuts but does
+  not reproduce this navigation.
+- Freeform descriptions and password entry use append/backspace editing. The original routines
+  (`1058:0f36`, `10b0:0939/0ac3`) also support caret positioning and editing within the text.
+- `1068:08d7` contains edge scrolling by 16 pixels. The port keeps its camera fixed. All 160
+  supplied numbered puzzles have (-8, -8) scroll limits, so this is not a missing area of those
+  maps; support for other scroll limits remains incomplete.
+
+The interface review checked button states and repetition, gravity/pressure input and the original
+atmosphere formulas, and sampled victory predicates 2, 97, 99, 104 and 117 against the disassembly.
+It did not establish complete simulation equivalence. The trajectory/timing comparison limits above
+still apply.
+
 ## Preserved quirks and explicit adaptations
 
 - The original manual-based copy-protection check is omitted.
+- The large selector Play button uses a repaired original border tile. Objective text has the
+  requested extra horizontal padding and line spacing.
 
 - Conveyor and gear negative velocity saturation quirks are retained.
 - `10a8:1e46` reads the preceding list item when applying its rope insertion exception.

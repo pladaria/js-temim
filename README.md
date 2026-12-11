@@ -9,8 +9,10 @@ effects, freeform editing and local saves. See
 
 ## Improvements / Changes over the original Windows edition
 
-- High-resolution Canvas text
-- Enhanced MIDI playback with SpessaSynth and the GeneralUser GS instrument bank.
+- High-resolution font rendering
+- Game text translated into multiple languages.
+- Enhanced MIDI playback with [SpessaSynth](https://github.com/spessasus/spessasynth_core) and the
+  [GeneralUser GS instrument bank](https://github.com/mrbumpy409/GeneralUser-GS).
 - Automatic local saves for progress, designs and preferences.
 - Manual-based copy-protection check removed.
 
@@ -23,7 +25,7 @@ npm install
 npm start
 ```
 
-Open <http://localhost:8000/>. Requires Node.js 20 or later; no build step is needed.
+Open <http://localhost:8000/>. Requires Node.js 20.10 or later; no build step is needed.
 
 ## Controls
 
@@ -39,6 +41,13 @@ Open <http://localhost:8000/>. Requires Node.js 20 or later; no build step is ne
   original help document.
 - Designs and preferences save to localStorage. Freeform machines can be imported/exported as `.TIM`
   files from the control panel or gear menu.
+
+## Localization
+
+Choose a language in the gear menu; your choice is saved locally. On first use, the game matches
+your browser's preferred languages, falling back to English.
+
+Interface, puzzle and help translations are in [src/locales](src/locales/README.md).
 
 ## References and acknowledgments
 

@@ -1,0 +1,918 @@
+{
+    "interface": {
+        "newPassword": "Nieuw wachtwoord",
+        "clickToContinue": "(klik op de knop om door te gaan)",
+        "replay": "TERUGKIJKEN",
+        "advance": "VOLGENDE",
+        "replayTitle": "OPLOSSING TERUGKIJKEN",
+        "advanceQuestion": "Wil je naar de volgende puzzel of je oplossing voor deze puzzel nog eens bekijken?",
+        "solvedAllTitle": "ALLE PUZZELS OPGELOST",
+        "solvedAllMessage": "ONGELOOFLIJK goed gedaan! Je hebt alle puzzels opgelost! Kies VOLGENDE om naar de vrije modus te gaan.",
+        "needPasswordTitle": "WACHTWOORD VEREIST",
+        "needPassword": "Je moet het juiste wachtwoord invoeren om deze puzzel te kunnen proberen.",
+        "invalidScoreTitle": "ONGELDIGE SCORECODE",
+        "invalidScore": "Die scorecode is ongeldig. Je score wordt op nul gezet.",
+        "continue": "VERDER",
+        "yes": "JA",
+        "no": "NEE",
+        "quitTitle": "STOP HET SPEL",
+        "quitQuestion": "Weet je zeker dat je het spel wilt verlaten?",
+        "restartTitle": "HERSTARTNIVEAU",
+        "restartQuestion": "Weet je zeker dat je alle onderdelen wilt wissen en dit level opnieuw wilt starten?",
+        "freeform": "VRIJE MODUS",
+        "freeformQuestion": "Weet je zeker dat je naar de vrije vormmodus wilt gaan?",
+        "leaveFreeform": "VRIJE MODUS VERLATEN",
+        "leaveFreeformQuestion": "Weet je zeker dat je de vrije-vormmodus wilt verlaten?",
+        "gravityTitle": "ZWAARTEKRACHT STAAT VAST",
+        "gravityWarning": "Je mag de zwaartekracht alleen in de vrijevormmodus wijzigen.",
+        "pressureTitle": "LUCHTDRUK STAAT VAST",
+        "pressureWarning": "Je mag de luchtdruk alleen in de vrijevormmodus wijzigen.",
+        "clearBinTitle": "ONDERDELENBAK LEGEN",
+        "clearBinQuestion": "Weet je zeker dat je de onderdelenbak wilt leegmaken?",
+        "adjustBin": "ONDERDELENBAK AANPASSEN",
+        "selectPuzzle": "PUZZEL KIEZEN",
+        "password": "WACHTWOORD",
+        "descriptionPlaceholder": "(Klik hier om de beschrijving in te voeren)",
+        "badPasswordTitle": "ONGELDIG WACHTWOORD",
+        "badPassword": "Dat is geen geldig wachtwoord.",
+        "about": "The Even More Incredible Machine\nVersie 1.02\n\nWindows-versie door Presage Dev.\nGeprogrammeerd door Bruce von Kugelgen",
+        "puzzleTitle": "PUZZEL {number}: {title}",
+        "puzzleCompleted": "PUZZEL {number} OPGELOST!",
+        "totalBonus": "Totaal aantal bonuspunten: {points}",
+        "controlPanel": "Bedieningspaneel",
+        "gravity": "Zwaartekracht",
+        "airPressure": "Luchtdruk"
+    },
+    "menus": {
+        "groups": {
+            "file": "Bestand",
+            "sound": "Geluid",
+            "speed": "Snelheid",
+            "help": "Hulp"
+        },
+        "commands": {
+            "newLevel": "Nieuw niveau...",
+            "loadMachine": "Machine laden...",
+            "saveMachine": "Machine opslaan...",
+            "exit": "Afsluiten",
+            "soundOn": "Geluid aan",
+            "musicOn": "Muziek aan",
+            "fasterRopeUpdate": "Touwen sneller bijwerken",
+            "help": "Help",
+            "about": "Over TIM..."
+        }
+    },
+    "browser": {
+        "title": "The Even More Incredible Machine",
+        "language": "Taal",
+        "gameMenu": "Spelmenu",
+        "gameCanvas": "Spel The Even More Incredible Machine",
+        "canvasUnsupported": "Voor dit spel is een browser met Canvas 2D-ondersteuning vereist.",
+        "helpTopic": "Help-onderwerp",
+        "closeHelp": "Hulp sluiten"
+    },
+    "puzzles": {
+        "1": {
+            "title": "TUTORIAL: DE BAL DOOR DE RING",
+            "objective": "Laat de basketbal door de ring gaan."
+        },
+        "2": {
+            "title": "TUTORIAL: SPIEGELAFBEELDEN",
+            "objective": "Plaats beide bowlingballen in de metalen manden. Om deze puzzel op te lossen moet je de muizenkooi plaatsen en omdraaien en vervolgens de aandrijfriem aan de transportband bevestigen."
+        },
+        "3": {
+            "title": "TUTORIAL: BALGEN EN BALLONNEN",
+            "objective": "Je moet alle ballonnen laten knappen."
+        },
+        "4": {
+            "title": "TUTORIAL: OMDRAAIEN, OMDRAAIEN, OMDRAAIEN",
+            "objective": "Je doel is om de bowlingbal van de onderkant van het scherm te laten vallen."
+        },
+        "5": {
+            "title": "TUTORIAL: PONS UIT",
+            "objective": "Gebruik de bokshandschoenen om de honkbal tegen de metalen buizen te slaan."
+        },
+        "6": {
+            "title": "TUTORIAL: OVERSTUIGEN NAAR MORT",
+            "objective": "Laat Mort de Muis door zijn kooi rennen door met de basketbal op de kooi te slaan."
+        },
+        "7": {
+            "title": "TUTORIAL: JACK ZEGT: \"HALLO BOB\"",
+            "objective": "Laat de jack-in-the-box de vissenkom van Bob de Vis breken."
+        },
+        "8": {
+            "title": "TUTORIAL: KANTELEN BIJ WINDMOLENS",
+            "objective": "Het enige wat je hoeft te doen is de ballon laten knappen. Merk op dat je de windmolen moet omdraaien om te selecteren in welke richting hij draait."
+        },
+        "9": {
+            "title": "TUTORIAL: LAAT ALLE EMMERS LATEN",
+            "objective": "Je doel is om alle drie de emmers te laten zakken. Om dit te doen moet je beide touwen doorknippen met de schaar."
+        },
+        "10": {
+            "title": "TUTORIAL: BANG, BANG, BANG",
+            "objective": "Je moet met alle drie de wapens schieten."
+        },
+        "11": {
+            "title": "TUTORIAL: ALS EEN ORKAAN",
+            "objective": "Je doel is om alle elektrische ventilatoren aan te zetten. U moet de lichtschakelaar omzetten om de stekker van stroom te voorzien. De beginstatus van alle stekkers is uitgeschakeld."
+        },
+        "12": {
+            "title": "TUTORIAL: GENERATOREN EN MOTOREN",
+            "objective": "Laat de tennisbal in het pijpgat vallen. Generatoren zullen draaiende bewegingen maken en elektriciteit leveren. De elektromotor moet zijn aangesloten om te kunnen werken."
+        },
+        "13": {
+            "title": "TUTORIAL: DE VERSNELLINGEN IN BEWEGING ZETTEN",
+            "objective": "Je doel is om alle tandwielen op het scherm te laten draaien. Als er licht op het zonnepaneel schijnt, wordt de stekker actief."
+        },
+        "14": {
+            "title": "TUTORIAL: EEN ZEKERING AANSTEKEN",
+            "objective": "Je doel is om alle kanonnen af te vuren. U moet een van de vergrootglazen omdraaien, zodat het licht correct wordt scherpgesteld."
+        },
+        "15": {
+            "title": "TUTORIAL: BOOM, BOOM, BANG",
+            "objective": "Het enige wat je hoeft te doen is het kanon afvuren."
+        },
+        "16": {
+            "title": "TUTORIAL: BLASTOFF",
+            "objective": "Je moet de kaars aansteken."
+        },
+        "17": {
+            "title": "TUTORIAL: ENKEL BLASTEN DOEN",
+            "objective": "Je doel is om beide dynamietontstekers naar beneden te duwen en het dynamiet te laten ontploffen. Zorg ervoor dat je al het dynamiet dat zich op het speelveld bevindt, laat ontploffen."
+        },
+        "18": {
+            "title": "TUTORIAL: MORT DE MUIS NAAR HUIS STUREN",
+            "objective": "Breng Mort de Muis veilig naar het muizenhol rechtsonder in het scherm. Een kapotte vissenkom zal Pokey de Kat aantrekken."
+        },
+        "19": {
+            "title": "TUTORIAL: AAPBUSINESS",
+            "objective": "Je doel is om beide apen te laten fietsen."
+        },
+        "20": {
+            "title": "TUTORIAL: DE KLOOF OVERBRUGGEN",
+            "objective": "De basketbal moet alle gaten overbruggen. Om deze puzzel op te lossen, moet je twee van de wipplanken met elkaar verbinden met een touw dat door de katrollen loopt. Je moet ook een helling kleiner maken om een ​​van de gaten op te vullen."
+        },
+        "21": {
+            "title": "TUTORIAL: EEN HEUVEL BEKLIMMEN",
+            "objective": "Laat de bal de heuvel beklimmen en sla Pokey de Kat van de klif. Om deze puzzel op te lossen moet je de muizenkooien zo plaatsen dat de bal eroverheen rolt."
+        },
+        "22": {
+            "title": "DRAAIEN, DRAAIEN, DRAAIEN... POP, POP, POP",
+            "objective": "Knal drie van de vier ballonnen kapot. Tandwielen die draaien, laten alle ballonnen knallen die ermee in contact komen."
+        },
+        "23": {
+            "title": "TRUCSCHIETEN",
+            "objective": "Je doel is om de drie honkballen, maar geen van de tennisballen, in de container aan de rechterkant te laten gaan."
+        },
+        "24": {
+            "title": "BEWAAR DE BALLONNEN",
+            "objective": "Laat geen van de ballonnen knallen."
+        },
+        "25": {
+            "title": "POP TWEE BALLONNEN",
+            "objective": "Laat de twee meest rechtse ballonnen knallen."
+        },
+        "26": {
+            "title": "DE BAL LATEN LATEN",
+            "objective": "Je moet de bowlingbal in de grot laten vallen."
+        },
+        "27": {
+            "title": "BALLONNEN PLAATSEN OP DE MAAN",
+            "objective": "Knal alle drie de ballonnen kapot. Merk op dat je op de maan bent."
+        },
+        "28": {
+            "title": "EEN HONKBAL IN ELKE POT",
+            "objective": "Je doel is om één honkbal in elk van de metalen pijpcontainers te plaatsen."
+        },
+        "29": {
+            "title": "DE SITUATIE WEGGEN",
+            "objective": "Laat de honkbal van de onderkant van het scherm vallen."
+        },
+        "30": {
+            "title": "POP ALLE BALLONNEN",
+            "objective": "Je doel is om beide ballonnen te laten knappen."
+        },
+        "31": {
+            "title": "ZEG DE BASKETBALLEN OP",
+            "objective": "Plaats alle basketballen in de houten container aan de rechterkant van het scherm."
+        },
+        "32": {
+            "title": "VIJF KONISTREEF",
+            "objective": "Je doel is om alle vijf de wapens af te schieten."
+        },
+        "33": {
+            "title": "AFSCHEID VAN BALLONNEN",
+            "objective": "Plaat de ballon."
+        },
+        "34": {
+            "title": "POP GAAT DE WEZEL",
+            "objective": "Je moet ervoor zorgen dat de jack-in-the-box omhoog springt."
+        },
+        "35": {
+            "title": "WHEEEEEEE!",
+            "objective": "Plaats de bowlingbal in de metalen mand."
+        },
+        "36": {
+            "title": "POKEY EN BOB SCHIETEN HET UIT",
+            "objective": "Stop het vuurgevecht tussen Pokey de Kat en Bob de Vis. Je moet beide wapens laten vuren, maar je mag de kogels Bob of Pokey niet laten raken."
+        },
+        "37": {
+            "title": "MUIS IN HET HUIS",
+            "objective": "Stuur Mort naar zijn huis linksonder in het scherm."
+        },
+        "38": {
+            "title": "BINNEN DE MUREN",
+            "objective": "Je moet de bowlingbal binnen de bakstenen muren plaatsen."
+        },
+        "39": {
+            "title": "TRAP POKEY DE KAT",
+            "objective": "Je moet Pokey de Kat in de kooi vangen. Je moet ook de kanonskogel in de emmer laten gaan."
+        },
+        "40": {
+            "title": "GAAT HET GAT IN",
+            "objective": "Laat beide basketballen in het stenen gat vallen."
+        },
+        "41": {
+            "title": "HELP POKEY NAAR HUIS",
+            "objective": "Je moet Pokey de Kat helpen de weg naar huis te vinden, naar het huis rechtsonder in het scherm."
+        },
+        "42": {
+            "title": "RING VAN VUUR",
+            "objective": "Ontplof al het dynamiet."
+        },
+        "43": {
+            "title": "LAAT DE EMMER ZAKKEN",
+            "objective": "Je doel is om de emmer te laten zakken zodat deze op de bakstenen muur rust."
+        },
+        "44": {
+            "title": "SPEEL EEN SET",
+            "objective": "Laat de tennisbal over het net gaan."
+        },
+        "45": {
+            "title": "JE MOET GLIMLACHEN",
+            "objective": "Je doel is om de ballon te laten knappen."
+        },
+        "46": {
+            "title": "BEWAAR BOB DE VIS",
+            "objective": "Red Bob de Vis van de kanonskogel die zijn vissenkom zal verpletteren. De kanonskogel moet van de onderkant van het scherm vallen."
+        },
+        "47": {
+            "title": "HAAL EEN EMMER",
+            "objective": "Plaats de twee emmers op de metalen buizen aan de onderkant van het scherm. Je moet één emmer aan elke kant van het scherm plaatsen."
+        },
+        "48": {
+            "title": "OEFENING KELLY DE AAP",
+            "objective": "Kelly de Aap krijgt niet genoeg beweging. Jouw doel is om haar te laten fietsen."
+        },
+        "49": {
+            "title": "VOEL EEN BEETJE ONGEVOELIG",
+            "objective": "Sorteer alle ballen. Plaats de honkballen in de linker container en de tennisballen in de rechter container."
+        },
+        "50": {
+            "title": "POP, POP, POP, POP, EN... POP",
+            "objective": "Je moet alle vijf de ballonnen laten knallen."
+        },
+        "51": {
+            "title": "BOB'S KOM VERVANGEN",
+            "objective": "Bob wil een nieuwe kom. Breek zijn kom zodat hij een vervanging kan krijgen."
+        },
+        "52": {
+            "title": "VAL MORT DE MUIS",
+            "objective": "Je doel is om de kooi op Mort the Mouse te laten vallen."
+        },
+        "53": {
+            "title": "ROOD ALARM!",
+            "objective": "Je moet alle raketten lanceren voordat de schurken in de ruimte planeet Aarde aanvallen!"
+        },
+        "54": {
+            "title": "VUURWERK AFBREKEN",
+            "objective": "Lanceer alle vier de raketten. Alle raketten moeten van de bovenkant van het scherm vliegen."
+        },
+        "55": {
+            "title": "PONS DE EMMER",
+            "objective": "Je doel is om de bokshandschoen tegen de emmer te laten slaan."
+        },
+        "56": {
+            "title": "GELUKKIGE TWEEDE VERJAARDAG",
+            "objective": "Je moet beide kaarsen aansteken."
+        },
+        "57": {
+            "title": "LAAT MORT UIT DE DOOS",
+            "objective": "Je doel is om Mort van de bakstenen muren te bevrijden. Mort moet van de onderkant van het scherm vallen."
+        },
+        "58": {
+            "title": "OEF ALLE VIER MUIZEN",
+            "objective": "Je doel is om alle vier de muizen tegelijkertijd in hun kooien te laten rennen."
+        },
+        "59": {
+            "title": "LAAT DE... BOOM",
+            "objective": "Je doel is om een kanonskogel in de emmer te plaatsen, en de emmer in het gat in de bakstenen muur."
+        },
+        "60": {
+            "title": "KAT-APULT",
+            "objective": "Help Pokey zich bij zijn vrienden beneden te voegen."
+        },
+        "61": {
+            "title": "ZET MORT IN DE GEVANGENIS",
+            "objective": "Laat de kooi op Mort the Mouse vallen."
+        },
+        "62": {
+            "title": "ELIMINEER DE BALLONNEN",
+            "objective": "Je moet alle drie de ballonnen laten knappen."
+        },
+        "63": {
+            "title": "LANCEER ALLE RAKETTEN",
+            "objective": "Lanceer alle drie de raketten zodat ze boven de bovenkant van het scherm vliegen."
+        },
+        "64": {
+            "title": "AFSTUUR HET KANON",
+            "objective": "Steek het kanon aan en vuur het af zoals je kunt."
+        },
+        "65": {
+            "title": "BREEK BOB'S VISSENKOM",
+            "objective": "Laat de vissenkom van Bob op elke mogelijke manier breken."
+        },
+        "66": {
+            "title": "SLUIT HET UIT",
+            "objective": "Je moet de honkbal van het kleine houten muurtje slaan."
+        },
+        "67": {
+            "title": "TEN, NEGEN, ACHT, ONTSTEKINGSREEKS START...",
+            "objective": "Je doel is om de raket van de bovenkant van het scherm te laten vliegen."
+        },
+        "68": {
+            "title": "VAL VOOR MORT",
+            "objective": "Stop Mort in de kooi."
+        },
+        "69": {
+            "title": "WAT LICHT WERPEN",
+            "objective": "Doe alle lichten in huis aan."
+        },
+        "70": {
+            "title": "RED DE BOB SQUAD",
+            "objective": "Red Bob de Vis en al zijn vrienden. Zorg ervoor dat de vissenkommen niet stukgeslagen worden."
+        },
+        "71": {
+            "title": "DE HOUTEN SCHACHT",
+            "objective": "Je doel is om alle honkballen in de houten schacht te laten vallen."
+        },
+        "72": {
+            "title": "EEN BUNT PLAATSEN",
+            "objective": "Doe de honkbal in de emmer."
+        },
+        "73": {
+            "title": "EEN PIRAATSLEVEN VOOR MIJ",
+            "objective": "Het enige wat je hoeft te doen is het kanon afvuren."
+        },
+        "74": {
+            "title": "VERHAAL DE MUIZEN",
+            "objective": "Je doel is om alle muizen onderaan het scherm te laten verdwijnen. Laat de kat geen muizen eten."
+        },
+        "75": {
+            "title": "BLAAS OP",
+            "objective": "Laat al het dynamiet opblazen."
+        },
+        "76": {
+            "title": "BALLONNEN IN GEVAAR",
+            "objective": "Laat geen van de ballonnen die aanvankelijk op het scherm verschijnen, knallen."
+        },
+        "77": {
+            "title": "DE BALLEN SAMEN KRIJGEN",
+            "objective": "Je doel is om de bowlingbal, de basketbal en de kanonskogel bij elkaar te krijgen, waar de ballon zich linksonder in het scherm bevindt. Mogelijk moet u de ballon uit dit gebied verwijderen, zodat de ballen erin passen."
+        },
+        "78": {
+            "title": "GRATIS ARME POKEY DE KAT",
+            "objective": "Je moet Pokey de Kat bevrijden door de kooi op te tillen waarin hij gevangen zit. De muizen hebben beweging nodig, dus je moet ook alle muizen in hun kooien laten rennen."
+        },
+        "79": {
+            "title": "ZET DE BALLEN IN DE MANDEN",
+            "objective": "Plaats de bowlingbal in de langere basket en de basketbal in de kortere basket."
+        },
+        "80": {
+            "title": "BASKETBAL OP DE MAAN",
+            "objective": "Je doel is om de basketbal door de basketbalring te laten gaan."
+        },
+        "81": {
+            "title": "DE MUUR AFBREKEN",
+            "objective": "Je doel is om de kanonskogel in de emmer te laten gaan."
+        },
+        "82": {
+            "title": "STUIEREN, STUIEREN, STUIEREN GA DE BALLEN",
+            "objective": "Breng de basketbal over naar de metalen mand in de linkerbovenhoek van het scherm."
+        },
+        "83": {
+            "title": "STEEK MIJN VUUR AAN",
+            "objective": "Je moet alle kaarsen aansteken."
+        },
+        "84": {
+            "title": "PATROON VERWIJDEREN",
+            "objective": "Je moet beide kanonskogels in de emmers plaatsen, en beide emmers en ALLE touw moeten van de onderkant van het scherm vallen."
+        },
+        "85": {
+            "title": "ZET DE KOOI IN HET GAT",
+            "objective": "Je moet de kooi verplaatsen naar het stenen gat onder aan het scherm."
+        },
+        "86": {
+            "title": "RED MORT VAN DE KATTEN",
+            "objective": "Je doel is om Mort de Muis veilig naar zijn muizenhol rechtsonder in het scherm te leiden."
+        },
+        "87": {
+            "title": "OMHOOG, OMHOOG EN WEG",
+            "objective": "Je doel is om de raket te laten ontploffen."
+        },
+        "88": {
+            "title": "TUTORIAL: KRIJG MEL THUIS",
+            "objective": "Laat een van de vier 'Mels' het huis binnenkomen. (Merk op dat deze puzzel de acties van alle nieuwe onderdelen laat zien.)"
+        },
+        "89": {
+            "title": "HORRORFLICK",
+            "objective": "Voed elk van de vier alligators."
+        },
+        "90": {
+            "title": "STUITERENDE BALLON",
+            "objective": "Plaats de ballon tussen de twee bumpers."
+        },
+        "91": {
+            "title": "NIEUW TENNIS",
+            "objective": "Plaats de tennisbal in de meest linkse emmer."
+        },
+        "92": {
+            "title": "WANNEER HET PUSH KOMT OM TE DUWEN",
+            "objective": "Laat alle ballen van de onderkant van het scherm vallen."
+        },
+        "93": {
+            "title": "KATTENBOKSEN",
+            "objective": "Punch Pokey Cat."
+        },
+        "94": {
+            "title": "EEN BETERE MUIZENVAL",
+            "objective": "Voed Pokey Cat door hem Mort Mouse te laten vangen."
+        },
+        "95": {
+            "title": "OP WEG NAAR HUIS",
+            "objective": "Breng Mel en al zijn vrienden naar het huis."
+        },
+        "96": {
+            "title": "KANONOBALCHAOS",
+            "objective": "Zorg ervoor dat een van de kanonskogels van het scherm valt."
+        },
+        "97": {
+            "title": "MUIS DANS",
+            "objective": "Houd de muizen in beweging, maar zorg ervoor dat ze niet van het scherm vallen."
+        },
+        "98": {
+            "title": "BALLON BREKEN",
+            "objective": "Plaat de ballon."
+        },
+        "99": {
+            "title": "OMHOOG STOTEN",
+            "objective": "Schiet de kanonskogel uit het doorstroomgebied."
+        },
+        "100": {
+            "title": "ACHTBAL IN DE KOM",
+            "objective": "Breek de vissenkom van Bob."
+        },
+        "101": {
+            "title": "INFILTRATIE",
+            "objective": "Help Pokey Cat het kasteel te vernietigen."
+        },
+        "102": {
+            "title": "DUW",
+            "objective": "Breng Mel naar zijn huis."
+        },
+        "103": {
+            "title": "OFFER",
+            "objective": "Red minstens 6 muizen door ze naar hun muizenhol te brengen."
+        },
+        "104": {
+            "title": "GOEDE SCHOT",
+            "objective": "Schiet de kanonskogel in de emmer."
+        },
+        "105": {
+            "title": "OCHTEND-AEROBICS",
+            "objective": "Oefen Mort Mouse zonder de 'Fish Squad' te storen."
+        },
+        "106": {
+            "title": "LAAT DE EMMER VALLEN",
+            "objective": "Laat de emmer vallen."
+        },
+        "107": {
+            "title": "GEVANGENISONDERBREKING",
+            "objective": "Bevrijd Pokey Cat door de kooi op te tillen."
+        },
+        "108": {
+            "title": "AANVALLENDE BOB",
+            "objective": "Breek de vissenkom van Bob."
+        },
+        "109": {
+            "title": "EEN WINDMOLENDRAAI MAKEN",
+            "objective": "Draai de windmolenwieken."
+        },
+        "110": {
+            "title": "BEVRIJD DE MUIZEN",
+            "objective": "Bevrijd de muizen uit de gevangenis. Ze moeten allemaal van de onderkant van het scherm vallen."
+        },
+        "111": {
+            "title": "STUIEREN, VUUR, POP",
+            "objective": "Lanceer de raket en sla Bob Fish."
+        },
+        "112": {
+            "title": "ACHT BAL IN DE ZIJZAK",
+            "objective": "Sla de achtste bal in de linker zijzak en sluit de zak af zodat de bal er niet uit kan komen."
+        },
+        "113": {
+            "title": "BONK DE AAP",
+            "objective": "Bak de kop van de aap met de bowlingbal."
+        },
+        "114": {
+            "title": "TIJD OM OP TE SCHOONMAKEN",
+            "objective": "Zuig alle tennisballen op."
+        },
+        "115": {
+            "title": "GAT IN DE VLOER",
+            "objective": "Laat een van de honkballen van het scherm vallen."
+        },
+        "116": {
+            "title": "3 PUNTSCHOT",
+            "objective": "Plaats een basketbal in de pijpenmand."
+        },
+        "117": {
+            "title": "AMBULANCEBESTUURDER",
+            "objective": "Breng Bob Fish met spoed naar het ziekenhuis. Zet de 'koplampen' (zaklamp) van de auto aan en start de 'motor' (draai aan het tandwiel in het achterwiel)."
+        },
+        "118": {
+            "title": "TRICKSHOT",
+            "objective": "Pak de basketbal in de emmer."
+        },
+        "119": {
+            "title": "BALLONVERNIETIGING",
+            "objective": "Verwijder alle ballonnen uit het doorstroomgebied."
+        },
+        "120": {
+            "title": "ALLIGATORLAND",
+            "objective": "Begeleid Mel veilig naar zijn huis."
+        },
+        "121": {
+            "title": "DE LANCERING",
+            "objective": "Schiet de raket af aan de rechterkant van het scherm."
+        },
+        "122": {
+            "title": "VERTICAAL BOWLEN",
+            "objective": "Zorg ervoor dat de bowlingbal van de onderkant van het scherm valt."
+        },
+        "123": {
+            "title": "AAP-AEROBICS",
+            "objective": "Oefening Kelley Aap."
+        },
+        "124": {
+            "title": "RAKETLANCEER",
+            "objective": "Lanceer de raket."
+        },
+        "125": {
+            "title": "AANTREKKEN MORT",
+            "objective": "Laat Mort in de metalen buizen vallen."
+        },
+        "126": {
+            "title": "SCHIETEN",
+            "objective": "Schiet het kanon rechts van het scherm af."
+        },
+        "127": {
+            "title": "DIT ZUIGT",
+            "objective": "Zuig Mort in het vacuüm."
+        },
+        "128": {
+            "title": "LANCEER DE RAKETTEN III",
+            "objective": "Stuur de raket omhoog."
+        },
+        "129": {
+            "title": "VENTILATORFANTASIE",
+            "objective": "Bevrijd de ballon zonder hem te laten knappen."
+        },
+        "130": {
+            "title": "MEL AFSTUURT HET KANON",
+            "objective": "Vuur het kanon af."
+        },
+        "131": {
+            "title": "TEAMWERK",
+            "objective": "Schiet de raket af. Het moet van de bovenkant van het scherm vliegen."
+        },
+        "132": {
+            "title": "COUNTDOWN NAAR LIFTOFF",
+            "objective": "Laat de raket van de bovenkant van het scherm vliegen."
+        },
+        "133": {
+            "title": "VERVOER",
+            "objective": "Plaats de basketbal in de metalen container."
+        },
+        "134": {
+            "title": "RONDE",
+            "objective": "Laat de bowlingbal in de houten bak rechtsonder in het scherm vallen."
+        },
+        "135": {
+            "title": "POKEY SPEELT FLIPPERBAL",
+            "objective": "Laat de honkbal in de emmer vallen."
+        },
+        "136": {
+            "title": "SLOPEN",
+            "objective": "Blaas de bakstenen muur op."
+        },
+        "137": {
+            "title": "DE TRAP",
+            "objective": "Vang de superbal op in de pijpenkooi door de kooi te sluiten nadat de bal binnenkomt."
+        },
+        "138": {
+            "title": "RAAK 2 BUMPERS",
+            "objective": "Raak de twee flipperkastbumpers met de kanonskogel."
+        },
+        "139": {
+            "title": "BOWL BREKEN",
+            "objective": "Breek de vissenkom van Bob."
+        },
+        "140": {
+            "title": "BALLEN IN POTTEN",
+            "objective": "Plaats één bal in elk van de pijpen."
+        },
+        "141": {
+            "title": "VOEDINGSWAANZIN",
+            "objective": "Voer 1 muis aan elke Ernie Alligator."
+        },
+        "142": {
+            "title": "GENAGELD",
+            "objective": "Voorkom dat de ballonnen knappen."
+        },
+        "143": {
+            "title": "RAKETLANCEER",
+            "objective": "Lanceer de raket."
+        },
+        "144": {
+            "title": "BLAZEN NAAR HUIS",
+            "objective": "Help Mel naar huis te gaan."
+        },
+        "145": {
+            "title": "BALLONVERNIETIGER II",
+            "objective": "Haal beide ballonnen van het scherm."
+        },
+        "146": {
+            "title": "EET ME NIET",
+            "objective": "Breng Mel veilig naar zijn huis."
+        },
+        "147": {
+            "title": "ALS EEN GOEDE BUUR",
+            "objective": "Blaas de muren van het houten huis aan de rechterkant op."
+        },
+        "148": {
+            "title": "EMMERTRAINING",
+            "objective": "Schiet de raket af."
+        },
+        "149": {
+            "title": "MEL TE REDDING",
+            "objective": "Escorteer Mel en zijn broer veilig naar huis."
+        },
+        "150": {
+            "title": "THEETIJD",
+            "objective": "Het is theetijd. Kook het water in de theeketel."
+        },
+        "151": {
+            "title": "MAND-KOM",
+            "objective": "Schiet de basketbal in de stenen doos."
+        },
+        "152": {
+            "title": "BALLONNEN",
+            "objective": "Plaats de ballon in de pijpenmand rechtsonder in het scherm."
+        },
+        "153": {
+            "title": "BAKWERK",
+            "objective": "Stuur de basketbal van het scherm."
+        },
+        "154": {
+            "title": "KOM THUIS MEL",
+            "objective": "Help Mel zijn huis te bereiken."
+        },
+        "155": {
+            "title": "KAAS",
+            "objective": "Begeleid Mort en zijn vrienden naar hun muizenhol."
+        },
+        "156": {
+            "title": "EXPERT: WAAR IS MIJN THUIS?",
+            "objective": "Help Mel en zijn vrienden thuis te komen. Breng één klein mannetje naar elk huis."
+        },
+        "157": {
+            "title": "EXPERT: MAAK HET PAD RUIM",
+            "objective": "Vlieg beide raketten van de bovenkant van het scherm."
+        },
+        "158": {
+            "title": "EXPERT: 10-9-8...",
+            "objective": "Lanceer de raket."
+        },
+        "159": {
+            "title": "EXPERT: WIJS HET PAD II",
+            "objective": "Help de raket van de bovenkant van het scherm te schieten."
+        },
+        "160": {
+            "title": "EXPERT: EEN LANGE WANDELING",
+            "objective": "Escorteer Mel en zijn vrienden naar zijn huis."
+        }
+    },
+    "help": {
+        "title": "TIM Windows",
+        "topics": {
+            "16": {
+                "title": "Inhoud",
+                "paragraphs": {
+                    "1": {
+                        "1": "The Incredible Machine",
+                        "2": " voor Microsoft Windows (tm)"
+                    },
+                    "2": {
+                        "1": "Inhoud"
+                    },
+                    "3": {
+                        "1": "Bedieningspaneel",
+                        "3": "Puzzels selecteren",
+                        "5": "Vrije modus",
+                        "7": "Zwaartekracht en luchtdruk",
+                        "9": "Puzzels spelen",
+                        "11": "De slimme cursorgrepen gebruiken",
+                        "13": "Objecten samenvoegen",
+                        "15": "Uw machine gebruiken",
+                        "17": "Voorbeeldoplossing"
+                    }
+                }
+            },
+            "17": {
+                "title": "Bedieningspaneel",
+                "paragraphs": {
+                    "1": {
+                        "1": "Bedieningspaneel"
+                    },
+                    "2": {
+                        "1": "De ",
+                        "3": " brengt je meteen naar de geselecteerde puzzel, klik op ",
+                        "5": " om het volume aan te passen. De ",
+                        "7": " wist alle onderdelen die momenteel op het scherm staan en stelt je in staat een puzzel opnieuw te starten. De ",
+                        "9": " sluit Incredible Machine af. De ",
+                        "11": " brengt je naar het puzzelselectiemenu. De ",
+                        "13": " brengt je naar ",
+                        "14": "Vrije modus",
+                        "15": "."
+                    }
+                }
+            },
+            "18": {
+                "title": "Selecteer Puzzels",
+                "paragraphs": {
+                    "1": {
+                        "1": "Puzzels selecteren"
+                    },
+                    "2": {
+                        "1": "Voorkeuzepuzzel nummer één selecteren:"
+                    },
+                    "3": {
+                        "1": "Van de ",
+                        "2": "Bedieningspaneel",
+                        "3": ", klik op de ",
+                        "5": " pijlpictogram of klik ergens op het scherm waar de slimme cursor zegt ",
+                        "6": "afspelen",
+                        "7": ". De doelen van elke puzzel worden beschreven op het bedieningspaneel. Om terug te keren naar het controlepaneel klikt u op de rechtermuisknop. Presetpartijen kunnen niet worden verplaatst."
+                    },
+                    "4": {
+                        "1": "Andere vooraf ingestelde puzzels selecteren"
+                    },
+                    "5": {
+                        "1": "Klik in het configuratiescherm op het puzzelpictogram ",
+                        "3": ". Je komt nu in het puzzelselectiemenu. Markeer de puzzel die je wilt spelen en klik vervolgens op de grote groene pijl ",
+                        "5": " in de rechteronderhoek van het scherm. Je moet vooraf ingestelde puzzels in volgorde oplossen, te beginnen met nummer één. Er zijn meer dan 75 puzzelniveaus. Nadat u een puzzel heeft opgelost, krijgt u een wachtwoord waarmee u later toegang kunt krijgen. Wachtwoorden zijn handig als je naar een niveau wilt springen of een puzzel wilt uitproberen die een van je vrienden al heeft opgelost. Jouw versie van ",
+                        "6": "The Incredible Machine",
+                        "7": " weet welke puzzels zijn opgelost en geeft je op elk moment gratis toegang."
+                    }
+                }
+            },
+            "19": {
+                "title": "Vrije modus",
+                "paragraphs": {
+                    "1": {
+                        "1": "Vrije modus"
+                    },
+                    "2": {
+                        "1": "Van de ",
+                        "2": "Bedieningspaneel",
+                        "3": ", klik op het moersleutelpictogram. U wordt gevraagd of u naar de vrije-vormmodus wilt gaan. In deze modus kun je elke machine bouwen die je maar kunt bedenken.",
+                        "5": "Om uw machine op te slaan voor later gebruik, klikt u met de rechtermuisknop in het hoofdafspeelscherm om toegang te krijgen tot het configuratiescherm en klikt u vervolgens op het pictogram Opslaan. ",
+                        "8": "Om een ​​eerder opgeslagen vrije-vormmachine af te spelen, klikt u op het laadpictogram. ",
+                        "10": "  Selecteer de machine die u wilt laden en klik vervolgens op de knop Laden. Voor uw kijkplezier zijn er enkele gekke machines meegeleverd."
+                    }
+                }
+            },
+            "20": {
+                "title": "Zwaartekracht en luchtdruk",
+                "paragraphs": {
+                    "1": {
+                        "1": "Zwaartekracht en luchtdruk"
+                    },
+                    "2": {
+                        "1": "In ",
+                        "2": "Vrije modus",
+                        "3": ", je kunt de zwaartekracht aanpassen ",
+                        "5": " van nul zwaartekracht (gewichtloosheid) naar zwaartekracht zo sterk als die op de planeet Saturnus. U kunt de luchtdruk aanpassen ",
+                        "7": " van geen druk, zoals in de diepe ruimte, naar een druk die zo groot is als die onder de oceaan. Deze factoren zullen de fysica van uw machine beïnvloeden. Om de zwaartekracht en luchtdruk aan te passen, verplaatst u de schuifregelaars naar links of rechts langs de grafieken op de ",
+                        "8": "Bedieningspaneel",
+                        "9": "."
+                    }
+                }
+            },
+            "21": {
+                "title": "Puzzels spelen",
+                "paragraphs": {
+                    "1": {
+                        "1": "Puzzels spelen"
+                    },
+                    "2": {
+                        "1": "Zodra je een puzzel hebt geselecteerd, ga je naar het hoofdafspeelscherm. Vanaf hier worden alle acties bestuurd door de muis en de slimme cursor-'handvatten'.",
+                        "3": "  Dit zijn de kleine geïllustreerde \"handvatten\" die naast een object verschijnen wanneer je het naar het afspeelscherm sleept. door op de \"handvatten\" te klikken kunt u een object op verschillende manieren manipuleren."
+                    }
+                }
+            },
+            "22": {
+                "title": "De slimme cursorgrepen gebruiken",
+                "paragraphs": {
+                    "1": {
+                        "1": "De slimme cursorgrepen gebruiken"
+                    },
+                    "2": {
+                        "1": "Sleep een object op zijn plaats, klik één keer met de linkermuisknop om het object te plaatsen en klik vervolgens één keer met de aanwijzer op het geïllustreerde \"handvat\" dat u wilt gebruiken. \"Handvatten\" verschijnen in de volgende basisvormen:",
+                        "3": "Groottehulpmiddel:",
+                        "4": " ",
+                        "6": " Wijzigt de grootte van de machineonderdelen.",
+                        "8": "Prullenbak:",
+                        "9": " ",
+                        "11": " Plaats een voorwerp terug in de onderdelenbak. Uw cursor verandert in een aanwijzer met recyclepijlen.",
+                        "13": "Rode pijlen:",
+                        "14": " ",
+                        "16": " Een object omdraaien of van richting veranderen."
+                    },
+                    "3": {
+                        "1": "Vergrendelen:",
+                        "2": " ",
+                        "4": " Een object op zijn plaats \"vergrendelen\". Deze is alleen verkrijgbaar binnen ",
+                        "5": "Vrije modus",
+                        "6": ".",
+                        "9": "Uw cursor kan ook de volgende vormen aannemen. Deze verschijnen niet als handvatten:",
+                        "11": "Bekijk:",
+                        "12": " ",
+                        "14": " \"Even geduld a.u.b.\" - dit pictogram geeft aan dat het spel toegang nodig heeft tot informatie van de schijf.",
+                        "16": "Pijl/hand:",
+                        "17": " ",
+                        "19": " Verplaats objecten van plaats naar plaats. Klik één keer met de linkermuisknop om een ​​object op te pakken of neer te zetten."
+                    }
+                }
+            },
+            "23": {
+                "title": "Objecten samenvoegen",
+                "paragraphs": {
+                    "1": {
+                        "1": "Objecten samenvoegen"
+                    },
+                    "2": {
+                        "1": "Om je machine te bouwen, kun je objecten samenvoegen door ze naast elkaar op hun plaats te slepen. Om voorwerpen zoals aandrijfriemen of touw te bevestigen, sleept u deze naar het onderdeel waar u ze wilt bevestigen. Klik eenmaal op het punt waarop u wilt bevestigen en het aanwijzerpictogram verandert in een rode lijn. Strek de lijn tussen de gewenste delen en klik één keer met de linkermuisknop om te bevestigen.",
+                        "4": "Sluit elektrische onderdelen aan door ze dicht bij een stopcontact te plaatsen. Plaats bijvoorbeeld een elektrische ventilator dichtbij een stopcontact en er verschijnt een stekker als het onderdeel dichtbij genoeg is om aangesloten te worden. Verplaats het onderdeel weg van het stopcontact en de stekker verdwijnt."
+                    }
+                }
+            },
+            "24": {
+                "title": "Uw machine gebruiken",
+                "paragraphs": {
+                    "1": {
+                        "1": "Om uw machine te gebruiken:"
+                    },
+                    "2": {
+                        "1": "Klik op het starterpictogram - Een loper in startblokken - in de rechterbovenhoek van je speelscherm. Om uw machine te stoppen, klikt u eenmaal met de linkermuisknop, waar dan ook."
+                    }
+                }
+            },
+            "25": {
+                "title": "Voorbeeldoplossing",
+                "paragraphs": {
+                    "1": {
+                        "1": "Een voorbeeldoplossing:"
+                    },
+                    "2": {
+                        "3": "Beschrijving:",
+                        "5": "Bal valt en laat muis nummer één schrikken. Ze begint te rennen in haar kooi die is vastgehaakt aan de eerste transportband die begint te lopen.",
+                        "7": "Hierdoor begint de tweede bowlingbal te bewegen. De tweede bowlingbal raakt de tweede door een muis aangedreven motor, waardoor muis nummer twee in zijn kooi begint te rennen, die aan de tweede transportband is vastgehaakt en vervolgens begint te draaien.",
+                        "9": "Hierdoor begint de derde bowlingbal te bewegen. De derde bowlingbal raakt de derde door een muis aangedreven motor, waardoor muis nummer drie in haar kooi begint te rennen, die aan de derde transportband is vastgehaakt en vervolgens begint te draaien."
+                    },
+                    "3": {
+                        "1": "Hierdoor rolt de basketbal de helling af en door de basketbalring!  Hoera!!!",
+                        "3": "Instructies:",
+                        "5": "1. Plaats muisaangedreven motoren zoals in het bovenstaande diagram door erop te klikken met de linkermuisknop en ze naar hun positie te slepen. Klik nogmaals met de linkermuisknop om ze te plaatsen.",
+                        "7": "2. Verbind aandrijfriemen tussen de transportbanden en muisaangedreven motoren door de aandrijfriemen met de linkermuisknop in positie te slepen en eenmaal te klikken waar je ze wilt aanvallen. Cursor verandert in een rode lijn. Strek de lijn tussen de onderdelen en klik één keer met de linkermuisknop op de bestemming om de aandrijfriem te plaatsen."
+                    },
+                    "4": {
+                        "1": "3. Klik met de linkermuisknop op de oprit en sleep deze op zijn plaats naast de bovenste transportband. Klik één keer met de linkermuisknop om te plaatsen.",
+                        "3": "4. Klik op het run-pictogram in de rechterbovenhoek om uw machine te starten. Genieten!"
+                    }
+                }
+            }
+        }
+    }
+}

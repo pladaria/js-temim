@@ -8,7 +8,29 @@ export const PANEL_LABEL_FONT = 'bold 11px serif';
 
 // 10b0:0676/0795. Line widths are GDI integer extents. Lines share the left
 // edge of a centered block; the original reserves a full line below its limit.
-export function layoutParagraph(text, width, height, lineHeight, measure) {
+const segmenters = new Map();
+function paragraphTokens(text, locale) {
+    const tokens = text.replace(/\r\n?/g, '\n').match(/\n|[^\S\n]+|[^\s]+/g) ?? [];
+    if (!/^(zh|ja)(-|$)/.test(locale)) return tokens;
+    if (!segmenters.has(locale))
+        segmenters.set(locale, new Intl.Segmenter(locale, { granularity: 'word' }));
+    const result = [];
+    for (const token of tokens) {
+        if (/^\s+$/.test(token)) {
+            result.push(token);
+            continue;
+        }
+        for (const { segment } of segmenters.get(locale).segment(token)) {
+            // Closing punctuation belongs to the preceding word, not the next line.
+            if (/^[、。，．！？：；）」』】〉》]+$/.test(segment) && result.length)
+                result[result.length - 1] += segment;
+            else result.push(segment);
+        }
+    }
+    return result;
+}
+
+export function layoutParagraph(text, width, height, lineHeight, measure, locale = 'en') {
     const maxHeight = Math.min(height, 7 * lineHeight);
     const maxLines = Math.max(0, Math.floor((maxHeight - 1) / lineHeight));
     const lines = [];
@@ -20,8 +42,7 @@ export function layoutParagraph(text, width, height, lineHeight, measure) {
         line = '';
         advance = 0;
     };
-    const tokens = text.replace(/\r\n?/g, '\n').match(/\n|[^\S\n]+|[^\s]+/g) ?? [];
-    for (const token of tokens) {
+    for (const token of paragraphTokens(text, locale)) {
         if (lines.length >= maxLines) break;
         if (token === '\n') {
             flush();

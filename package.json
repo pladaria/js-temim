@@ -15,10 +15,11 @@
         "extract:goals": "python3 scripts/extract-goals.py",
         "extract:audio": "python3 scripts/extract-audio.py",
         "extract:startup": "python3 scripts/extract-startup.py",
-        "vendor:audio": "node scripts/vendor-audio.mjs"
+        "vendor:audio": "node scripts/vendor-audio.mjs",
+        "extract:texts": "node scripts/extract-texts.mjs"
     },
     "engines": {
-        "node": ">=20"
+        "node": ">=20.10"
     },
     "devDependencies": {
         "esbuild": "0.28.2",

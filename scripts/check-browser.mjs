@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import { checkGraphics } from '../test/browser-graphics.mjs';
+import { checkButtons } from '../test/browser-buttons.mjs';
 import { checkAudio } from '../test/browser-audio.mjs';
+import { checkLocalization } from '../test/browser-localization.mjs';
+import { checkLanguages } from '../test/browser-languages.mjs';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
@@ -136,6 +139,8 @@ try {
     assert.equal(await evaluate('temim.screen'), 'control-panel');
     const panelImage = await screenshot('control-panel');
     const graphics = await evaluate(`(${checkGraphics.toString()})(temim)`);
+    const buttons = await checkButtons({ evaluate, send });
+    const localization = await evaluate(`(${checkLocalization.toString()})(temim)`);
     await click(400, 150);
     assert.equal(await evaluate('temim.screen'), 'machine');
     const levelImage = await screenshot('puzzle-1');
@@ -309,6 +314,59 @@ try {
         /takes you immediately/,
     );
     await evaluate('document.querySelector(".help-viewer").close()');
+    const languages = await evaluate(`(${checkLanguages.toString()})(temim)`);
+    const reload = async () => {
+        const loaded = new Promise((resolve) => {
+            const listener = ({ data }) => {
+                if (JSON.parse(data).method === 'Page.loadEventFired') {
+                    socket.removeEventListener('message', listener);
+                    resolve();
+                }
+            };
+            socket.addEventListener('message', listener);
+        });
+        await send('Page.reload');
+        await loaded;
+        await evaluate(`new Promise((resolve, reject) => {
+            const deadline = Date.now() + 15000;
+            const timer = setInterval(() => {
+                if (globalThis.temim) { clearInterval(timer); resolve(true); }
+                else if (Date.now() > deadline) {
+                    clearInterval(timer); reject('Reload startup timed out');
+                }
+            }, 20);
+        })`);
+    };
+    const browserLanguages = await send('Page.addScriptToEvaluateOnNewDocument', {
+        source: `Object.defineProperty(navigator, 'languages', {
+            configurable: true, get: () => ['zh-HK', 'fr-FR']
+        });`,
+    });
+    await reload();
+    assert.equal(await evaluate('document.documentElement.lang'), 'ja');
+    assert.deepEqual(await evaluate('temim.save.data.completed'), [1]);
+    await evaluate(`(() => {
+        const save = JSON.parse(localStorage.getItem('js-temim:save:v1'));
+        delete save.preferences.language;
+        localStorage.setItem('js-temim:save:v1', JSON.stringify(save));
+    })()`);
+    await reload();
+    assert.equal(await evaluate('document.documentElement.lang'), 'zh-Hant');
+    await send('Page.removeScriptToEvaluateOnNewDocument', {
+        identifier: browserLanguages.identifier,
+    });
+    const unsupportedLanguage = await send('Page.addScriptToEvaluateOnNewDocument', {
+        source: `Object.defineProperty(navigator, 'languages', {
+            configurable: true, get: () => ['xx-ZZ']
+        });`,
+    });
+    await reload();
+    assert.equal(await evaluate('document.documentElement.lang'), 'en');
+    await send('Page.removeScriptToEvaluateOnNewDocument', {
+        identifier: unsupportedLanguage.identifier,
+    });
+    languages.reloadChecks =
+        'saved choice wins; zh-HK selects traditional; unsupported selects English';
     assert.equal(exceptions.length, 0, JSON.stringify(exceptions));
     console.log(
         JSON.stringify(
@@ -316,6 +374,9 @@ try {
                 logicalCanvas,
                 backingCanvas,
                 graphics,
+                buttons,
+                localization,
+                languages,
                 puzzlesRendered: rendered,
                 input: 'original panels, selector, bin, hover handles and gear menu',
                 simulation:
