@@ -57,7 +57,6 @@
             "exit": "Beenden",
             "soundOn": "Ton an",
             "musicOn": "Musik an",
-            "fasterRopeUpdate": "Seile schneller aktualisieren",
             "help": "Hilfe",
             "about": "Über TIM..."
         }
@@ -69,7 +68,10 @@
         "gameCanvas": "Spiel The Even More Incredible Machine",
         "canvasUnsupported": "Dieses Spiel erfordert einen Browser mit Canvas 2D-Unterstützung.",
         "helpTopic": "Hilfethema",
-        "closeHelp": "Hilfe schließen"
+        "closeHelp": "Hilfe schließen",
+        "physicsMode": "Physikmodus",
+        "physicsOriginal": "Original (18,18 Hz)",
+        "physicsEnhanced": "Verbessert (60 Hz, experimentell)"
     },
     "puzzles": {
         "1": {
@@ -85,15 +87,15 @@
             "objective": "Sie müssen alle Ballons platzen lassen."
         },
         "4": {
-            "title": "TUTORIAL: UMDREHEN, UMDREHEN, UMDREHEN",
-            "objective": "Ihr Ziel ist es, die Bowlingkugel vom unteren Bildschirmrand fallen zu lassen."
+            "title": "TUTORIAL: DREH DICH, DREH DICH, DREH DICH",
+            "objective": "Lass die Bowlingkugel nach unten aus dem Bild fallen."
         },
         "5": {
             "title": "TUTORIAL: AUSSTECHEN",
             "objective": "Verwenden Sie die Boxhandschuhe, um den Baseball bis zu den Metallrohren zu schlagen."
         },
         "6": {
-            "title": "TUTORIAL: ÜBERSPRINGEN ZU MORT",
+            "title": "TUTORIAL: DER BALL HÜPFT ZU MORTS KÄFIG",
             "objective": "Lass Mort die Maus in seinem Käfig rennen, indem du mit dem Basketball auf den Käfig schlägst."
         },
         "7": {

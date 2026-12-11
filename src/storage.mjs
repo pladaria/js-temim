@@ -40,6 +40,8 @@ export class SaveStore {
                     this.data.machineSettings = saved.machineSettings;
                 if (saved.preferences && typeof saved.preferences === 'object') {
                     this.data.preferences = saved.preferences;
+                    // Discard the removed rendering preference from older saves.
+                    delete this.data.preferences.fasterRopeUpdate;
                 }
             }
         } catch (error) {

@@ -57,7 +57,6 @@
             "exit": "退出",
             "soundOn": "声音开启",
             "musicOn": "音乐开启",
-            "fasterRopeUpdate": "加快绳索计算",
             "help": "帮助",
             "about": "关于TIM..."
         }
@@ -69,7 +68,10 @@
         "gameCanvas": "更不可思议的机器游戏",
         "canvasUnsupported": "此游戏需要支持 Canvas 2D 的浏览器。",
         "helpTopic": "帮助主题",
-        "closeHelp": "关闭帮助"
+        "closeHelp": "关闭帮助",
+        "physicsMode": "物理模式",
+        "physicsOriginal": "原版（18.18 Hz）",
+        "physicsEnhanced": "增强（60 Hz，实验性）"
     },
     "puzzles": {
         "1": {
@@ -85,15 +87,15 @@
             "objective": "你必须戳破所有气球。"
         },
         "4": {
-            "title": "教程：翻转，翻转，翻转",
-            "objective": "你的目标是让保龄球从屏幕底部掉下来。"
+            "title": "教程：转，转，转",
+            "objective": "让保龄球从屏幕底部掉出去。"
         },
         "5": {
             "title": "教程：打孔",
             "objective": "使用拳击手套将棒球打到金属管上。"
         },
         "6": {
-            "title": "教程：弹跳到 MORT",
+            "title": "教程：让篮球弹到莫特的笼子上",
             "objective": "用篮球击打笼子，让老鼠莫特在笼子里奔跑。"
         },
         "7": {

@@ -261,7 +261,7 @@ export class Ropes {
             body.y + Math.trunc((current.dy * line.lengths[index]) / current.length) - current.dy,
         );
         runtime.refreshShape(body);
-        body.velocityX = (body.x - body.previousX) * 512;
+        body.velocityX = ((body.x - body.previousX) * 512) / (runtime.motionTimeScale ?? 1);
         runtime.clampVelocity(body);
         // This is an X comparison in the Windows code, even when the pull is vertical.
         if (body.x === body.previousX) body.velocityY = 0;

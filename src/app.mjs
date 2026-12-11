@@ -7,7 +7,9 @@ import { Resources } from './resources.mjs';
 import { World } from './game/world.mjs';
 import { Editor, PLAYFIELD } from './game/editor.mjs';
 import { PartType, createPart, partDefinition } from './game/parts.mjs';
-import { Simulation, UnsupportedPartError } from './game/simulation.mjs';
+import { UnsupportedPartError } from './game/simulation.mjs';
+import { EnhancedSimulation } from './game/enhanced-simulation.mjs';
+import { resolvePhysicsMode } from './game/physics-mode.mjs';
 import { SpriteRenderer } from './graphics/sprites.mjs';
 import { InterfaceRenderer } from './graphics/interface.mjs';
 import { ORIGINAL_INTERFACE } from './data/interface.mjs';
@@ -53,6 +55,12 @@ export const Playback = Object.freeze({ STOPPED: 'stopped', RUNNING: 'running', 
 export class TemimApp {
     constructor(canvas, options = {}) {
         this.options = { ...configuration, ...options };
+        if (
+            !Number.isFinite(this.options.completionDelaySeconds) ||
+            this.options.completionDelaySeconds < 0
+        ) {
+            throw new RangeError('completionDelaySeconds must be a non-negative number');
+        }
         this.canvas = canvas;
         canvas.style.imageRendering = this.options.smoothing ? 'auto' : 'pixelated';
         // An alpha-capable canvas keeps text antialiasing grayscale instead of LCD subpixel RGB.
@@ -91,6 +99,7 @@ export class TemimApp {
         this.heldButton = null;
         this.pressedAction = null;
         this.simulation = null;
+        this.completionElapsedSeconds = null;
         this.lastFrame = null;
         this.accumulator = 0;
         this.bonusAccumulator = 0;
@@ -568,8 +577,11 @@ export class TemimApp {
 
     command(action) {
         if (this.screen === Screen.LOADING || this.screen === Screen.FAILED) return;
-        if (this.victory?.summary && !['sound', 'music', 'help', 'faster-rope'].includes(action))
+        if (this.victory?.summary && !['sound', 'music', 'help'].includes(action)) return;
+        if (action.startsWith('physics:')) {
+            this.setPhysicsMode(action.slice('physics:'.length));
             return;
+        }
         if (action.startsWith('puzzle:')) {
             this.openPuzzle(Number(action.split(':')[1]));
             return;
@@ -789,9 +801,6 @@ export class TemimApp {
             case 'music':
                 this.togglePreference('musicOn', true);
                 break;
-            case 'faster-rope':
-                this.togglePreference('fasterRopeUpdate', false);
-                break;
             case 'gravity':
                 if (!this.world.puzzle.freeform)
                     this.showDialog(TEXT.gravityTitle, TEXT.gravityWarning);
@@ -927,13 +936,30 @@ export class TemimApp {
         this.screen = Screen.CONTROL_PANEL;
     }
 
+    get physicsMode() {
+        return resolvePhysicsMode(
+            this.save.data.preferences.physicsMode ?? this.options.physicsMode,
+        );
+    }
+
+    setPhysicsMode(value) {
+        const mode = resolvePhysicsMode(value);
+        this.save.data.preferences.physicsMode = mode;
+        this.simulation?.setMode(mode);
+        this.accumulator = 0;
+        this.lastFrame = null;
+        this.save.write();
+    }
+
     beginSimulation() {
         this.editor?.cancelConnection();
         if (this.editor?.drag && !this.editor.endDrag()) return false;
         if (this.screen !== Screen.MACHINE || !this.world) return false;
         if (this.simulation) return true;
         try {
-            this.simulation = new Simulation(this.world, {
+            this.simulation = new EnhancedSimulation(this.world, {
+                physicsMode: this.physicsMode,
+                updatesPerSecond: this.options.updatesPerSecond,
                 audio: this.audio,
                 frameSize: (type, state) => {
                     const frame = this.resources.shape(type).frames[state];
@@ -941,6 +967,7 @@ export class TemimApp {
                 },
             });
             this.pendingPart = null;
+            this.completionElapsedSeconds = null;
             this.accumulator = 0;
             return true;
         } catch (error) {
@@ -957,8 +984,13 @@ export class TemimApp {
 
     advanceSimulation() {
         try {
-            this.simulation.update();
-            if (this.simulation.completed) this.finishPuzzle();
+            this.simulation.update({ continueAfterCompletion: true });
+            if (!this.simulation.completed) return;
+            // Start the delay at the winning update, retaining victory as physics continues.
+            if (this.completionElapsedSeconds === null) this.completionElapsedSeconds = 0;
+            else this.completionElapsedSeconds += 1 / this.simulation.updatesPerSecond;
+            if (this.completionElapsedSeconds + 1e-9 >= this.options.completionDelaySeconds)
+                this.finishPuzzle();
         } catch (error) {
             this.playback = Playback.PAUSED;
             if (error instanceof UnsupportedPartError) console.warn(error.message);
@@ -1008,6 +1040,7 @@ export class TemimApp {
         if (this.editor?.drag) this.editor.undo();
         this.simulation?.stop();
         this.simulation = null;
+        this.completionElapsedSeconds = null;
         this.playback = Playback.STOPPED;
         this.accumulator = 0;
         this.audio.stopEffects();
@@ -1214,7 +1247,7 @@ export class TemimApp {
             !this.suspended
         ) {
             this.accumulator += Math.min(250, timestamp - this.lastFrame);
-            const interval = 1000 / this.options.updatesPerSecond;
+            const interval = 1000 / this.simulation.updatesPerSecond;
             while (this.accumulator >= interval && this.playback === Playback.RUNNING) {
                 this.advanceSimulation();
                 this.accumulator -= interval;

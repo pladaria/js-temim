@@ -360,8 +360,8 @@ export class Simulation {
         body.part.y = body.y;
     }
 
-    update() {
-        if (this.completed) return;
+    update({ continueAfterCompletion = false } = {}) {
+        if (this.completed && !continueAfterCompletion) return;
         this.refreshOrder();
         this.previousLoopSounds = this.loopSounds;
         this.loopSounds = new Set();
@@ -443,7 +443,7 @@ export class Simulation {
             if (!this.loopSounds.has(id)) this.options.audio?.stopEffect?.(id);
         }
         this.world.ticks++;
-        if (!this.world.puzzle.freeform) this.completed = this.goal.evaluate();
+        if (!this.completed && !this.world.puzzle.freeform) this.completed = this.goal.evaluate();
     }
 
     stop() {

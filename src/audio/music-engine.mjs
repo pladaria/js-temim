@@ -13,7 +13,7 @@ export class MusicEngine {
         this.synth.setSystemParameter('autoAllocateVoices', false);
         this.synth.soundBankManager.addSoundBank(
             SoundBankLoader.fromArrayBuffer(bank),
-            'generaluser',
+            'game-music',
         );
         this.sequencer = new SampleSequencer(this.synth, sampleRate);
     }

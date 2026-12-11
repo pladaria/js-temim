@@ -48,7 +48,7 @@ export function bounceOffSurface(body) {
     snapFractions(body);
 }
 
-export function rollOnSurface(body) {
+export function rollOnSurface(body, timeScale = 1) {
     const angle = adjustedAngle(body);
     const acceleration = body.environment.acceleration;
     const target = body.contact.target.part;
@@ -70,11 +70,15 @@ export function rollOnSurface(body) {
         Math.abs(Math.imul(c, signed(Math.imul(normal, friction) >>> 8)) >> 14) +
         (body.part.flags & 0x20 ? 32 : 2);
     const downhill = Math.imul(signed(Math.imul(s, Math.abs(acceleration)) >> 14), Math.abs(c));
-    const horizontal = signed(body.velocityX + signed(downhill >> 14));
+    const horizontal =
+        timeScale === 1
+            ? signed(body.velocityX + signed(downhill >> 14))
+            : body.velocityX + signed(downhill >> 14) * timeScale;
+    const scaledResistance = resistance * timeScale;
     body.velocityX =
         horizontal < 0
-            ? Math.min(0, horizontal + resistance)
-            : Math.max(0, horizontal - resistance);
+            ? Math.min(0, horizontal + scaledResistance)
+            : Math.max(0, horizontal - scaledResistance);
     const vertical = word(angle + 0x4000) & 0x8000 ? -body.velocityX : body.velocityX;
     body.velocityY = signed(Math.imul(sine(-angle), vertical) >> 14);
     clampVelocity(body);

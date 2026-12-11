@@ -7,3 +7,13 @@ GeneralUser-GS.sf2 is unmodified, from commit:
 SHA-256: 9575028c7a1f589f5770fccc8cff2734566af40cd26ed836944e9a5152688cfe
 
 See GeneralUser-GS-LICENSE.txt for the author's license.
+
+GeneralUser-GS-optimized.sf2 is a subset for the game's 21 original MIDI files.
+It removes unused presets and sample zones, preserving every velocity layer for
+played keys. Samples are not resampled, recompressed or shortened. Source PCM,
+stereo links, loops, tuning, generators and modulators are retained.
+The original GeneralUser-GS.sf2 above remains unmodified.
+
+The optimized bank uses the same GeneralUser GS license. Its generation report
+and source/MIDI checksums are in GeneralUser-GS-optimized.sf2.json.
+See docs/audio-reference.md for regeneration and validation details.

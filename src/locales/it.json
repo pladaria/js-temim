@@ -57,7 +57,6 @@
             "exit": "Esci",
             "soundOn": "Suono attivato",
             "musicOn": "Musica attiva",
-            "fasterRopeUpdate": "Aggiorna le corde più velocemente",
             "help": "Aiuto",
             "about": "Informazioni su TIM..."
         }
@@ -69,7 +68,10 @@
         "gameCanvas": "Gioco The Even More Incredible Machine",
         "canvasUnsupported": "Questo gioco richiede un browser con supporto Canvas 2D.",
         "helpTopic": "Argomento della guida",
-        "closeHelp": "Chiudi aiuto"
+        "closeHelp": "Chiudi aiuto",
+        "physicsMode": "Modalità fisica",
+        "physicsOriginal": "Originale (18,18 Hz)",
+        "physicsEnhanced": "Migliorato (60 Hz, sperimentale)"
     },
     "puzzles": {
         "1": {
@@ -85,15 +87,15 @@
             "objective": "Devi far scoppiare tutti i palloncini."
         },
         "4": {
-            "title": "TUTORIAL: CAPOVOLGI, CAPOVOLGI, CAPOVOLGI",
-            "objective": "Il tuo obiettivo è far cadere la palla da bowling dal fondo dello schermo."
+            "title": "TUTORIAL: GIRA, GIRA, GIRA",
+            "objective": "Fai cadere la palla da bowling oltre il bordo inferiore dello schermo."
         },
         "5": {
             "title": "TUTORIAL: PUNCH OUT",
             "objective": "Usa i guantoni da boxe per colpire con la palla da baseball i tubi di metallo."
         },
         "6": {
-            "title": "TUTORIAL: RIMBALZARE SU MORT",
+            "title": "TUTORIAL: UN RIMBALZO VERSO LA GABBIA DI MORT",
             "objective": "Fai correre Mort il topo nella sua gabbia colpendo la gabbia con la palla da basket."
         },
         "7": {

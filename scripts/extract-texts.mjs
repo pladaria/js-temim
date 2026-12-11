@@ -30,7 +30,7 @@ const catalog = {
         commands: Object.fromEntries(
             ORIGINAL_INTERFACE.menus
                 .flatMap((group) => group.items)
-                .filter((item) => item.id)
+                .filter((item) => item.id && Object.hasOwn(MENU_COMMAND_KEYS, item.id))
                 .map((item) => [MENU_COMMAND_KEYS[item.id], item.label.split(/[\t\b]/)[0]]),
         ),
     },
@@ -42,6 +42,9 @@ const catalog = {
         canvasUnsupported: 'This game requires a browser with Canvas 2D support.',
         helpTopic: 'Help topic',
         closeHelp: 'Close help',
+        physicsMode: 'Physics mode',
+        physicsOriginal: 'Original (18.18 Hz)',
+        physicsEnhanced: 'Enhanced (60 Hz, experimental)',
     },
     puzzles: Object.fromEntries(
         resources.puzzles.map((puzzle) => [

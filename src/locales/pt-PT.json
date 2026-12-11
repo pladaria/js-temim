@@ -57,7 +57,6 @@
             "exit": "Sair",
             "soundOn": "Som ligado",
             "musicOn": "Música ligada",
-            "fasterRopeUpdate": "Atualizar cordas mais depressa",
             "help": "Ajuda",
             "about": "Acerca do TIM..."
         }
@@ -69,7 +68,10 @@
         "gameCanvas": "Jogo The Even More Incredible Machine",
         "canvasUnsupported": "Este jogo requer um browser com suporte para Canvas 2D.",
         "helpTopic": "Tópico de ajuda",
-        "closeHelp": "Fechar ajuda"
+        "closeHelp": "Fechar ajuda",
+        "physicsMode": "Modo de física",
+        "physicsOriginal": "Original (18,18 Hz)",
+        "physicsEnhanced": "Melhorado (60 Hz, experimental)"
     },
     "puzzles": {
         "1": {
@@ -85,15 +87,15 @@
             "objective": "Deve rebentar todos os balões."
         },
         "4": {
-            "title": "TUTORIAL: VIRAR, VIRAR, VIRAR",
-            "objective": "O seu objetivo é fazer com que a bola de bowling caia da parte inferior do ecrã."
+            "title": "TUTORIAL: GIRA, GIRA, GIRA",
+            "objective": "Faz com que a bola de bowling caia para fora do ecrã pela parte de baixo."
         },
         "5": {
             "title": "TUTORIAL: PUNCH OUT",
             "objective": "Utilize as luvas de boxe para dar um murro na bola de basebol até aos tubos de metal."
         },
         "6": {
-            "title": "TUTORIAL: SALTO PARA A MORT",
+            "title": "TUTORIAL: A BOLA RESSALTA ATÉ À GAIOLA DO MORT",
             "objective": "Faz com que Mort, o Rato, corra na sua jaula acertando na jaula com a bola de basquetebol."
         },
         "7": {

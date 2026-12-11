@@ -1,4 +1,4 @@
-const SOUNDFONT_URL = new URL('../assets/audio/GeneralUser-GS.sf2', import.meta.url);
+const SOUNDFONT_URL = new URL('../assets/audio/GeneralUser-GS-optimized.sf2', import.meta.url);
 const WORKLET_URL = new URL('./music-worklet.mjs', import.meta.url);
 const WORKER_URL = new URL('./music-worker.mjs', import.meta.url);
 
@@ -23,7 +23,7 @@ export class SoundFontMusic {
 
     async initialize() {
         const response = await fetch(SOUNDFONT_URL, { signal: this.abort.signal });
-        if (!response.ok) throw new Error(`Could not load GeneralUser GS: ${response.status}`);
+        if (!response.ok) throw new Error(`Could not load SoundFont: ${response.status}`);
         const bank = await response.arrayBuffer();
         if (this.disposed) return;
         if (this.mode === 'worklet') {

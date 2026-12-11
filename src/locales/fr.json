@@ -57,7 +57,6 @@
             "exit": "Quitter",
             "soundOn": "Son activé",
             "musicOn": "Musique activée",
-            "fasterRopeUpdate": "Actualiser les cordes plus vite",
             "help": "Aide",
             "about": "À propos de TIM..."
         }
@@ -69,7 +68,10 @@
         "gameCanvas": "Jeu The Even More Incredible Machine",
         "canvasUnsupported": "Ce jeu nécessite un navigateur prenant en charge Canvas 2D.",
         "helpTopic": "Sujet d'aide",
-        "closeHelp": "Fermer l'aide"
+        "closeHelp": "Fermer l'aide",
+        "physicsMode": "Mode physique",
+        "physicsOriginal": "Original (18,18 Hz)",
+        "physicsEnhanced": "Amélioré (60 Hz, expérimental)"
     },
     "puzzles": {
         "1": {
@@ -85,15 +87,15 @@
             "objective": "Vous devez faire éclater tous les ballons."
         },
         "4": {
-            "title": "TUTORIEL : RETOURNER, RETOURNER, RETOURNER",
-            "objective": "Votre objectif est de faire tomber la boule de bowling du bas de l'écran."
+            "title": "TUTORIEL : TOURNE, TOURNE, TOURNE",
+            "objective": "Faites tomber la boule de bowling hors de l’écran par le bas."
         },
         "5": {
             "title": "TUTORIEL: PUNCH OUT",
             "objective": "Utilisez les gants de boxe pour frapper la balle de baseball jusqu'aux tuyaux métalliques."
         },
         "6": {
-            "title": "TUTORIEL: REBONDIR SUR MORT",
+            "title": "TUTORIEL : UN REBOND VERS LA CAGE DE MORT",
             "objective": "Faites courir Mort la souris dans sa cage en frappant la cage avec le ballon de basket."
         },
         "7": {

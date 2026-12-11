@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import test from 'node:test';
 import { PrsArchive } from '../src/io/prs.mjs';
 import { decodeSound } from '../src/audio/pcm.mjs';
@@ -128,29 +129,53 @@ test('audio-sample scheduling preserves initial/trailing silence and loops witho
     assert.equal(sequencer.playing, false);
 });
 
-test('GeneralUser GS renders the original music with bounded voices and clears between songs', async () => {
-    const bank = await readFile(new URL('../src/assets/audio/GeneralUser-GS.sf2', import.meta.url));
-    const data = bank.buffer.slice(bank.byteOffset, bank.byteOffset + bank.byteLength);
-    const engine = new MusicEngine(data, 44100);
-    const song = decodeMidi(await bytes('TIM.MID'));
-    const left = new Float32Array(128);
-    const right = new Float32Array(128);
-    try {
-        let energy = 0;
-        engine.sequencer.play(song);
-        for (let frame = 0; frame < 44100 * 3; frame += 128) {
-            engine.sequencer.render(left, right);
-            energy += left.reduce((sum, value) => sum + value * value, 0);
-            assert.ok(engine.synth.voiceCount <= 128);
-        }
-        assert.ok(Math.sqrt(energy / (44100 * 3)) > 0.001);
-        for (let change = 0; change < 80; change++) {
+for (const filename of ['GeneralUser-GS.sf2', 'GeneralUser-GS-optimized.sf2']) {
+    test(`${filename} renders music and releases voices between songs`, async () => {
+        const bank = await readFile(new URL(`../src/assets/audio/${filename}`, import.meta.url));
+        const data = bank.buffer.slice(bank.byteOffset, bank.byteOffset + bank.byteLength);
+        const engine = new MusicEngine(data, 44100);
+        const song = decodeMidi(await bytes('TIM.MID'));
+        const left = new Float32Array(128);
+        const right = new Float32Array(128);
+        try {
+            let energy = 0;
             engine.sequencer.play(song);
-            engine.sequencer.render(left, right);
-            engine.sequencer.stop();
-            assert.equal(engine.synth.voiceCount, 0);
+            for (let frame = 0; frame < 44100 * 3; frame += 128) {
+                engine.sequencer.render(left, right);
+                energy += left.reduce((sum, value) => sum + value * value, 0);
+                assert.ok(engine.synth.voiceCount <= 128);
+            }
+            assert.ok(Math.sqrt(energy / (44100 * 3)) > 0.001);
+            for (let change = 0; change < 80; change++) {
+                engine.sequencer.play(song);
+                engine.sequencer.render(left, right);
+                engine.sequencer.stop();
+                assert.equal(engine.synth.voiceCount, 0);
+            }
+        } finally {
+            engine.dispose();
         }
-    } finally {
-        engine.dispose();
-    }
+    });
+}
+
+test('the optimized bank matches its verified source and soundtrack manifest', async () => {
+    const base = new URL('../src/assets/audio/', import.meta.url);
+    const report = JSON.parse(await readFile(new URL('GeneralUser-GS-optimized.sf2.json', base)));
+    const digest = (data) => createHash('sha256').update(data).digest('hex');
+    const source = await readFile(new URL('GeneralUser-GS.sf2', base));
+    const optimized = await readFile(new URL('GeneralUser-GS-optimized.sf2', base));
+    const originalHash = '9575028c7a1f589f5770fccc8cff2734566af40cd26ed836944e9a5152688cfe';
+    assert.equal(digest(source), originalHash, 'The original bank must remain unmodified');
+    assert.equal(report.source.sha256, originalHash);
+    assert.equal(digest(optimized), report.subset.sha256);
+    assert.equal(optimized.byteLength, report.subset.bytes);
+    assert.ok(optimized.byteLength < source.byteLength);
+    assert.equal(report.validation.passed, true);
+    assert.ok(report.validation.keyVelocityCombinations > 100000);
+    assert.deepEqual(
+        report.songs.map((song) => song.filename),
+        Object.values(MUSIC_FILES),
+    );
+    for (const song of report.songs)
+        assert.equal(digest(await bytes(song.filename)), song.sha256, song.filename);
 });

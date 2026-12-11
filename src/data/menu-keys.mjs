@@ -9,5 +9,4 @@ export const MENU_COMMAND_KEYS = Object.freeze({
     302: 'musicOn',
     401: 'about',
     402: 'help',
-    6011: 'fasterRopeUpdate',
 });

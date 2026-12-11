@@ -249,6 +249,25 @@ test('slack lengths refresh while editing and remain fixed during a run', () => 
     assert.equal(ropeDistance(start, end) + sag, designLengths[0]);
 });
 
+test('small slack remains curved rather than using the former straight-line shortcut', () => {
+    const first = createPart(PartType.EYE_HOOK, 0, 0, 20);
+    const last = createPart(PartType.EYE_HOOK, 1, 64, 20);
+    const rope = createPart(PartType.ROPE, 2, 0, 0);
+    first.ropes[0].position = last.ropes[0].position = [0, 0];
+    first.links[0] = 1;
+    last.links[0] = 0;
+    rope.ropes[0].connection = { parts: [0, 1], slots: [0, 0] };
+    const world = new World({ parts: [first, last, rope] });
+    for (const slack of [0, 2, 3, 4]) {
+        world.part(2).ropeLengths = [64 + slack, 0];
+        const { renderer, pixels } = recordingRenderer();
+        renderer.rope(world, world.part(2));
+        const lowest = Math.max(...pixels.map(([, y]) => y));
+        if (slack) assert.ok(lowest > 20, `Slack ${slack} must remain visibly curved`);
+        else assert.equal(lowest, 20, 'A taut horizontal rope remains straight');
+    }
+});
+
 test('every connected rope and belt produces integer pixels with the colors', () => {
     const counts = { ropes: 0, belts: 0, routed: 0 };
     const { renderer, pixels } = recordingRenderer();

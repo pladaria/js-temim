@@ -57,7 +57,6 @@
             "exit": "Exit",
             "soundOn": "Sound On",
             "musicOn": "Music On",
-            "fasterRopeUpdate": "Faster Rope Update",
             "help": "Help!",
             "about": "About TIM..."
         }
@@ -69,7 +68,10 @@
         "gameCanvas": "The Even More Incredible Machine game",
         "canvasUnsupported": "This game requires a browser with Canvas 2D support.",
         "helpTopic": "Help topic",
-        "closeHelp": "Close help"
+        "closeHelp": "Close help",
+        "physicsMode": "Physics mode",
+        "physicsOriginal": "Original (18.18 Hz)",
+        "physicsEnhanced": "Enhanced (60 Hz, experimental)"
     },
     "puzzles": {
         "1": {

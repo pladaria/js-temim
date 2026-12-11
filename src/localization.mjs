@@ -86,13 +86,16 @@ function updateCatalog(target, source) {
 function localizedMenus() {
     return ORIGINAL_INTERFACE.menus.map((group, index) => ({
         ...group,
+        key: MENU_GROUP_KEYS[index],
         label: catalog.menus.groups[MENU_GROUP_KEYS[index]],
-        items: group.items.map((item) => ({
-            ...item,
-            label: item.id ? catalog.menus.commands[MENU_COMMAND_KEYS[item.id]] : '',
-            // Accelerators remain original command metadata.
-            shortcut: item.label.split(/[\t\b]/)[1] ?? '',
-        })),
+        items: group.items
+            .filter((item) => !item.id || Object.hasOwn(MENU_COMMAND_KEYS, item.id))
+            .map((item) => ({
+                ...item,
+                label: item.id ? catalog.menus.commands[MENU_COMMAND_KEYS[item.id]] : '',
+                // Accelerators remain original command metadata.
+                shortcut: item.label.split(/[\t\b]/)[1] ?? '',
+            })),
     }));
 }
 export let menus = localizedMenus();

@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import english from '../src/locales/en.json' with { type: 'json' };
 import { ORIGINAL_INTERFACE } from '../src/data/interface.mjs';
+import { MENU_COMMAND_KEYS } from '../src/data/menu-keys.mjs';
 import { Resources } from '../src/resources.mjs';
 import { HelpArchive } from '../src/io/help.mjs';
 import {
@@ -75,7 +76,11 @@ test('missing translation strings fall back independently without changing the s
 test('localized menu wording keeps the original accelerators and command IDs', () => {
     for (const [index, original] of ORIGINAL_INTERFACE.menus.entries()) {
         assert.equal(menus[index].label, original.label);
-        for (const [itemIndex, item] of original.items.entries()) {
+        const supported = original.items.filter(
+            (item) => !item.id || Object.hasOwn(MENU_COMMAND_KEYS, item.id),
+        );
+        assert.equal(menus[index].items.length, supported.length);
+        for (const [itemIndex, item] of supported.entries()) {
             const localized = menus[index].items[itemIndex];
             assert.equal(localized.id, item.id);
             assert.equal(localized.label, item.label.split(/[\t\b]/)[0]);

@@ -17,7 +17,7 @@ export const cage = {
         if (resistPull(runtime, source, target, slot, flags, mass, force)) return 1;
         if (flags === RopePull.UP) {
             // 1048:1854 changes the integer position only; integration keeps its own history.
-            target.y -= 20;
+            target.y -= Math.round(20 * (runtime.motionTimeScale ?? 1));
             target.part.y = target.y;
             target.part.secondaryState++;
             runtime.refreshShape(target);

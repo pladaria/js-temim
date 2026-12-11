@@ -22,6 +22,9 @@ since the decompiler loses several arguments and aliases temporary variables acr
 - Both connection renderers project endpoint coordinates before drawing in previews, using a signed
   product shifted right by ten. The original slack value remains unscaled.
 
+The port always uses the curved path when slack is positive, including slack of one to four pixels.
+Only taut segments are drawn straight. The original fast-rope menu option is omitted.
+
 `src/graphics/raster.mjs` emits opaque integer pixels with GDI's top/left midpoint tie rule. Canvas
 fills individual pixels and copies the original knot bitmap. It does not choose line coverage,
 thickness, joins or curve tessellation. Existing sprite images still use `drawImage`.

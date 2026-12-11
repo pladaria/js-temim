@@ -9,4 +9,8 @@ export const configuration = Object.freeze({
     smoothing: true,
     // Nominal 55 ms message-clock quantum; original-runtime pacing still needs comparison.
     updatesPerSecond: 1000 / 55,
+    // Saved menu choice takes precedence; enhanced physics is experimental.
+    physicsMode: 'enhanced',
+    // Keep physics running after victory; zero shows the summary immediately.
+    completionDelaySeconds: 1.5,
 });

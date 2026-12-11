@@ -57,7 +57,6 @@
             "exit": "Salir",
             "soundOn": "Sonido activado",
             "musicOn": "Música activada",
-            "fasterRopeUpdate": "Actualizar cuerdas más rápido",
             "help": "Ayuda",
             "about": "Acerca de TIM..."
         }
@@ -69,7 +68,10 @@
         "gameCanvas": "Juego The Even More Incredible Machine",
         "canvasUnsupported": "Este juego requiere un navegador compatible con Canvas 2D.",
         "helpTopic": "Tema de ayuda",
-        "closeHelp": "Cerrar ayuda"
+        "closeHelp": "Cerrar ayuda",
+        "physicsMode": "Modo de física",
+        "physicsOriginal": "Original (18,18 Hz)",
+        "physicsEnhanced": "Mejorado (60 Hz, experimental)"
     },
     "puzzles": {
         "1": {
@@ -85,15 +87,15 @@
             "objective": "Debes reventar todos los globos."
         },
         "4": {
-            "title": "TUTORIAL: VOLTEAR, VOLTEAR, VOLTEAR",
-            "objective": "Tu objetivo es hacer que la bola de bolos caiga de la parte inferior de la pantalla."
+            "title": "TUTORIAL: GIRA, GIRA, GIRA",
+            "objective": "Haz que la bola de bolos salga de la pantalla por la parte inferior."
         },
         "5": {
             "title": "TUTORIAL: PERFORAR",
             "objective": "Usa los guantes de boxeo para golpear la pelota de béisbol hasta los tubos metálicos."
         },
         "6": {
-            "title": "TUTORIAL: SALTAR AL MORT",
+            "title": "TUTORIAL: A REBOTES HASTA LA JAULA DE MORT",
             "objective": "Haz que Mort el Ratón corra en su jaula golpeándola con la pelota de baloncesto."
         },
         "7": {

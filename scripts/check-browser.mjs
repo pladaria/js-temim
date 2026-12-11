@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { checkGraphics } from '../test/browser-graphics.mjs';
+import { checkPhysics } from '../test/browser-physics.mjs';
 import { checkButtons } from '../test/browser-buttons.mjs';
 import { checkPuzzleList } from '../test/browser-puzzle-list.mjs';
 import { checkAudio } from '../test/browser-audio.mjs';
@@ -142,6 +143,9 @@ try {
     const graphics = await evaluate(`(${checkGraphics.toString()})(temim)`);
     const buttons = await checkButtons({ evaluate, send });
     const puzzleList = await checkPuzzleList({ evaluate, send });
+    const physics = await evaluate(`(${checkPhysics.toString()})(temim)`);
+    // Fidelity regressions below explicitly exercise the original mode.
+    await evaluate("temim.setPhysicsMode('original')");
     const localization = await evaluate(`(${checkLocalization.toString()})(temim)`);
     await click(400, 150);
     assert.equal(await evaluate('temim.screen'), 'machine');
@@ -272,13 +276,18 @@ try {
             }
         }
         temim.command('run');
-        for (let tick = 0; tick < 200 && !temim.victory; tick++) temim.advanceSimulation();
+        let goalTick = null;
+        for (let tick = 0; tick < 200 && !temim.victory; tick++) {
+            temim.advanceSimulation();
+            if (temim.simulation.completed) goalTick ??= temim.world.ticks;
+        }
         temim.draw();
-        return { won: !!temim.victory?.summary, ticks: temim.world.ticks,
+        return { won: !!temim.victory?.summary, ticks: temim.world.ticks, goalTick,
             completed: temim.save.data.completed, score: temim.save.data.score };
     })()`);
     assert.equal(completion.won, true);
-    assert.equal(completion.ticks, 69);
+    assert.equal(completion.goalTick, 69);
+    assert.equal(completion.ticks, 88);
     assert.deepEqual(completion.completed, [1]);
     assert.ok(completion.score > 0);
     const completionImage = await screenshot('completion');
@@ -369,6 +378,13 @@ try {
     });
     languages.reloadChecks =
         'saved choice wins; zh-HK selects traditional; unsupported selects English';
+    await evaluate("temim.setPhysicsMode('enhanced')");
+    await reload();
+    assert.equal(await evaluate('temim.physicsMode'), 'enhanced');
+    await evaluate("temim.setPhysicsMode('original')");
+    await reload();
+    assert.equal(await evaluate('temim.physicsMode'), 'original');
+    physics.reloadChecks = 'both physics choices survive reload';
     assert.equal(exceptions.length, 0, JSON.stringify(exceptions));
     console.log(
         JSON.stringify(
@@ -378,12 +394,13 @@ try {
                 graphics,
                 buttons,
                 puzzleList,
+                physics,
                 localization,
                 languages,
                 puzzlesRendered: rendered,
                 input: 'original panels, selector, bin, hover handles and gear menu',
                 simulation:
-                    'original tutorial solved in 69 ticks; replay, rewards and saved progression',
+                    'tutorial goal at tick 69, delayed summary at tick 88; replay and saved progression',
                 audio,
                 help: 'original topics, links and images',
                 rasterization: 'integer GDI line coverage; crisp sprites and grayscale text',

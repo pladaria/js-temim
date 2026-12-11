@@ -1,6 +1,7 @@
 import { HelpArchive } from './io/help.mjs';
 import { HelpViewer } from './graphics/help.mjs';
 import { TemimApp, Screen } from './app.mjs';
+import { PhysicsMode } from './game/physics-mode.mjs';
 import {
     catalog,
     language,
@@ -36,15 +37,39 @@ const commands = new Map([
     [106, 'quit'],
     [301, 'sound'],
     [302, 'music'],
-    [6011, 'faster-rope'],
     [402, 'help'],
     [401, 'about'],
 ]);
 const preference = new Map([
     [301, ['soundOn', true]],
     [302, ['musicOn', true]],
-    [6011, ['fasterRopeUpdate', false]],
 ]);
+
+function renderPhysicsModes(section) {
+    const group = document.createElement('div');
+    group.setAttribute('role', 'radiogroup');
+    group.setAttribute('aria-label', catalog.browser.physicsMode);
+    for (const [mode, text] of [
+        [PhysicsMode.ORIGINAL, catalog.browser.physicsOriginal],
+        [PhysicsMode.ENHANCED, catalog.browser.physicsEnhanced],
+    ]) {
+        const label = document.createElement('label');
+        label.className = 'menu-item';
+        const input = document.createElement('input');
+        input.type = 'radio';
+        input.name = 'physics-mode';
+        input.value = mode;
+        input.checked = app.physicsMode === mode;
+        input.addEventListener('change', () => {
+            if (input.checked) app.setPhysicsMode(mode);
+        });
+        const caption = document.createElement('span');
+        caption.textContent = text;
+        label.append(input, caption);
+        group.append(label);
+    }
+    section.append(group);
+}
 
 function renderMenu() {
     container.replaceChildren();
@@ -87,6 +112,7 @@ function renderMenu() {
         heading.className = 'menu-heading';
         heading.textContent = group.label;
         section.append(heading);
+        if (group.key === 'speed') renderPhysicsModes(section);
         for (const item of group.items) {
             if (!item.id) continue;
             const { label, shortcut } = item;

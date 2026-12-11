@@ -129,6 +129,25 @@ test('local saves distinguish completed puzzles, visited puzzles and designs', (
     assert.equal(store.complete(161), false);
 });
 
+test('old fast-rope preferences are discarded without changing saves or other preferences', () => {
+    const saved = {
+        version: 1,
+        completed: [1, 2],
+        currentPuzzle: 3,
+        preferences: { fasterRopeUpdate: true, musicOn: false, physicsMode: 'original' },
+    };
+    let encoded = JSON.stringify(saved);
+    const store = new SaveStore({
+        getItem: () => encoded,
+        setItem: (_key, value) => (encoded = value),
+    });
+    assert.deepEqual(store.data.preferences, { musicOn: false, physicsMode: 'original' });
+    assert.deepEqual(store.data.completed, [1, 2]);
+    assert.equal(store.data.currentPuzzle, 3);
+    store.write();
+    assert.equal(Object.hasOwn(JSON.parse(encoded).preferences, 'fasterRopeUpdate'), false);
+});
+
 test('runtime order stays stable and spawned pieces join the mass order', () => {
     const world = new World(
         machine([

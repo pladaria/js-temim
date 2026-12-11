@@ -57,7 +57,6 @@
             "exit": "Afsluiten",
             "soundOn": "Geluid aan",
             "musicOn": "Muziek aan",
-            "fasterRopeUpdate": "Touwen sneller bijwerken",
             "help": "Help",
             "about": "Over TIM..."
         }
@@ -69,7 +68,10 @@
         "gameCanvas": "Spel The Even More Incredible Machine",
         "canvasUnsupported": "Voor dit spel is een browser met Canvas 2D-ondersteuning vereist.",
         "helpTopic": "Help-onderwerp",
-        "closeHelp": "Hulp sluiten"
+        "closeHelp": "Hulp sluiten",
+        "physicsMode": "Fysicamodus",
+        "physicsOriginal": "Origineel (18,18 Hz)",
+        "physicsEnhanced": "Verbeterd (60 Hz, experimenteel)"
     },
     "puzzles": {
         "1": {
@@ -85,15 +87,15 @@
             "objective": "Je moet alle ballonnen laten knappen."
         },
         "4": {
-            "title": "TUTORIAL: OMDRAAIEN, OMDRAAIEN, OMDRAAIEN",
-            "objective": "Je doel is om de bowlingbal van de onderkant van het scherm te laten vallen."
+            "title": "TUTORIAL: DRAAI, DRAAI, DRAAI",
+            "objective": "Laat de bowlingbal via de onderkant uit beeld vallen."
         },
         "5": {
             "title": "TUTORIAL: PONS UIT",
             "objective": "Gebruik de bokshandschoenen om de honkbal tegen de metalen buizen te slaan."
         },
         "6": {
-            "title": "TUTORIAL: OVERSTUIGEN NAAR MORT",
+            "title": "TUTORIAL: DE BAL STUITERT NAAR MORTS KOOI",
             "objective": "Laat Mort de Muis door zijn kooi rennen door met de basketbal op de kooi te slaan."
         },
         "7": {

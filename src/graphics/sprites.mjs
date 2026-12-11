@@ -284,7 +284,7 @@ export class SpriteRenderer {
         for (const segment of segments) {
             const start = this.connectionPoint(segment.start, view);
             const end = this.connectionPoint(segment.end, view);
-            if (segment.sag > 4) {
+            if (segment.sag > 0) {
                 // The original preview passes slack unchanged after projecting endpoints.
                 ropeCurve(start.x, start.y, end.x, end.y, segment.sag, (...points) =>
                     this.pixelLine(...points),

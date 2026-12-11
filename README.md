@@ -9,12 +9,12 @@ effects, freeform editing and local saves. See
 
 ## Improvements / Changes over the original Windows edition
 
+- Experimental 60 Hz physics enabled by default; original physics is available under Speed.
+- Enhanced MIDI playback with [SpessaSynth](https://github.com/spessasus/spessasynth_core) and the
+  [GeneralUser GS instrument bank](https://github.com/mrbumpy409/GeneralUser-GS).
 - High-resolution font rendering
 - Game text translated into multiple languages.
 - Puzzle list scrolling with the mouse wheel or one finger, and double-click to open unlocked
-  levels.
-- Enhanced MIDI playback with [SpessaSynth](https://github.com/spessasus/spessasynth_core) and the
-  [GeneralUser GS instrument bank](https://github.com/mrbumpy409/GeneralUser-GS).
 - Automatic local saves for progress, designs and preferences.
 - Copy-protection check removed.
 

@@ -24,8 +24,9 @@ instruction addresses or dispatch keys. Windows and x86 are not emulated.
   handles, undo/redo, and freeform locking. Connection tools can route through pulleys and reconnect
   existing ends. Loading a TIM reconstructs shared ownership from its indexed records.
 - Original PCM effects and MIDI events. Effects retain their samples, sample rates, logical-ID
-  mapping and single-channel interruption. MIDI is synthesized in JavaScript with SpessaSynth and
-  the GeneralUser GS SoundFont, using an audio-thread sample clock.
+  mapping and single-channel interruption. MIDI is synthesized in JavaScript with SpessaSynth and an
+  optimized GeneralUser GS SoundFont, using an audio-thread sample clock. See
+  [audio-reference.md](audio-reference.md) for the subset and validation details.
 - Original `TIMHELP.HLP` topics, formatting, links and inline bitmaps in a separate HTML help
   viewer.
 - `.TIM` import/export and localStorage at `js-temim:save:v1`. Progress, score, designs, freeform
@@ -60,6 +61,22 @@ Direct comparison with a running Win16 original has not been performed. In parti
   every solution accepted by the Windows version. Complex rope/teeter/contact chains need broader
   differential fixtures before claiming complete behavioral equivalence.
 
+## Experimental 60 Hz mode
+
+The Speed menu offers original physics and enhanced physics (experimental, enabled by default). The
+choice is saved as `preferences.physicsMode` in the existing save. Switching modes retains positions
+and velocities and resets the wall-clock accumulator; it does not restart the machine.
+
+The original mode delegates to the original `Simulation.update` path. Enhanced mode performs real
+motion integration, collision sweeps, rope constraints and contact responses at 60 updates per
+second. Velocities keep their original units; displacement, gravity, rolling resistance and rope
+velocity reconstruction account for the shorter time step. Mechanisms, animation frames, sounds and
+goal counters remain on the nominal 55 ms clock. Discrete animation frames are not interpolated.
+
+Enhanced trajectories can differ, particularly for buckets, teeters, ropes and repeated contacts.
+Original-level solutions are not guaranteed in this experimental mode. The original mode remains the
+reference for fidelity comparisons.
+
 ## Remaining interface differences
 
 - Original Tab navigation (`1058:0ada`, `1088:0508`, `1060:0bb9`) cycles control targets by
@@ -78,6 +95,8 @@ still apply.
 
 ## Preserved quirks and explicit adaptations
 
+- The completion summary waits `completionDelaySeconds` (one second by default) while physics
+  continues. Set it to zero in `configuration.mjs` for the original immediate summary.
 - The original manual-based copy-protection check is omitted.
 - The large selector Play button uses a repaired original border tile. Objective text has the
   requested extra horizontal padding and line spacing.
