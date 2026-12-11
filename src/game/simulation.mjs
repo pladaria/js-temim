@@ -6,6 +6,7 @@ import {
     PART_NAMES,
     createPart,
     partDefinition,
+    updatePartSize,
 } from './parts.mjs';
 import { POSITION_SCALE, accelerate, advanceMotion, atmosphere } from './atmosphere.mjs';
 import { cosine, signed, sine } from './math.mjs';
@@ -153,13 +154,7 @@ export class Simulation {
     refreshShape(body) {
         const part = body.part;
         if (part.appearance & Appearance.HIDDEN) return;
-        const size =
-            partDefinition(part.type).sizes?.[part.state] ??
-            this.options.frameSize?.(part.type, part.state);
-        if (size && !(part.flags & PartFlags.TILED)) {
-            part.width = size[0];
-            part.height = size[1];
-        }
+        updatePartSize(part, this.options.frameSize);
         if (body.collisions !== false && !body.borderFrozen) body.border = collisionBorder(part);
     }
 
@@ -277,6 +272,9 @@ export class Simulation {
         const body = this.addBody(part);
         body.behavior.reset?.(this, body);
         this.refreshShape(body);
+        // 1078:020b: factory base dimensions follow the initial resolved image dimensions.
+        part.baseWidth = part.width;
+        part.baseHeight = part.height;
         return body;
     }
 
@@ -349,15 +347,32 @@ export class Simulation {
         this.refreshShape(body);
         body.part.flags &= 0xfff0;
         detectContacts(body, this.targets);
-        if (this.ropes.line(body)) {
-            const changed = this.ropes.constrain(body);
-            const contact = body.contact;
-            if (changed) body.part.flags &= 0xfff0;
-            detectContacts(body, this.targets);
-            if (!changed && !body.contact) body.contact = contact;
-        }
+        this.constrainRope(body);
         body.part.x = body.x;
         body.part.y = body.y;
+    }
+
+    // 1080:17de..1828 preserves the first sweep's support when a rope does not move the part.
+    constrainRope(body) {
+        if (!this.ropes.line(body)) return;
+        const changed = this.ropes.constrain(body);
+        if (changed) body.part.flags &= 0xfff0;
+        const contact = body.contact;
+        const left = body.contactLeft;
+        const right = body.contactRight;
+        const flags = body.part.flags & 7;
+        // The original clears only the contact pointer before the second sweep, not its flags.
+        if (!changed) body.contact = null;
+        detectContacts(body, this.targets);
+        if (!changed) {
+            body.part.flags |= flags;
+            body.rolling = !!(body.part.flags & 1);
+            if (!body.contact) {
+                body.contact = contact;
+                body.contactLeft = left;
+                body.contactRight = right;
+            }
+        }
     }
 
     update({ continueAfterCompletion = false } = {}) {

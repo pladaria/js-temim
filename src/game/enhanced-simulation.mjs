@@ -96,13 +96,7 @@ export class EnhancedSimulation extends Simulation {
         this.refreshShape(body);
         body.part.flags &= 0xfff0;
         detectContacts(body, this.targets);
-        if (this.ropes.line(body)) {
-            const changed = this.ropes.constrain(body);
-            const contact = body.contact;
-            if (changed) body.part.flags &= 0xfff0;
-            detectContacts(body, this.targets);
-            if (!changed && !body.contact) body.contact = contact;
-        }
+        this.constrainRope(body);
         body.part.x = body.x;
         body.part.y = body.y;
     }

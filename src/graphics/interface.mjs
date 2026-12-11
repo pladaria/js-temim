@@ -340,6 +340,10 @@ export class InterfaceRenderer {
 
     // 1078:14b6, 1060:0ef9/0f71/0fde/1044, and 1060:119c (ASM reviewed).
     gameFrame(app) {
+        const { left, top, right, bottom } = PLAYFIELD;
+        // 1030:11dc selects BLACK_BRUSH; transparent frame corners expose that background.
+        this.fill(0, 0, right + left, bottom + top, COLOR[0]);
+        this.fill(left, top, right - left, bottom - top, COLOR[3]);
         const border = ASSET.BORDERS;
         for (let x = 16; x < 559; x += 8) {
             this.image(6, x, 0, border);

@@ -546,6 +546,28 @@ export const COLLISION_BORDERS = {
         ],
         source: '10a0:0000',
     },
+    50: {
+        selection: 'flip-x',
+        shapes: [
+            [
+                [
+                    [0, 19],
+                    [26, 0],
+                    [53, 24],
+                    [48, 46],
+                    [6, 46],
+                ],
+                [
+                    [0, 24],
+                    [27, 0],
+                    [53, 19],
+                    [47, 46],
+                    [5, 46],
+                ],
+            ],
+        ],
+        source: '1068:0248',
+    },
     51: {
         selection: 'flip-x',
         shapes: [

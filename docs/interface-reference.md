@@ -30,6 +30,10 @@ coordinates and original cursor masks remain on the logical grid. The machine vi
 8)–(568, 360). The Windows title bar, frame and menu bar are omitted. The executable's menu resource
 instead populates the floating HTML gear menu.
 
+The border sprites use palette index 5 as transparency. The main window class selects `BLACK_BRUSH`
+at `1030:11dc`; the port paints black behind the outer machine frame while keeping the viewport
+turquoise, so the supplied corner sprites retain their rounded silhouette.
+
 Logical shape IDs map to the VGA resources using the original `1040:17b6` mapping: 70–74 map to
 1065–1069, 80 to 1071, 90 to 1072, and 100–101 to 1073–1074. Cursor group IDs resolve to original NE
 cursor images, retaining hotspots and the AND/XOR masks, including pixel inversion. Cursor images

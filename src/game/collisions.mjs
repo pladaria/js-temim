@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // TEMIM 1050:* reconstruction, cross-checked with OpenTIM's GPL-licensed C analysis.
 import { COLLISION_BORDERS } from '../data/collision-borders.mjs';
-import { Appearance, PartType, TILED_TYPES } from './parts.mjs';
+import { Appearance, PartType, TILED_TYPES, partDefinition } from './parts.mjs';
 import {
     between,
     direction,
@@ -16,6 +16,9 @@ const OUTWARD_X = [0, -1, 0, 1];
 const OUTWARD_Y = [-1, 0, 1, 0];
 
 export function collisionBorder(part) {
+    // 1078:00f2 copies the original vertex count; 1050:0373 skips a null border pointer.
+    // Visible helpers and effects with zero vertices must not acquire a default rectangle.
+    if (partDefinition(part.type).collisionVertexCount === 0) return [];
     // Two supplied puzzles contain zero-width inclines with state -1 and height -2.
     // Preserve those records; their empty rectangles do not supply a collision surface.
     if (part.width <= 0 || part.height <= 0) return [];

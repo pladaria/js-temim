@@ -61,6 +61,9 @@ Direct comparison with a running Win16 original has not been performed. In parti
   every solution accepted by the Windows version. Complex rope/teeter/contact chains need broader
   differential fixtures before claiming complete behavioral equivalence.
 
+The [part geometry audit](part-geometry-reference.md) records the source rules for internal
+connection records, temporary effects, sprite aliases and collision outlines across all 66 types.
+
 ## Experimental 60 Hz mode
 
 The Speed menu offers original physics and enhanced physics (experimental, enabled by default). The

@@ -104,6 +104,20 @@ export function partDefinition(type) {
     return definition;
 }
 
+// 10a8:25d9: connection records have no body image; tiled pieces keep their edited size.
+// A zero factory size alone does not imply invisibility: explosions acquire their atlas size.
+export function updatePartSize(part, frameSize) {
+    if ([PartType.BELT, PartType.ROPE, PartType.SEVERED_ROPE].includes(part.type)) {
+        part.width = 0;
+        part.height = 0;
+        return;
+    }
+    if (part.flags & PartFlags.TILED) return;
+    const size =
+        partDefinition(part.type).sizes?.[part.state] ?? frameSize?.(part.type, part.state);
+    if (size) [part.width, part.height] = size;
+}
+
 export function createPart(type, id, x, y) {
     const definition = partDefinition(type);
     const creation = PART_CREATION[type] ?? {};

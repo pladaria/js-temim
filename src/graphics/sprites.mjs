@@ -60,6 +60,8 @@ export class SpriteRenderer {
     }
 
     bounds(part) {
+        if ([PartType.BELT, PartType.ROPE, PartType.SEVERED_ROPE].includes(part.type))
+            return { x: part.x, y: part.y, width: 0, height: 0 };
         const definition = partDefinition(part.type);
         const frame = this.resources.shape(part.type).frames[part.state];
         const size = definition.sizes?.[part.state];
@@ -147,6 +149,8 @@ export class SpriteRenderer {
     }
 
     commands(part, ordinal, commands) {
+        // 1078:0f7b / type 49: only a moving rope endpoint, with no sprite of its own.
+        if (part.type === PartType.SEVERED_ROPE) return;
         const definition = partDefinition(part.type);
         const add = (frame, x, y, layer = definition.layer, flipX = false, flipY = false) => {
             commands.push({

@@ -75,6 +75,7 @@ def extract(image):
             width=word(defaults, d + 8), height=word(defaults, d + 10),
             density=word(physics, p), mass=word(physics, p + 2),
             elasticity=word(physics, p + 4), friction=word(physics, p + 6),
+            collisionVertexCount=word(physics, p + 0x1e),
             maximumWidth=word(physics, p + 0xc), maximumHeight=word(physics, p + 0xe),
             minimumWidth=word(physics, p + 0x10), minimumHeight=word(physics, p + 0x12),
             order=word(physics, p + 0x20), layer=physics[p + 0x1c],

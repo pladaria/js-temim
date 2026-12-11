@@ -30,6 +30,7 @@ BORDERS = {
     34: ('fixed', 7, [0x0c16]),
         37: ('state-flip-x', 8, [0x2474, 0x2498]),
     47: ('state', 8, [0x2412, 0x2422, 0x2432, 0x2442]),
+    50: ('flip-x', 5, [0x0cb2, 0x0cbc]),
     51: ('flip-x', 8, [0x2f2e, 0x2f3e]),
     52: ('fixed', 6, [0x0c0a]), 53: ('fixed', 3, [0x0e5c]),
     54: ('mel', 5, [0x0d6a, 0x0d74]),

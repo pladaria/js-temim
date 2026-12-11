@@ -1,4 +1,4 @@
-import { Appearance, PartType, partDefinition } from './parts.mjs';
+import { Appearance, PartType, updatePartSize } from './parts.mjs';
 import { BEHAVIORS } from './behaviors/index.mjs';
 import { collisionBorder } from './collisions.mjs';
 import { overlapsAnother } from './placement.mjs';
@@ -7,9 +7,7 @@ import { direction, word } from './math.mjs';
 // Reset callbacks also set attachment positions. Their runtime-only fields are discarded here.
 export function resetDesignPart(part, frameSize) {
     BEHAVIORS.get(part.type)?.reset?.({ targets: [] }, { part });
-    const size =
-        partDefinition(part.type).sizes?.[part.state] ?? frameSize?.(part.type, part.state);
-    if (size && !(part.flags & 0x40)) [part.width, part.height] = size;
+    updatePartSize(part, frameSize);
 }
 
 export function validPlacement(world, part) {
