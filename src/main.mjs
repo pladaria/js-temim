@@ -1,6 +1,5 @@
-import { HelpArchive } from './io/help.mjs';
-import { HelpViewer } from './graphics/help.mjs';
-import { TemimApp, Screen } from './app.mjs';
+import { TemimApp } from './app.mjs';
+import { SCALING_ALGORITHMS } from './graphics/scaling/algorithms.mjs';
 import { PhysicsMode } from './game/physics-mode.mjs';
 import {
     catalog,
@@ -15,8 +14,6 @@ import {
 
 const app = new TemimApp(document.querySelector('#game'));
 await initializeLanguage(app.save.data.preferences);
-let helpViewer = null;
-let helpLoading = null;
 const settings = document.querySelector('#settings');
 const container = settings.querySelector('.settings-menu');
 function localizeBrowser() {
@@ -31,14 +28,8 @@ function localizeBrowser() {
 }
 localizeBrowser();
 const commands = new Map([
-    [102, 'puzzles'],
-    [104, 'load'],
-    [105, 'save'],
-    [106, 'quit'],
     [301, 'sound'],
     [302, 'music'],
-    [402, 'help'],
-    [401, 'about'],
 ]);
 const preference = new Map([
     [301, ['soundOn', true]],
@@ -69,6 +60,44 @@ function renderPhysicsModes(section) {
         group.append(label);
     }
     section.append(group);
+}
+
+function renderGraphics(section) {
+    const heading = document.createElement('div');
+    heading.className = 'menu-heading';
+    heading.textContent = catalog.browser.graphics;
+    const label = document.createElement('label');
+    label.className = 'menu-item';
+    const caption = document.createElement('span');
+    caption.textContent = catalog.browser.upscaling;
+    const select = document.createElement('select');
+    select.id = 'upscaling';
+    for (const algorithm of SCALING_ALGORITHMS) {
+        const option = document.createElement('option');
+        option.value = algorithm.id;
+        option.textContent = catalog.browser[algorithm.labelKey];
+        select.append(option);
+    }
+    select.value = app.scalingAlgorithm;
+    select.addEventListener('change', () => app.setScalingAlgorithm(select.value));
+    label.append(caption, select);
+    section.append(heading, label);
+}
+
+function renderAbout() {
+    const section = document.createElement('section');
+    section.className = 'menu-group about-setting';
+    const heading = document.createElement('div');
+    heading.className = 'menu-heading';
+    heading.textContent = catalog.browser.about;
+    const project = document.createElement('a');
+    project.className = 'menu-item project-link';
+    project.href = 'https://github.com/pladaria/js-temim';
+    project.target = '_blank';
+    project.rel = 'noopener noreferrer';
+    project.textContent = catalog.browser.viewProject;
+    section.append(heading, project);
+    container.append(section);
 }
 
 function renderMenu() {
@@ -105,6 +134,10 @@ function renderMenu() {
     });
     languageGroup.append(languageLabel, languageSelect);
     container.append(languageGroup);
+    const graphics = document.createElement('section');
+    graphics.className = 'menu-group';
+    renderGraphics(graphics);
+    container.append(graphics);
     for (const group of menus) {
         const section = document.createElement('section');
         section.className = 'menu-group';
@@ -120,11 +153,6 @@ function renderMenu() {
             button.type = 'button';
             button.className = 'menu-item';
             button.dataset.command = commands.get(item.id);
-            if ([102, 104, 105].includes(item.id)) {
-                button.disabled =
-                    app.screen !== Screen.CONTROL_PANEL ||
-                    ([104, 105].includes(item.id) && !app.world?.puzzle.freeform);
-            }
             if (preference.has(item.id)) {
                 const [key, fallback] = preference.get(item.id);
                 const checkbox = document.createElement('input');
@@ -145,27 +173,14 @@ function renderMenu() {
                 button.append(keyboard);
             }
             button.addEventListener('click', () => {
-                if (item.id === 401) {
-                    const existing = section.querySelector('.about-text');
-                    if (existing) existing.remove();
-                    else {
-                        const about = document.createElement('div');
-                        about.className = 'about-text';
-                        about.textContent = texts.about;
-                        section.append(about);
-                    }
-                } else if (preference.has(item.id)) {
-                    app.command(commands.get(item.id));
-                    renderMenu();
-                } else {
-                    app.command(commands.get(item.id));
-                    settings.open = false;
-                }
+                app.command(commands.get(item.id));
+                renderMenu();
             });
             section.append(button);
         }
         container.append(section);
     }
+    renderAbout();
 }
 
 onLanguageChange(({ previousTexts }) => {
@@ -179,13 +194,12 @@ onLanguageChange(({ previousTexts }) => {
         app.dialog.text = translate(app.dialog.text);
         for (const button of app.dialog.buttons ?? []) button.label = translate(button.label);
     }
-    helpViewer?.localize();
     if (settings.open) renderMenu();
     app.draw();
 });
 
 settings.addEventListener('toggle', () => {
-    app.suspended = settings.open || !!helpViewer?.open;
+    app.suspended = settings.open;
     app.accumulator = 0;
     app.lastFrame = null;
     if (settings.open) renderMenu();
@@ -204,22 +218,6 @@ document.addEventListener(
     },
     { capture: true },
 );
-
-document.addEventListener('temim-help', async () => {
-    try {
-        helpLoading ??= app.resources.bytes('TIMHELP.HLP').then((bytes) => new HelpArchive(bytes));
-        const archive = await helpLoading;
-        helpViewer ??= new HelpViewer(archive, (open) => {
-            app.suspended = open || settings.open;
-            app.lastFrame = null;
-            app.accumulator = 0;
-        });
-        helpViewer.show();
-    } catch (error) {
-        helpLoading = null;
-        console.error('Could not open the original help:', error);
-    }
-});
 
 await app.start();
 globalThis.temim = app;

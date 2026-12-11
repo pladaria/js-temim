@@ -45,33 +45,29 @@
     },
     "menus": {
         "groups": {
-            "file": "Archivo",
             "sound": "Sonido",
-            "speed": "Velocidad",
-            "help": "Ayuda"
+            "speed": "Velocidad"
         },
         "commands": {
-            "newLevel": "Nuevo nivel...",
-            "loadMachine": "Cargar máquina...",
-            "saveMachine": "Guardar máquina...",
-            "exit": "Salir",
             "soundOn": "Sonido activado",
-            "musicOn": "Música activada",
-            "help": "Ayuda",
-            "about": "Acerca de TIM..."
+            "musicOn": "Música activada"
         }
     },
     "browser": {
+        "graphics": "Gráficos",
+        "upscaling": "Escalado",
+        "upscalingOriginal": "Píxeles originales",
+        "upscalingXBRZ4x": "xBRZ 4×",
         "title": "The Even More Incredible Machine",
         "language": "Idioma",
         "gameMenu": "Menú del juego",
         "gameCanvas": "Juego The Even More Incredible Machine",
         "canvasUnsupported": "Este juego requiere un navegador compatible con Canvas 2D.",
-        "helpTopic": "Tema de ayuda",
-        "closeHelp": "Cerrar ayuda",
         "physicsMode": "Modo de física",
         "physicsOriginal": "Original (18,18 Hz)",
-        "physicsEnhanced": "Mejorado (60 Hz, experimental)"
+        "physicsEnhanced": "Mejorado (60 Hz, experimental)",
+        "about": "Acerca de",
+        "viewProject": "Ver proyecto en GitHub"
     },
     "puzzles": {
         "1": {
@@ -713,208 +709,6 @@
         "160": {
             "title": "EXPERTO: UNA LARGA CAMINATA",
             "objective": "Escolta a Mel y sus amigos a su casa."
-        }
-    },
-    "help": {
-        "title": "TIM Windows",
-        "topics": {
-            "16": {
-                "title": "Contenido",
-                "paragraphs": {
-                    "1": {
-                        "1": "The Incredible Machine",
-                        "2": " para Microsoft Windows (tm)"
-                    },
-                    "2": {
-                        "1": "Contenido"
-                    },
-                    "3": {
-                        "1": "Panel de control",
-                        "3": "Selección de nivel",
-                        "5": "Modo libre",
-                        "7": "Gravedad y presión del aire",
-                        "9": "Jugando nivel",
-                        "11": "Uso de los controles del cursor inteligente",
-                        "13": "Unir objetos",
-                        "15": "Ejecutando su máquina",
-                        "17": "Solución de muestra"
-                    }
-                }
-            },
-            "17": {
-                "title": "Panel de control",
-                "paragraphs": {
-                    "1": {
-                        "1": "Panel de control"
-                    },
-                    "2": {
-                        "1": "El ",
-                        "3": " te lleva inmediatamente al nivel seleccionado, haz clic en ",
-                        "5": " para ajustar el volumen. el ",
-                        "7": " borra todas las partes que se encuentran actualmente en la pantalla y te permite reiniciar un nivel. el ",
-                        "9": " sale de Incredible Machine. el ",
-                        "11": " te lleva al menú de selección de nivel. el ",
-                        "13": " te lleva a ",
-                        "14": "Modo libre",
-                        "15": "."
-                    }
-                }
-            },
-            "18": {
-                "title": "Seleccionar nivel",
-                "paragraphs": {
-                    "1": {
-                        "1": "Selección de nivel"
-                    },
-                    "2": {
-                        "1": "Para seleccionar el nivel preestablecido número uno:"
-                    },
-                    "3": {
-                        "1": "De la ",
-                        "2": "Panel de control",
-                        "3": ", haga clic en el ",
-                        "5": " icono de flecha o haga clic en cualquier lugar de la pantalla donde dice el cursor inteligente ",
-                        "6": "jugar",
-                        "7": ". Los objetivos de cada nivel se describen en el panel de control. Para volver al panel de control haga clic con el botón derecho del ratón. Las piezas preestablecidas no se pueden mover."
-                    },
-                    "4": {
-                        "1": "Para seleccionar otros nivel preestablecidos"
-                    },
-                    "5": {
-                        "1": "Desde el panel de control, haga clic en el ícono del nivel ",
-                        "3": ". Esto te llevará al menú de selección de nivel. Resalta el nivel que deseas jugar y luego haz clic en la flecha verde grande. ",
-                        "5": " en la esquina inferior derecha de la pantalla. Debes resolver acertijos preestablecidos en orden, comenzando con el número uno. Hay más de 75 niveles de nivel. Después de resolver un nivel, se le dará una contraseña para acceder más adelante. Las contraseñas son útiles si quieres saltar a un nivel o probar un nivel que uno de tus amigos ya haya resuelto. Tu versión de ",
-                        "6": "The Incredible Machine",
-                        "7": " sabrá qué acertijos se han resuelto y te permitirá acceder libremente a ellos en cualquier momento."
-                    }
-                }
-            },
-            "19": {
-                "title": "Modo libre",
-                "paragraphs": {
-                    "1": {
-                        "1": "Modo libre"
-                    },
-                    "2": {
-                        "1": "De la ",
-                        "2": "Panel de control",
-                        "3": ", haga clic en el icono de llave inglesa. Se le preguntará si desea ingresar al modo de formato libre. En este modo, puedes construir cualquier máquina que puedas imaginar.",
-                        "5": "Para guardar su máquina para su uso posterior, haga clic con el botón derecho del ratón dentro de la pantalla de reproducción principal para acceder al panel de control, luego haga clic en el icono de guardar. ",
-                        "8": "Para reproducir una máquina de formato libre previamente guardada, haga clic en el icono de carga. ",
-                        "10": "  Seleccione la máquina que desea cargar, luego haga clic en el botón cargar. Se incluyen algunos ejemplos de máquinas extravagantes para su placer visual."
-                    }
-                }
-            },
-            "20": {
-                "title": "Gravedad y presión del aire",
-                "paragraphs": {
-                    "1": {
-                        "1": "Gravedad y presión del aire"
-                    },
-                    "2": {
-                        "1": "En ",
-                        "2": "Modo libre",
-                        "3": ", puedes ajustar la gravedad ",
-                        "5": " de la gravedad cero (ingravidez) a una gravedad tan fuerte como la del planeta Saturno. Puedes ajustar la presión del aire. ",
-                        "7": " desde ninguna presión, como la del espacio profundo, hasta una presión tan grande como la que se encuentra bajo el océano. Estos factores afectarán la física de su máquina. Para ajustar la gravedad y la presión del aire, mueva los controles deslizantes hacia la izquierda o hacia la derecha a lo largo de los gráficos en la ",
-                        "8": "Panel de control",
-                        "9": "."
-                    }
-                }
-            },
-            "21": {
-                "title": "Jugando nivel",
-                "paragraphs": {
-                    "1": {
-                        "1": "Jugando nivel"
-                    },
-                    "2": {
-                        "1": "Una vez que hayas seleccionado un nivel, pasarás a la pantalla de juego principal. Desde aquí, todas las acciones se controlan con el ratón y el cursor inteligente se \"maneja\".",
-                        "3": "  Estos son los pequeños \"controles\" ilustrados que aparecen junto a un objeto cuando lo arrastras a la pantalla de reproducción. Al hacer clic en las \"asas\", puede manipular un objeto de varias maneras."
-                    }
-                }
-            },
-            "22": {
-                "title": "Uso de los controles del cursor inteligente",
-                "paragraphs": {
-                    "1": {
-                        "1": "Para utilizar los controles del cursor inteligente"
-                    },
-                    "2": {
-                        "1": "Arrastre un objeto a su lugar, haga clic una vez con el botón izquierdo del ratón para colocar el objeto, luego haga clic una vez con el puntero sobre el \"mango\" ilustrado que desea usar. Los \"asas\" aparecen en las siguientes formas básicas:",
-                        "3": "Herramienta de tamaño:",
-                        "4": " ",
-                        "6": " Cambia el tamaño de las piezas de la máquina.",
-                        "8": "Papelera:",
-                        "9": " ",
-                        "11": " Vuelve a colocar un objeto en el contenedor de piezas. Su cursor se convertirá en un puntero con flechas de reciclaje.",
-                        "13": "Flechas Rojas:",
-                        "14": " ",
-                        "16": " Voltea un objeto o cambia su dirección."
-                    },
-                    "3": {
-                        "1": "Bloquear:",
-                        "2": " ",
-                        "4": " \"Bloquear\" un objeto en su lugar. Esto sólo está disponible en ",
-                        "5": "Modo libre",
-                        "6": ".",
-                        "9": "Su cursor también puede adoptar las siguientes formas. Estos no aparecen como identificadores:",
-                        "11": "Ver:",
-                        "12": " ",
-                        "14": " \"Espere\": este ícono indica que el juego necesita acceder a la información del disco.",
-                        "16": "Flecha/Mano:",
-                        "17": " ",
-                        "19": " Mover objetos de un lugar a otro. Haz clic una vez con el botón izquierdo del ratón para recoger o soltar un objeto."
-                    }
-                }
-            },
-            "23": {
-                "title": "Unir objetos",
-                "paragraphs": {
-                    "1": {
-                        "1": "Unir objetos"
-                    },
-                    "2": {
-                        "1": "Para construir tu máquina, puedes unir objetos arrastrándolos hasta colocarlos uno al lado del otro. Para fijar elementos como correas de transmisión o cuerdas, arrástrelos hasta la parte donde desea fijarlos. Haz clic una vez en el punto en el que desea adjuntar y el icono del puntero cambiará a una línea roja. Estire la línea entre las partes deseadas y haga clic una vez con el botón izquierdo del ratón para adjuntar.",
-                        "4": "Conecte las piezas eléctricas acercándolas a un tomacorriente. Por ejemplo, coloque un ventilador eléctrico cerca de un tomacorriente y aparecerá un enchufe eléctrico cuando la pieza esté lo suficientemente cerca como para conectarse. Aleje la pieza del tomacorriente y el enchufe desaparecerá."
-                    }
-                }
-            },
-            "24": {
-                "title": "Ejecutando su máquina",
-                "paragraphs": {
-                    "1": {
-                        "1": "Para ejecutar su máquina:"
-                    },
-                    "2": {
-                        "1": "Haz clic en el ícono de inicio (un corredor en los bloques de inicio) en la esquina superior derecha de tu pantalla de juego. Para detener su máquina, haga clic una vez con el botón izquierdo del ratón en cualquier lugar."
-                    }
-                }
-            },
-            "25": {
-                "title": "Solución de muestra",
-                "paragraphs": {
-                    "1": {
-                        "1": "Una solución de muestra:"
-                    },
-                    "2": {
-                        "3": "Descripción:",
-                        "5": "La bola cae y asusta al ratón número uno. Ella comienza a correr en su jaula que está enganchada al primer transportador que comienza a funcionar.",
-                        "7": "Esto hace que la segunda bola de bolos comience a moverse. La segunda bola de bolos golpea el segundo motor impulsado por el ratón, lo que hace que el ratón número dos corra en su jaula, que está enganchada al segundo transportador que luego comienza a girar.",
-                        "9": "Esto hace que la tercera bola de bolos comience a moverse. La tercera bola de bolos golpea el tercer motor impulsado por el ratón, lo que hace que el ratón número tres empiece a correr en su jaula, que está enganchada al tercer transportador, que luego comienza a girar."
-                    },
-                    "3": {
-                        "1": "¡Esto hace que la pelota de baloncesto ruede por la rampa y atraviese el aro de baloncesto!  ¡¡¡Hurra!!!",
-                        "3": "Instrucciones:",
-                        "5": "1. Coloca los motores accionados por el ratón como en el diagrama anterior haciendo clic en ellos con el botón izquierdo del ratón y arrastrándolos a su posición. Haz clic nuevamente con el botón izquierdo del ratón para colocarlos.",
-                        "7": "2. Conecte las correas de transmisión entre los transportadores y los motores accionados por el ratón arrastrando las correas de transmisión a su posición con el botón izquierdo del ratón y haciendo clic una vez donde desee atacarlas. El cursor cambia a una línea roja. Estire la línea entre las piezas y haga clic una vez con el botón izquierdo del ratón en el destino para colocar la correa de transmisión."
-                    },
-                    "4": {
-                        "1": "3. Haz clic en la rampa con el botón izquierdo del ratón y arrástrela hasta su lugar junto al transportador superior. Haz clic una vez con el botón izquierdo del ratón para colocar.",
-                        "3": "4. Haz clic en el icono de ejecutar en la esquina superior derecha para iniciar su máquina. ¡Disfrutar!"
-                    }
-                }
-            }
         }
     }
 }

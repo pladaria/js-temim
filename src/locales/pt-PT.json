@@ -45,33 +45,29 @@
     },
     "menus": {
         "groups": {
-            "file": "Ficheiro",
             "sound": "Som",
-            "speed": "Velocidade",
-            "help": "Ajuda"
+            "speed": "Velocidade"
         },
         "commands": {
-            "newLevel": "Novo nível...",
-            "loadMachine": "Carregar máquina...",
-            "saveMachine": "Guardar máquina...",
-            "exit": "Sair",
             "soundOn": "Som ligado",
-            "musicOn": "Música ligada",
-            "help": "Ajuda",
-            "about": "Acerca do TIM..."
+            "musicOn": "Música ligada"
         }
     },
     "browser": {
+        "graphics": "Gráficos",
+        "upscaling": "Ampliação",
+        "upscalingOriginal": "Píxeis originais",
+        "upscalingXBRZ4x": "xBRZ 4×",
         "title": "The Even More Incredible Machine",
         "language": "Língua",
         "gameMenu": "Menu do jogo",
         "gameCanvas": "Jogo The Even More Incredible Machine",
         "canvasUnsupported": "Este jogo requer um browser com suporte para Canvas 2D.",
-        "helpTopic": "Tópico de ajuda",
-        "closeHelp": "Fechar ajuda",
         "physicsMode": "Modo de física",
         "physicsOriginal": "Original (18,18 Hz)",
-        "physicsEnhanced": "Melhorado (60 Hz, experimental)"
+        "physicsEnhanced": "Melhorado (60 Hz, experimental)",
+        "about": "Sobre",
+        "viewProject": "Ver projeto no GitHub"
     },
     "puzzles": {
         "1": {
@@ -713,208 +709,6 @@
         "160": {
             "title": "EXPERT: UMA LONGA CAMINHADA",
             "objective": "Acompanhe a Mel e os seus amigos até sua casa."
-        }
-    },
-    "help": {
-        "title": "TIM Windows",
-        "topics": {
-            "16": {
-                "title": "Conteúdo",
-                "paragraphs": {
-                    "1": {
-                        "1": "The Incredible Machine",
-                        "2": " para Microsoft Windows (tm)"
-                    },
-                    "2": {
-                        "1": "Conteúdo"
-                    },
-                    "3": {
-                        "1": "Painel de controlo",
-                        "3": "Selecionando puzzles",
-                        "5": "Modo livre",
-                        "7": "Gravidade e pressão do ar",
-                        "9": "Jogar puzzles",
-                        "11": "Utilização das pegas do cursor inteligente",
-                        "13": "Unir objetos",
-                        "15": "Operar a sua máquina",
-                        "17": "Exemplo de solução"
-                    }
-                }
-            },
-            "17": {
-                "title": "Painel de controlo",
-                "paragraphs": {
-                    "1": {
-                        "1": "Painel de controlo"
-                    },
-                    "2": {
-                        "1": "O ",
-                        "3": " leva-o imediatamente ao puzzle selecionado, clique em ",
-                        "5": " para ajustar o volume. O ",
-                        "7": " limpa todas as partes atualmente no ecrã e permite reiniciar um puzzle. O ",
-                        "9": " sai de Incredible Machine. O ",
-                        "11": " leva-o ao menu de seleção de puzzles. O ",
-                        "13": " leva-o para ",
-                        "14": "Modo livre",
-                        "15": "."
-                    }
-                }
-            },
-            "18": {
-                "title": "Selecionar puzzles",
-                "paragraphs": {
-                    "1": {
-                        "1": "Selecionando puzzles"
-                    },
-                    "2": {
-                        "1": "Para selecionar o puzzle predefinido número um:"
-                    },
-                    "3": {
-                        "1": "Do ",
-                        "2": "Painel de controlo",
-                        "3": ", clique no ",
-                        "5": " ícone de seta ou clique em qualquer ponto do ecrã onde o cursor inteligente diz ",
-                        "6": "jogar",
-                        "7": ". Os objetivos de cada puzzle estão descritos no painel de controlo. Para voltar ao painel de controlo clique com o botão direito do rato. As peças predefinidas não podem ser movidas."
-                    },
-                    "4": {
-                        "1": "Para selecionar outros puzzles predefinidos"
-                    },
-                    "5": {
-                        "1": "No painel de controlo, clique no ícone do puzzle ",
-                        "3": ". Isto levá-lo-á ao menu de seleção de puzzles. Destaque o puzzle que pretende jogar e clique na grande seta verde ",
-                        "5": " no canto inferior direito do ecrã. Deve resolver os puzzles predefinidos por ordem, começando pelo número um. Existem mais de 75 níveis de puzzles. Depois de resolver um puzzle, receberá uma palavra-passe para acesso posterior. As palavras-passe são úteis se quiser passar de nível ou experimentar um puzzle que um dos seus amigos já resolveu. A sua versão de ",
-                        "6": "The Incredible Machine",
-                        "7": " saberá quais os puzzles que foram resolvidos e permitirá o acesso gratuito aos mesmos a qualquer momento."
-                    }
-                }
-            },
-            "19": {
-                "title": "Modo livre",
-                "paragraphs": {
-                    "1": {
-                        "1": "Modo livre"
-                    },
-                    "2": {
-                        "1": "Do ",
-                        "2": "Painel de controlo",
-                        "3": ", clique no ícone da chave inglesa. Ser-lhe-á perguntado se deseja entrar no modo de formato livre. Neste modo, pode construir qualquer máquina que imagine.",
-                        "5": "Para guardar a sua máquina para utilização posterior, clique com o botão direito do rato no ecrã principal do jogo para aceder ao painel de controlo e clique no ícone guardar. ",
-                        "8": "Para reproduzir uma máquina de formato livre guardada anteriormente, clique no ícone de carregamento. ",
-                        "10": "  Selecione a máquina que pretende carregar e clique no botão carregar. Alguns exemplos de máquinas loucas estão incluídos para seu prazer visual."
-                    }
-                }
-            },
-            "20": {
-                "title": "Gravidade e pressão do ar",
-                "paragraphs": {
-                    "1": {
-                        "1": "Gravidade e pressão do ar"
-                    },
-                    "2": {
-                        "1": "Em ",
-                        "2": "Modo livre",
-                        "3": ", pode ajustar a gravidade ",
-                        "5": " desde a gravidade zero (ausência de peso) até uma gravidade tão forte como a do planeta Saturno. Pode ajustar a pressão do ar ",
-                        "7": " desde nenhuma pressão, como no espaço profundo, até uma pressão tão grande como a que se encontra no fundo do oceano. Estes fatores afetarão a física da sua máquina. Para ajustar a gravidade e a pressão do ar, mova os controlos deslizantes para a esquerda ou para a direita ao longo dos gráficos na ",
-                        "8": "Painel de controlo",
-                        "9": "."
-                    }
-                }
-            },
-            "21": {
-                "title": "Jogar puzzles",
-                "paragraphs": {
-                    "1": {
-                        "1": "Jogar puzzles"
-                    },
-                    "2": {
-                        "1": "Depois de selecionar um puzzle, irá para o ecrã principal do jogo. A partir daqui, todas as ações são controladas pelo rato e pelas \"pegas\" do cursor inteligente.",
-                        "3": "  Estas são as pequenas \"alças\" ilustradas que aparecem ao lado de um objeto quando o arrasta para o ecrã de jogo. clicando nas \"alças\" pode manipular um objeto de várias formas."
-                    }
-                }
-            },
-            "22": {
-                "title": "Utilização das pegas do cursor inteligente",
-                "paragraphs": {
-                    "1": {
-                        "1": "Para utilizar as pegas do cursor inteligente"
-                    },
-                    "2": {
-                        "1": "Arraste um objeto para o lugar, clique uma vez com o botão esquerdo do rato para posicionar o objeto e, a seguir, clique uma vez com o ponteiro sobre a \"pega\" ilustrada que pretende utilizar. As \"alças\" aparecem nas seguintes formas básicas:",
-                        "3": "Ferramenta de tamanho:",
-                        "4": " ",
-                        "6": " Altera o tamanho das peças da máquina.",
-                        "8": "Lixo:",
-                        "9": " ",
-                        "11": " Coloca um objeto de volta no compartimento de peças. O seu cursor transformar-se-á num ponteiro com setas de reciclagem.",
-                        "13": "Setas Vermelhas:",
-                        "14": " ",
-                        "16": " Vire um objeto ou mude a sua direção."
-                    },
-                    "3": {
-                        "1": "Bloquear:",
-                        "2": " ",
-                        "4": " \"Bloquear\" um objeto no lugar. Este só está disponível em ",
-                        "5": "Modo livre",
-                        "6": ".",
-                        "9": "O seu cursor também pode assumir as seguintes formas. Não aparecem como alças:",
-                        "11": "Assistir:",
-                        "12": " ",
-                        "14": " \"Aguarde\" - este ícone indica que o jogo necessita de aceder à informação do disco.",
-                        "16": "Seta/Mão:",
-                        "17": " ",
-                        "19": " Mover objetos de um local para outro. Clique uma vez com o botão esquerdo do rato para apanhar ou largar um objeto."
-                    }
-                }
-            },
-            "23": {
-                "title": "Unir objetos",
-                "paragraphs": {
-                    "1": {
-                        "1": "Unir objetos"
-                    },
-                    "2": {
-                        "1": "Para construir a sua máquina, pode unir objetos arrastando-os um ao lado do outro. Para prender artigos como correias de transmissão ou corda, arraste-os até à parte onde pretende prendê-los. Clique uma vez no ponto onde pretende anexar e o ícone do ponteiro mudará para uma linha vermelha. Estique a linha entre as partes pretendidas e clique uma vez com o botão esquerdo do rato para anexar.",
-                        "4": "Ligar as peças elétricas, movendo-as para perto de uma tomada. Por exemplo, coloque um ventilador elétrico junto a uma tomada e uma ficha elétrica aparecerá quando a peça estiver suficientemente próxima para ser ligada. Afaste a peça da tomada e a ficha desaparecerá."
-                    }
-                }
-            },
-            "24": {
-                "title": "Operar a sua máquina",
-                "paragraphs": {
-                    "1": {
-                        "1": "Para operar a sua máquina:"
-                    },
-                    "2": {
-                        "1": "Clique no ícone inicial – Um corredor nos blocos iniciais – no canto superior direito do ecrã de jogo. Para parar a sua máquina, clique uma vez com o botão esquerdo do rato, em qualquer lugar."
-                    }
-                }
-            },
-            "25": {
-                "title": "Exemplo de solução",
-                "paragraphs": {
-                    "1": {
-                        "1": "Um exemplo de solução:"
-                    },
-                    "2": {
-                        "3": "Descrição:",
-                        "5": "A bola cai e assusta o rato número um. Ela começa a correr na sua gaiola, que está presa à primeira passadeira que começa a funcionar.",
-                        "7": "Isto faz com que a segunda bola de bowling comece a mover-se. A segunda bola de bowling atinge o segundo motor movido pelo rato, que faz com que o rato número dois corra na sua gaiola, que é enganchado no segundo transportador, que começa então a girar.",
-                        "9": "Isto faz com que a terceira bola de bowling comece a mover-se. A terceira bola de bowling atinge o terceiro motor movido pelo rato, o que faz com que o rato número três comece a correr na sua gaiola, que está presa ao terceiro transportador, que começa então a girar."
-                    },
-                    "3": {
-                        "1": "Isto faz com que a bola de basquetebol role pela rampa e passe pelo cesto de basquetebol!  Viva!!!",
-                        "3": "Instruções:",
-                        "5": "1. Coloque os motores movidos pelo rato como no esquema acima, clicando sobre eles com o botão esquerdo do rato e arrastando-os para a posição. Clique novamente com o botão esquerdo do rato para os posicionar.",
-                        "7": "2. Ligue as correias de transmissão entre os transportadores e os motores movidos pelo rato arrastando as correias de transmissão para a posição com o botão esquerdo do rato e clicando uma vez onde pretende atacá-las. O cursor muda para uma linha vermelha. Estique a linha entre as peças e clique uma vez com o botão esquerdo do rato no destino para colocar a correia de transmissão."
-                    },
-                    "4": {
-                        "1": "3. Clica na rampa com o botão esquerdo do rato e arrasta-a para o lugar junto à passadeira superior. Clique uma vez com o botão esquerdo do rato para posicionar.",
-                        "3": "4. Clique no ícone de execução no canto superior direito para iniciar a sua máquina. Aproveitar!"
-                    }
-                }
-            }
         }
     }
 }

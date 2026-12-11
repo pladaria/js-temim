@@ -53,7 +53,7 @@ export function initialLanguage(preference, browserLanguages, configured = confi
     );
 }
 
-// A partially translated catalog falls back to English, including individual help runs.
+// A partially translated catalog falls back to English for each missing string.
 function withFallback(source, overrides) {
     return Object.fromEntries(
         Object.entries(source).map(([key, value]) => [
@@ -75,7 +75,7 @@ export let language = 'en';
 const listeners = new Set();
 let changeGeneration = 0;
 
-// Keep nested object identities: renderers retain references to texts and help topics.
+// Keep nested object identities: renderers retain references to texts and puzzle descriptions.
 function updateCatalog(target, source) {
     for (const [key, value] of Object.entries(source)) {
         if (typeof value === 'string') target[key] = value;

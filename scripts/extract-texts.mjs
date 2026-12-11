@@ -3,7 +3,6 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { ORIGINAL_INTERFACE } from '../src/data/interface.mjs';
 import { MENU_GROUP_KEYS, MENU_COMMAND_KEYS } from '../src/data/menu-keys.mjs';
 import { Resources } from '../src/resources.mjs';
-import { HelpArchive } from '../src/io/help.mjs';
 
 // Read original resources as data; never execute the Windows program.
 const resources = new Resources(new URL('../win31/', import.meta.url), async (url) => ({
@@ -11,7 +10,6 @@ const resources = new Resources(new URL('../win31/', import.meta.url), async (ur
     arrayBuffer: async () => new Uint8Array(await readFile(url)).buffer,
 }));
 await resources.load();
-const help = new HelpArchive(await resources.bytes('TIMHELP.HLP'));
 const { puzzlePrefix, completedSuffix, totalBonus, ...texts } = ORIGINAL_INTERFACE.texts;
 const catalog = {
     interface: {
@@ -37,11 +35,15 @@ const catalog = {
     browser: {
         title: 'The Even More Incredible Machine',
         language: 'Language',
+        graphics: 'Graphics',
+        upscaling: 'Upscaling',
+        upscalingOriginal: 'Original pixels',
+        upscalingXBRZ4x: 'xBRZ 4×',
+        about: 'About',
+        viewProject: 'View project on GitHub',
         gameMenu: 'Game menu',
         gameCanvas: 'The Even More Incredible Machine game',
         canvasUnsupported: 'This game requires a browser with Canvas 2D support.',
-        helpTopic: 'Help topic',
-        closeHelp: 'Close help',
         physicsMode: 'Physics mode',
         physicsOriginal: 'Original (18.18 Hz)',
         physicsEnhanced: 'Enhanced (60 Hz, experimental)',
@@ -52,27 +54,6 @@ const catalog = {
             { title: puzzle.title, objective: puzzle.objective },
         ]),
     ),
-    help: {
-        title: help.title,
-        topics: Object.fromEntries(
-            [...help.topics.values()].map((topic) => [
-                topic.id,
-                {
-                    title: topic.title,
-                    paragraphs: Object.fromEntries(
-                        topic.blocks.map((block, index) => [
-                            index + 1,
-                            Object.fromEntries(
-                                block.runs.flatMap((run, runIndex) =>
-                                    run.text === undefined ? [] : [[runIndex + 1, run.text]],
-                                ),
-                            ),
-                        ]),
-                    ),
-                },
-            ]),
-        ),
-    },
 };
 const destination = new URL('../src/locales/en.json', import.meta.url);
 if (process.argv.includes('--check')) {

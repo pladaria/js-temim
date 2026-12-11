@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { checkUpscaling } from '../test/browser-upscaling.mjs';
 import { checkGraphics } from '../test/browser-graphics.mjs';
 import { checkPhysics } from '../test/browser-physics.mjs';
 import { checkButtons } from '../test/browser-buttons.mjs';
@@ -140,8 +141,12 @@ try {
     await click(320, 220);
     assert.equal(await evaluate('temim.screen'), 'control-panel');
     const panelImage = await screenshot('control-panel');
+    const upscaling = await evaluate(`(${checkUpscaling.toString()})(temim)`);
     const graphics = await evaluate(`(${checkGraphics.toString()})(temim)`);
+    // Pressed-control pixel assertions compare the unfiltered original resources.
+    await evaluate("temim.setScalingAlgorithm('original')");
     const buttons = await checkButtons({ evaluate, send });
+    await evaluate("temim.setScalingAlgorithm('xbrz4x')");
     const puzzleList = await checkPuzzleList({ evaluate, send });
     const physics = await evaluate(`(${checkPhysics.toString()})(temim)`);
     // Fidelity regressions below explicitly exercise the original mode.
@@ -182,13 +187,25 @@ try {
         new Promise(resolve => setTimeout(resolve, 30))`);
     assert.deepEqual(
         await evaluate(`[...document.querySelectorAll('.menu-heading')].map(e => e.textContent)`),
-        ['File', 'Sound', 'Speed', 'Help'],
+        ['Graphics', 'Sound', 'Speed', 'About'],
     );
     assert.equal(
         await evaluate(`getComputedStyle(document.querySelector('.settings-menu'))
         .backgroundColor`),
         'rgb(25, 25, 25)',
     );
+    assert.equal(await evaluate("document.querySelector('.about-setting').tagName"), 'SECTION');
+    assert.equal(await evaluate("document.querySelector('.project-link').target"), '_blank');
+    assert.equal(
+        await evaluate("document.querySelector('.project-link').textContent"),
+        'View project on GitHub',
+    );
+    assert.equal(
+        await evaluate("document.querySelector('.project-link').href"),
+        'https://github.com/pladaria/js-temim',
+    );
+    assert.equal(await evaluate('document.querySelector("[data-command=load]")'), null);
+    assert.equal(await evaluate('document.querySelector("[data-command=save]")'), null);
     const menuCapture = await send('Page.captureScreenshot', { format: 'png' });
     const menuImage = join(tmpdir(), 'temim-gear-menu.png');
     await writeFile(menuImage, Buffer.from(menuCapture.data, 'base64'));
@@ -309,22 +326,6 @@ try {
     assert.ok(audio.effectRms > 0.001, JSON.stringify(audio));
     assert.ok(audio.musicRms > 0.001, JSON.stringify(audio));
     assert.ok(audio.fallbackRms > 0.001, JSON.stringify(audio));
-    await evaluate(`temim.command('help'); new Promise((resolve, reject) => {
-        const deadline = Date.now() + 5000;
-        const timer = setInterval(() => {
-            if (document.querySelector('.help-viewer')?.open) {
-                clearInterval(timer); resolve(true);
-            }
-            else if (Date.now() > deadline) { clearInterval(timer); reject('Help did not open'); }
-        }, 20);
-    })`);
-    assert.equal(await evaluate('document.querySelectorAll(".help-viewer article a").length'), 9);
-    await evaluate('document.querySelector(".help-viewer article a").click()');
-    assert.match(
-        await evaluate('document.querySelector(".help-viewer article").textContent'),
-        /takes you immediately/,
-    );
-    await evaluate('document.querySelector(".help-viewer").close()');
     const languages = await evaluate(`(${checkLanguages.toString()})(temim)`);
     const reload = async () => {
         const loaded = new Promise((resolve) => {
@@ -378,6 +379,15 @@ try {
     });
     languages.reloadChecks =
         'saved choice wins; zh-HK selects traditional; unsupported selects English';
+    await evaluate("temim.setScalingAlgorithm('original')");
+    await reload();
+    assert.equal(await evaluate('temim.scalingAlgorithm'), 'original');
+    await evaluate("temim.setScalingAlgorithm('xbrz4x')");
+    await reload();
+    assert.equal(await evaluate('temim.scalingAlgorithm'), 'xbrz4x');
+    await evaluate("temim.openPuzzle(9); temim.command('edit'); temim.draw()");
+    await screenshot('xbrz-puzzle-9');
+    upscaling.reloadChecks = 'both graphics choices survive reload';
     await evaluate("temim.setPhysicsMode('enhanced')");
     await reload();
     assert.equal(await evaluate('temim.physicsMode'), 'enhanced');
@@ -392,6 +402,7 @@ try {
                 logicalCanvas,
                 backingCanvas,
                 graphics,
+                upscaling,
                 buttons,
                 puzzleList,
                 physics,
@@ -402,7 +413,6 @@ try {
                 simulation:
                     'tutorial goal at tick 69, delayed summary at tick 88; replay and saved progression',
                 audio,
-                help: 'original topics, links and images',
                 rasterization: 'integer GDI line coverage; crisp sprites and grayscale text',
                 runtimeExceptions: exceptions.length,
                 screenshots: [

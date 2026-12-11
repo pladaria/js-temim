@@ -45,33 +45,29 @@
     },
     "menus": {
         "groups": {
-            "file": "Arquivo",
             "sound": "Som",
-            "speed": "Velocidade",
-            "help": "Ajuda"
+            "speed": "Velocidade"
         },
         "commands": {
-            "newLevel": "Novo nível...",
-            "loadMachine": "Carregar máquina...",
-            "saveMachine": "Salvar máquina...",
-            "exit": "Sair",
             "soundOn": "Som ligado",
-            "musicOn": "Música ligada",
-            "help": "Ajuda",
-            "about": "Sobre o TIM..."
+            "musicOn": "Música ligada"
         }
     },
     "browser": {
+        "graphics": "Gráficos",
+        "upscaling": "Ampliação",
+        "upscalingOriginal": "Pixels originais",
+        "upscalingXBRZ4x": "xBRZ 4×",
         "title": "The Even More Incredible Machine",
         "language": "Idioma",
         "gameMenu": "Menu do jogo",
         "gameCanvas": "Jogo The Even More Incredible Machine",
         "canvasUnsupported": "Este jogo requer um navegador com suporte para Canvas 2D.",
-        "helpTopic": "Tópico de ajuda",
-        "closeHelp": "Fechar ajuda",
         "physicsMode": "Modo de física",
         "physicsOriginal": "Original (18,18 Hz)",
-        "physicsEnhanced": "Melhorado (60 Hz, experimental)"
+        "physicsEnhanced": "Melhorado (60 Hz, experimental)",
+        "about": "Sobre",
+        "viewProject": "Ver projeto no GitHub"
     },
     "puzzles": {
         "1": {
@@ -713,208 +709,6 @@
         "160": {
             "title": "EXPERT: UMA LONGA CAMINHADA",
             "objective": "Acompanhe Mel e seus amigos até sua casa."
-        }
-    },
-    "help": {
-        "title": "TIM Windows",
-        "topics": {
-            "16": {
-                "title": "Conteúdo",
-                "paragraphs": {
-                    "1": {
-                        "1": "The Incredible Machine",
-                        "2": " para Microsoft Windows (tm)"
-                    },
-                    "2": {
-                        "1": "Conteúdo"
-                    },
-                    "3": {
-                        "1": "Painel de controle",
-                        "3": "Selecionando quebra-cabeças",
-                        "5": "Modo livre",
-                        "7": "Gravidade e pressão do ar",
-                        "9": "Jogando quebra-cabeças",
-                        "11": "Usando as alças do cursor inteligente",
-                        "13": "Unindo objetos",
-                        "15": "Operando sua máquina",
-                        "17": "Exemplo de solução"
-                    }
-                }
-            },
-            "17": {
-                "title": "Painel de controle",
-                "paragraphs": {
-                    "1": {
-                        "1": "Painel de controle"
-                    },
-                    "2": {
-                        "1": "O ",
-                        "3": " leva você imediatamente ao quebra-cabeça selecionado, clique em ",
-                        "5": " para ajustar o volume. O ",
-                        "7": " limpa todas as partes atualmente na tela e permite reiniciar um quebra-cabeça. O ",
-                        "9": " sai de Incredible Machine. O ",
-                        "11": " leva você ao menu de seleção de quebra-cabeças. O ",
-                        "13": " leva você para ",
-                        "14": "Modo livre",
-                        "15": "."
-                    }
-                }
-            },
-            "18": {
-                "title": "Selecionar quebra-cabeças",
-                "paragraphs": {
-                    "1": {
-                        "1": "Selecionando quebra-cabeças"
-                    },
-                    "2": {
-                        "1": "Para selecionar o quebra-cabeça predefinido número um:"
-                    },
-                    "3": {
-                        "1": "Do ",
-                        "2": "Painel de controle",
-                        "3": ", clique no ",
-                        "5": " ícone de seta ou clique em qualquer lugar da tela onde o cursor inteligente diz ",
-                        "6": "jogar",
-                        "7": ". Os objetivos de cada quebra-cabeça estão descritos no painel de controle. Para retornar ao painel de controle clique com o botão direito do mouse. As peças predefinidas não podem ser movidas."
-                    },
-                    "4": {
-                        "1": "Para selecionar outros quebra-cabeças predefinidos"
-                    },
-                    "5": {
-                        "1": "No painel de controle, clique no ícone do quebra-cabeça ",
-                        "3": ". Isso o levará ao menu de seleção de quebra-cabeças. Destaque o quebra-cabeça que deseja jogar e clique na grande seta verde ",
-                        "5": " no canto inferior direito da tela. Você deve resolver os quebra-cabeças predefinidos em ordem, começando pelo número um. Existem mais de 75 níveis de quebra-cabeças. Depois de resolver um quebra-cabeça, você receberá uma senha para acesso posterior. As senhas são úteis se você quiser passar de nível ou experimentar um quebra-cabeça que um de seus amigos já resolveu. Sua versão de ",
-                        "6": "The Incredible Machine",
-                        "7": " saberá quais quebra-cabeças foram resolvidos e permitirá acesso gratuito a eles a qualquer momento."
-                    }
-                }
-            },
-            "19": {
-                "title": "Modo livre",
-                "paragraphs": {
-                    "1": {
-                        "1": "Modo livre"
-                    },
-                    "2": {
-                        "1": "Do ",
-                        "2": "Painel de controle",
-                        "3": ", clique no ícone de chave inglesa. Você será perguntado se deseja entrar no modo de formato livre. Neste modo, você pode construir qualquer máquina que imaginar.",
-                        "5": "Para salvar sua máquina para uso posterior, clique com o botão direito do mouse na tela principal do jogo para acessar o painel de controle e clique no ícone salvar. ",
-                        "8": "Para reproduzir uma máquina de formato livre salva anteriormente, clique no ícone de carregamento. ",
-                        "10": "  Selecione a máquina que deseja carregar e clique no botão carregar. Alguns exemplos de máquinas malucas estão incluídos para seu prazer visual."
-                    }
-                }
-            },
-            "20": {
-                "title": "Gravidade e pressão do ar",
-                "paragraphs": {
-                    "1": {
-                        "1": "Gravidade e pressão do ar"
-                    },
-                    "2": {
-                        "1": "Em ",
-                        "2": "Modo livre",
-                        "3": ", você pode ajustar a gravidade ",
-                        "5": " da gravidade zero (ausência de peso) até uma gravidade tão forte quanto a do planeta Saturno. Você pode ajustar a pressão do ar ",
-                        "7": " desde nenhuma pressão, como no espaço profundo, até uma pressão tão grande quanto a encontrada no fundo do oceano. Esses fatores afetarão a física da sua máquina. Para ajustar a gravidade e a pressão do ar, mova os controles deslizantes para a esquerda ou para a direita ao longo dos gráficos na ",
-                        "8": "Painel de controle",
-                        "9": "."
-                    }
-                }
-            },
-            "21": {
-                "title": "Jogando quebra-cabeças",
-                "paragraphs": {
-                    "1": {
-                        "1": "Jogando quebra-cabeças"
-                    },
-                    "2": {
-                        "1": "Depois de selecionar um quebra-cabeça, você irá para a tela principal do jogo. A partir daqui, todas as ações são controladas pelo mouse e pelas \"alças\" do cursor inteligente.",
-                        "3": "  Estas são as pequenas \"alças\" ilustradas que aparecem ao lado de um objeto quando você o arrasta para a tela de jogo. clicando nas \"alças\" você pode manipular um objeto de várias maneiras."
-                    }
-                }
-            },
-            "22": {
-                "title": "Usando as alças do cursor inteligente",
-                "paragraphs": {
-                    "1": {
-                        "1": "Para usar as alças do cursor inteligente"
-                    },
-                    "2": {
-                        "1": "Arraste um objeto para o lugar, clique uma vez com o botão esquerdo do mouse para posicionar o objeto e, a seguir, clique uma vez com o ponteiro sobre a \"alça\" ilustrada que deseja usar. As \"alças\" aparecem nas seguintes formas básicas:",
-                        "3": "Ferramenta de tamanho:",
-                        "4": " ",
-                        "6": " Altera o tamanho das peças da máquina.",
-                        "8": "Lixo:",
-                        "9": " ",
-                        "11": " Coloca um objeto de volta no compartimento de peças. Seu cursor se transformará em um ponteiro com setas de reciclagem.",
-                        "13": "Setas Vermelhas:",
-                        "14": " ",
-                        "16": " Vire um objeto ou mude sua direção."
-                    },
-                    "3": {
-                        "1": "Bloquear:",
-                        "2": " ",
-                        "4": " \"Bloquear\" um objeto no lugar. Isto só está disponível em ",
-                        "5": "Modo livre",
-                        "6": ".",
-                        "9": "Seu cursor também pode assumir as seguintes formas. Eles não aparecem como alças:",
-                        "11": "Assistir:",
-                        "12": " ",
-                        "14": " \"Aguarde\" - este ícone indica que o jogo precisa acessar informações do disco.",
-                        "16": "Seta/Mão:",
-                        "17": " ",
-                        "19": " Mova objetos de um lugar para outro. Clique uma vez com o botão esquerdo do mouse para pegar ou soltar um objeto."
-                    }
-                }
-            },
-            "23": {
-                "title": "Unindo objetos",
-                "paragraphs": {
-                    "1": {
-                        "1": "Unindo objetos"
-                    },
-                    "2": {
-                        "1": "Para construir sua máquina, você pode unir objetos arrastando-os um ao lado do outro. Para prender itens como correias de transmissão ou corda, arraste-os até a parte onde deseja prendê-los. Clique uma vez no ponto onde deseja anexar e o ícone do ponteiro mudará para uma linha vermelha. Estique a linha entre as partes desejadas e clique uma vez com o botão esquerdo do mouse para anexar.",
-                        "4": "Conecte as peças elétricas movendo-as para perto de uma tomada. Por exemplo, coloque um ventilador elétrico próximo a uma tomada e um plugue elétrico aparecerá quando a peça estiver próxima o suficiente para ser conectada. Afaste a peça da tomada e o plugue desaparecerá."
-                    }
-                }
-            },
-            "24": {
-                "title": "Operando sua máquina",
-                "paragraphs": {
-                    "1": {
-                        "1": "Para operar sua máquina:"
-                    },
-                    "2": {
-                        "1": "Clique no ícone inicial – Um corredor nos blocos iniciais – no canto superior direito da tela de jogo. Para parar sua máquina, clique uma vez com o botão esquerdo do mouse, em qualquer lugar."
-                    }
-                }
-            },
-            "25": {
-                "title": "Exemplo de solução",
-                "paragraphs": {
-                    "1": {
-                        "1": "Um exemplo de solução:"
-                    },
-                    "2": {
-                        "3": "Descrição:",
-                        "5": "A bola cai e assusta o mouse número um. Ela começa a correr em sua gaiola, que está presa à primeira esteira que começa a funcionar.",
-                        "7": "Isso faz com que a segunda bola de boliche comece a se mover. A segunda bola de boliche atinge o segundo motor movido pelo mouse, que faz o mouse número dois correr em sua gaiola, que é enganchado no segundo transportador, que então começa a girar.",
-                        "9": "Isso faz com que a terceira bola de boliche comece a se mover. A terceira bola de boliche atinge o terceiro motor movido pelo mouse, o que faz com que o mouse número três comece a correr em sua gaiola, que está presa ao terceiro transportador, que então começa a girar."
-                    },
-                    "3": {
-                        "1": "Isso faz com que a bola de basquete role pela rampa e passe pela cesta de basquete!  Viva!!!",
-                        "3": "Instruções:",
-                        "5": "1. Coloque os motores movidos pelo mouse como no diagrama acima, clicando neles com o botão esquerdo do mouse e arrastando-os para a posição. Clique novamente com o botão esquerdo do mouse para posicioná-los.",
-                        "7": "2. Conecte as correias de transmissão entre os transportadores e os motores movidos pelo mouse arrastando as correias de transmissão para a posição com o botão esquerdo do mouse e clicando uma vez onde deseja atacá-las. O cursor muda para uma linha vermelha. Estique a linha entre as peças e clique uma vez com o botão esquerdo do mouse no destino para colocar a correia de transmissão."
-                    },
-                    "4": {
-                        "1": "3. Clique na rampa com o botão esquerdo do mouse e arraste-a para o lugar ao lado da esteira superior. Clique uma vez com o botão esquerdo do mouse para posicionar.",
-                        "3": "4. Clique no ícone de execução no canto superior direito para iniciar sua máquina. Aproveitar!"
-                    }
-                }
-            }
         }
     }
 }

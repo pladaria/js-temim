@@ -27,12 +27,13 @@ Canvas coordinates cover the original 640×440 client area, including the scoreb
 The backing resolution is multiplied by `renderScale` in `src/configuration.mjs`. Sprites use
 nearest-neighbor sampling; Canvas text is rasterized directly at the backing resolution. Input
 coordinates and original cursor masks remain on the logical grid. The machine viewport is (8,
-8)–(568, 360). The Windows title bar, frame and menu bar are omitted. The executable's menu resource
-instead populates the floating HTML gear menu.
+8)–(568, 360). The Windows title bar, frame and menu bar are omitted. Retained sound and speed
+options populate the floating HTML gear menu.
 
 The border sprites use palette index 5 as transparency. The main window class selects `BLACK_BRUSH`
-at `1030:11dc`; the port paints black behind the outer machine frame while keeping the viewport
-turquoise, so the supplied corner sprites retain their rounded silhouette.
+at `1030:11dc`; the port paints black behind the machine and inventory frames while keeping the
+viewport turquoise. The corner silhouettes and the transparent top row of border frame 10 (above the
+runner) therefore expose black, rather than the canvas's turquoise clear color.
 
 Logical shape IDs map to the VGA resources using the original `1040:17b6` mapping: 70–74 map to
 1065–1069, 80 to 1071, 90 to 1072, and 100–101 to 1073–1074. Cursor group IDs resolve to original NE
@@ -40,8 +41,9 @@ cursor images, retaining hotspots and the AND/XOR masks, including pixel inversi
 are cached; ordinary cursor drawing never reads the game canvas back into CPU memory.
 
 `python3 scripts/extract-interface.py` extracts strings, the DS palette and catalog, NE menu and
-cursor groups. `--check` compares these with the runtime data. The extractor reads the supplied
-patch as data and verifies its hash; it never executes the game.
+cursor groups. Only sound and speed menu metadata are retained. `--check` compares these with the
+runtime data. The extractor reads the supplied patch as data and verifies its hash; it never
+executes the game.
 
 Publisher animation coordinates come from segment 33 (`10c0:0000`). The title and credit machines
 alternate after 273 and 339 updates, using their original camera offsets.

@@ -5,6 +5,8 @@ export const configuration = Object.freeze({
     width: 640,
     height: 440,
     renderScale: 4,
+    // Saved menu choice takes precedence; 'original' disables resource upscaling.
+    scalingAlgorithm: 'xbrz4x',
     // Smooth the final canvas when fitting it to the viewport.
     smoothing: true,
     // Nominal 55 ms message-clock quantum; original-runtime pacing still needs comparison.

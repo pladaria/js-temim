@@ -94,7 +94,8 @@ canvas {
     font-size: 12px;
     color: #aaa;
 }
-.language-setting select {
+.language-setting select,
+.menu-item select {
     width: 100%;
     min-width: 0;
     padding: 6px;
@@ -106,7 +107,8 @@ canvas {
         14px system-ui,
         sans-serif;
 }
-.language-setting select:focus-visible {
+.language-setting select:focus-visible,
+.menu-item select:focus-visible {
     outline: 1px solid #aaa;
     outline-offset: 2px;
 }
@@ -142,6 +144,10 @@ canvas {
     color: #777;
     cursor: default;
 }
+.menu-item select {
+    width: auto;
+    flex: 1;
+}
 .menu-item input {
     margin: 0;
     accent-color: #bcbcbc;
@@ -153,63 +159,7 @@ canvas {
     color: #aaa;
     margin-left: auto;
 }
-.about-text {
-    white-space: pre-line;
-    font-size: 13px;
-    padding: 8px;
-    line-height: 1.5;
-}
-.help-viewer {
-    width: min(660px, calc(100vw - 24px));
-    max-height: calc(100dvh - 24px);
-    border: 1px solid #555;
-    border-radius: 6px;
-    padding: 0;
-    background: #191919;
-    color: #eee;
-}
-.help-viewer::backdrop {
-    background: #0009;
-}
-.help-controls {
-    display: flex;
-    gap: 12px;
-    padding: 10px;
-}
-.help-controls select {
-    flex: 1;
-    min-width: 0;
-    font:
-        14px system-ui,
-        sans-serif;
-}
-.help-controls button {
-    font-size: 24px;
-    width: 36px;
-    cursor: pointer;
-}
-.help-viewer article {
-    max-height: calc(100dvh - 110px);
-    overflow: auto;
-    padding: 16px;
-    color: #000;
-    background: #fff;
-    font:
-        10pt Arial,
-        sans-serif;
-}
-.help-paragraph {
-    display: flow-root;
-    white-space: pre-wrap;
-}
-.help-viewer img {
-    display: inline-block;
-    vertical-align: middle;
-    max-width: 100%;
-    height: auto;
-    image-rendering: pixelated;
-}
-.help-viewer a,
-.help-viewer a span {
-    color: #008000 !important;
+.project-link {
+    color: #8ab4f8;
+    text-decoration: underline;
 }

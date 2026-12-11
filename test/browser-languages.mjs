@@ -51,10 +51,14 @@ export async function checkLanguages(app) {
                 catalog.menus.commands.musicOn,
             'Gear menu must update immediately',
         );
-        const helpTitle = document.querySelector('.help-viewer option[value="16"]');
         check(
-            helpTitle.textContent === catalog.help.topics[16].title,
-            'Cached help must update too',
+            document.querySelector('.about-setting .menu-heading').textContent ===
+                catalog.browser.about,
+            'About must use the selected language',
+        );
+        check(
+            document.querySelector('.project-link').textContent === catalog.browser.viewProject,
+            'Project link must use the selected language',
         );
         ui.begin();
         for (const [id, puzzle] of Object.entries(catalog.puzzles)) {

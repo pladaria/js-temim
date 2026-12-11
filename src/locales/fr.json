@@ -45,33 +45,29 @@
     },
     "menus": {
         "groups": {
-            "file": "Fichier",
             "sound": "Son",
-            "speed": "Vitesse",
-            "help": "Aide"
+            "speed": "Vitesse"
         },
         "commands": {
-            "newLevel": "Nouveau niveau...",
-            "loadMachine": "Charger la machine...",
-            "saveMachine": "Enregistrer la machine...",
-            "exit": "Quitter",
             "soundOn": "Son activé",
-            "musicOn": "Musique activée",
-            "help": "Aide",
-            "about": "À propos de TIM..."
+            "musicOn": "Musique activée"
         }
     },
     "browser": {
+        "graphics": "Graphismes",
+        "upscaling": "Agrandissement",
+        "upscalingOriginal": "Pixels d’origine",
+        "upscalingXBRZ4x": "xBRZ 4×",
         "title": "The Even More Incredible Machine",
         "language": "Langue",
         "gameMenu": "Menu du jeu",
         "gameCanvas": "Jeu The Even More Incredible Machine",
         "canvasUnsupported": "Ce jeu nécessite un navigateur prenant en charge Canvas 2D.",
-        "helpTopic": "Sujet d'aide",
-        "closeHelp": "Fermer l'aide",
         "physicsMode": "Mode physique",
         "physicsOriginal": "Original (18,18 Hz)",
-        "physicsEnhanced": "Amélioré (60 Hz, expérimental)"
+        "physicsEnhanced": "Amélioré (60 Hz, expérimental)",
+        "about": "À propos",
+        "viewProject": "Voir le projet sur GitHub"
     },
     "puzzles": {
         "1": {
@@ -713,208 +709,6 @@
         "160": {
             "title": "EXPERT: UNE LONGUE MARCHE",
             "objective": "Escortez Mel et ses amis jusqu'à sa maison."
-        }
-    },
-    "help": {
-        "title": "TIM Windows",
-        "topics": {
-            "16": {
-                "title": "Contenu",
-                "paragraphs": {
-                    "1": {
-                        "1": "The Incredible Machine",
-                        "2": " pour Microsoft Windows (tm)"
-                    },
-                    "2": {
-                        "1": "Contenu"
-                    },
-                    "3": {
-                        "1": "Commandes",
-                        "3": "Sélection de puzzles",
-                        "5": "Mode libre",
-                        "7": "Gravité et pression atmosphérique",
-                        "9": "Jouer à des puzzles",
-                        "11": "Utilisation des poignées de curseur intelligentes",
-                        "13": "Joindre des objets",
-                        "15": "Exécution de votre machine",
-                        "17": "Exemple de solution"
-                    }
-                }
-            },
-            "17": {
-                "title": "Commandes",
-                "paragraphs": {
-                    "1": {
-                        "1": "Commandes"
-                    },
-                    "2": {
-                        "1": "Le ",
-                        "3": " vous amène immédiatement au puzzle sélectionné, cliquez sur ",
-                        "5": " pour régler le volume. Le ",
-                        "7": " efface toutes les pièces actuellement à l'écran et vous permet de redémarrer un puzzle. Le ",
-                        "9": " quitte Incredible Machine. Le ",
-                        "11": " vous amène au menu de sélection des puzzles. Le ",
-                        "13": " vous amène à ",
-                        "14": "Mode libre",
-                        "15": "."
-                    }
-                }
-            },
-            "18": {
-                "title": "Sélectionner des puzzles",
-                "paragraphs": {
-                    "1": {
-                        "1": "Sélection de puzzles"
-                    },
-                    "2": {
-                        "1": "Pour sélectionner le puzzle prédéfini numéro un:"
-                    },
-                    "3": {
-                        "1": "Depuis le ",
-                        "2": "Commandes",
-                        "3": ", cliquez sur le ",
-                        "5": " icône de flèche ou cliquez n'importe où sur l'écran là où le curseur intelligent indique ",
-                        "6": "jouer",
-                        "7": ". Les objectifs de chaque puzzle sont décrits sur le panneau de contrôle. Pour revenir au panneau de contrôle, cliquez sur le bouton droit de la souris. Les pièces prédéfinies ne peuvent pas être déplacées."
-                    },
-                    "4": {
-                        "1": "Pour sélectionner d'autres puzzles prédéfinis"
-                    },
-                    "5": {
-                        "1": "Depuis le panneau de contrôle, cliquez sur l'icône du puzzle ",
-                        "3": ". Cela vous amènera au menu de sélection des puzzles. Mettez en surbrillance le puzzle auquel vous souhaitez jouer, puis cliquez sur la grande flèche verte ",
-                        "5": " dans le coin inférieur droit de l'écran. Vous devez résoudre les énigmes prédéfinies dans l'ordre, en commençant par le numéro un. Il existe plus de 75 niveaux d'énigmes. Après avoir résolu une énigme, vous recevrez un mot de passe pour un accès ultérieur. Les mots de passe sont utiles si vous souhaitez passer à un niveau ou essayer un puzzle qu'un de vos amis a déjà résolu. Votre version de ",
-                        "6": "The Incredible Machine",
-                        "7": " saura quelles énigmes ont été résolues et vous permettra d'y accéder librement à tout moment."
-                    }
-                }
-            },
-            "19": {
-                "title": "Mode libre",
-                "paragraphs": {
-                    "1": {
-                        "1": "Mode libre"
-                    },
-                    "2": {
-                        "1": "Depuis le ",
-                        "2": "Commandes",
-                        "3": ", cliquez sur l'icône clé à molette. Il vous sera demandé si vous souhaitez passer en mode forme libre. Dans ce mode, vous pouvez construire n'importe quelle machine que vous pouvez imaginer.",
-                        "5": "Pour enregistrer votre machine pour une utilisation ultérieure, cliquez avec le bouton droit de la souris dans l'écran de lecture principal pour accéder au panneau de configuration, puis cliquez sur l'icône de sauvegarde. ",
-                        "8": "Pour lire une machine de forme libre précédemment enregistrée, cliquez sur l'icône de chargement. ",
-                        "10": "  Sélectionnez la machine que vous souhaitez charger, puis cliquez sur le bouton Charger. Quelques exemples de machines farfelues sont inclus pour votre plus grand plaisir."
-                    }
-                }
-            },
-            "20": {
-                "title": "Gravité et pression atmosphérique",
-                "paragraphs": {
-                    "1": {
-                        "1": "Gravité et pression atmosphérique"
-                    },
-                    "2": {
-                        "1": "Dans ",
-                        "2": "Mode libre",
-                        "3": ", vous pouvez régler la gravité ",
-                        "5": " de l'apesanteur (apesanteur) à une gravité aussi forte que celle de la planète Saturne. Vous pouvez régler la pression de l'air ",
-                        "7": " d'une pression nulle, comme celle de l'espace profond, à une pression aussi grande que celle trouvée sous l'océan. Ces facteurs affecteront la physique de votre machine. Pour régler la gravité et la pression atmosphérique, déplacez les curseurs vers la gauche ou la droite le long des graphiques sur le ",
-                        "8": "Commandes",
-                        "9": "."
-                    }
-                }
-            },
-            "21": {
-                "title": "Jouer à des puzzles",
-                "paragraphs": {
-                    "1": {
-                        "1": "Jouer à des puzzles"
-                    },
-                    "2": {
-                        "1": "Une fois que vous avez sélectionné un puzzle, vous passerez à l'écran de jeu principal. À partir de là, toutes les actions sont contrôlées par la souris et les « poignées » du curseur intelligent.",
-                        "3": "  Ce sont les petites « poignées » illustrées qui apparaissent à côté d'un objet lorsque vous le faites glisser vers l'écran de lecture. en cliquant sur les \"poignées\", vous pouvez manipuler un objet de différentes manières."
-                    }
-                }
-            },
-            "22": {
-                "title": "Utilisation des poignées de curseur intelligentes",
-                "paragraphs": {
-                    "1": {
-                        "1": "Pour utiliser les poignées du curseur intelligent"
-                    },
-                    "2": {
-                        "1": "Faites glisser un objet en place, cliquez une fois avec le bouton gauche de la souris pour placer l'objet, puis cliquez une fois avec le pointeur sur la « poignée » illustrée que vous souhaitez utiliser. Les « poignées » apparaissent dans les formes de base suivantes:",
-                        "3": "Outil de taille:",
-                        "4": " ",
-                        "6": " Modifie la taille des pièces de la machine.",
-                        "8": "Poubelle:",
-                        "9": " ",
-                        "11": " Replace un objet dans le bac de pièces. Votre curseur se transformera en un pointeur avec des flèches de recyclage.",
-                        "13": "Flèches rouges:",
-                        "14": " ",
-                        "16": " Retournez un objet ou changez sa direction."
-                    },
-                    "3": {
-                        "1": "Verrouillage:",
-                        "2": " ",
-                        "4": " \"Verrouiller\" un objet en place. Ceci n'est disponible que dans ",
-                        "5": "Mode libre",
-                        "6": ".",
-                        "9": "Votre curseur peut également prendre les formes suivantes. Ceux-ci n'apparaissent pas sous forme de poignées:",
-                        "11": "Regardez:",
-                        "12": " ",
-                        "14": " « Veuillez patienter » - cette icône indique que le jeu doit accéder aux informations du disque.",
-                        "16": "Flèche/Main:",
-                        "17": " ",
-                        "19": " Déplacez les objets d'un endroit à l'autre. Cliquez une fois avec le bouton gauche de la souris pour ramasser ou déposer un objet."
-                    }
-                }
-            },
-            "23": {
-                "title": "Joindre des objets",
-                "paragraphs": {
-                    "1": {
-                        "1": "Joindre des objets"
-                    },
-                    "2": {
-                        "1": "Pour construire votre machine, vous pouvez assembler des objets en les faisant glisser les uns à côté des autres. Pour attacher des éléments tels que des courroies d'entraînement ou des cordes, faites-les glisser vers la partie à laquelle vous souhaitez les attacher. Cliquez une fois sur le point auquel vous souhaitez vous attacher et l'icône du pointeur se transformera en une ligne rouge. Étirez la ligne entre les pièces souhaitées et cliquez une fois avec le bouton gauche de la souris pour l'attacher.",
-                        "4": "Connectez les pièces électriques en les rapprochant d'une prise. Par exemple, placez un ventilateur électrique à proximité d’une prise et une prise électrique apparaîtra lorsque la pièce sera suffisamment proche pour être connectée. Éloignez la pièce de la prise et la fiche disparaît."
-                    }
-                }
-            },
-            "24": {
-                "title": "Exécution de votre machine",
-                "paragraphs": {
-                    "1": {
-                        "1": "Pour faire fonctionner votre machine:"
-                    },
-                    "2": {
-                        "1": "Cliquez sur l'icône de démarrage (un coureur dans les blocs de départ) dans le coin supérieur droit de votre écran de jeu. Pour arrêter votre machine, cliquez une fois avec le bouton gauche de la souris, n'importe où."
-                    }
-                }
-            },
-            "25": {
-                "title": "Exemple de solution",
-                "paragraphs": {
-                    "1": {
-                        "1": "Un exemple de solution:"
-                    },
-                    "2": {
-                        "3": "Description:",
-                        "5": "La balle tombe et fait sursauter la souris numéro un. Elle se met à courir dans sa cage qui est accrochée au premier convoyeur qui se met en marche.",
-                        "7": "Cela fait démarrer la deuxième boule de bowling. La deuxième boule de bowling frappe le deuxième moteur alimenté par la souris, ce qui fait démarrer la souris numéro deux dans sa cage qui est accrochée au deuxième convoyeur qui commence alors à tourner.",
-                        "9": "Cela fait démarrer la troisième boule de bowling. La troisième boule de bowling frappe le troisième moteur alimenté par la souris, ce qui fait que la souris numéro trois commence à courir dans sa cage qui est accrochée au troisième convoyeur qui commence alors à tourner."
-                    },
-                    "3": {
-                        "1": "Cela fait rouler le ballon de basket sur la rampe et à travers le panier de basket !  Hourra !!!",
-                        "3": "Instructions:",
-                        "5": "1. Placez les moteurs alimentés par la souris comme dans le diagramme ci-dessus en cliquant dessus avec le bouton gauche de la souris et en les faisant glisser en position. Cliquez à nouveau avec le bouton gauche de la souris pour les placer.",
-                        "7": "2. Connectez les courroies d'entraînement entre les convoyeurs et les moteurs alimentés par la souris en faisant glisser les courroies d'entraînement en position avec le bouton gauche de la souris et en cliquant une fois à l'endroit où vous souhaitez les attaquer. Le curseur se transforme en ligne rouge. Étirez la ligne entre les pièces et cliquez une fois avec le bouton gauche de la souris sur la destination pour placer la courroie d'entraînement."
-                    },
-                    "4": {
-                        "1": "3. Cliquez sur la rampe avec le bouton gauche de la souris et faites-la glisser à côté du convoyeur le plus haut. Cliquez une fois avec le bouton gauche de la souris pour placer.",
-                        "3": "4. Cliquez sur l'icône Exécuter dans le coin supérieur droit pour démarrer votre machine. Apprécier!"
-                    }
-                }
-            }
         }
     }
 }

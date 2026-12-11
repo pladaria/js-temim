@@ -45,33 +45,29 @@
     },
     "menus": {
         "groups": {
-            "file": "Bestand",
             "sound": "Geluid",
-            "speed": "Snelheid",
-            "help": "Hulp"
+            "speed": "Snelheid"
         },
         "commands": {
-            "newLevel": "Nieuw niveau...",
-            "loadMachine": "Machine laden...",
-            "saveMachine": "Machine opslaan...",
-            "exit": "Afsluiten",
             "soundOn": "Geluid aan",
-            "musicOn": "Muziek aan",
-            "help": "Help",
-            "about": "Over TIM..."
+            "musicOn": "Muziek aan"
         }
     },
     "browser": {
+        "graphics": "Grafische instellingen",
+        "upscaling": "Opschalen",
+        "upscalingOriginal": "Oorspronkelijke pixels",
+        "upscalingXBRZ4x": "xBRZ 4×",
         "title": "The Even More Incredible Machine",
         "language": "Taal",
         "gameMenu": "Spelmenu",
         "gameCanvas": "Spel The Even More Incredible Machine",
         "canvasUnsupported": "Voor dit spel is een browser met Canvas 2D-ondersteuning vereist.",
-        "helpTopic": "Help-onderwerp",
-        "closeHelp": "Hulp sluiten",
         "physicsMode": "Fysicamodus",
         "physicsOriginal": "Origineel (18,18 Hz)",
-        "physicsEnhanced": "Verbeterd (60 Hz, experimenteel)"
+        "physicsEnhanced": "Verbeterd (60 Hz, experimenteel)",
+        "about": "Over",
+        "viewProject": "Project op GitHub bekijken"
     },
     "puzzles": {
         "1": {
@@ -713,208 +709,6 @@
         "160": {
             "title": "EXPERT: EEN LANGE WANDELING",
             "objective": "Escorteer Mel en zijn vrienden naar zijn huis."
-        }
-    },
-    "help": {
-        "title": "TIM Windows",
-        "topics": {
-            "16": {
-                "title": "Inhoud",
-                "paragraphs": {
-                    "1": {
-                        "1": "The Incredible Machine",
-                        "2": " voor Microsoft Windows (tm)"
-                    },
-                    "2": {
-                        "1": "Inhoud"
-                    },
-                    "3": {
-                        "1": "Bedieningspaneel",
-                        "3": "Puzzels selecteren",
-                        "5": "Vrije modus",
-                        "7": "Zwaartekracht en luchtdruk",
-                        "9": "Puzzels spelen",
-                        "11": "De slimme cursorgrepen gebruiken",
-                        "13": "Objecten samenvoegen",
-                        "15": "Uw machine gebruiken",
-                        "17": "Voorbeeldoplossing"
-                    }
-                }
-            },
-            "17": {
-                "title": "Bedieningspaneel",
-                "paragraphs": {
-                    "1": {
-                        "1": "Bedieningspaneel"
-                    },
-                    "2": {
-                        "1": "De ",
-                        "3": " brengt je meteen naar de geselecteerde puzzel, klik op ",
-                        "5": " om het volume aan te passen. De ",
-                        "7": " wist alle onderdelen die momenteel op het scherm staan en stelt je in staat een puzzel opnieuw te starten. De ",
-                        "9": " sluit Incredible Machine af. De ",
-                        "11": " brengt je naar het puzzelselectiemenu. De ",
-                        "13": " brengt je naar ",
-                        "14": "Vrije modus",
-                        "15": "."
-                    }
-                }
-            },
-            "18": {
-                "title": "Selecteer Puzzels",
-                "paragraphs": {
-                    "1": {
-                        "1": "Puzzels selecteren"
-                    },
-                    "2": {
-                        "1": "Voorkeuzepuzzel nummer één selecteren:"
-                    },
-                    "3": {
-                        "1": "Van de ",
-                        "2": "Bedieningspaneel",
-                        "3": ", klik op de ",
-                        "5": " pijlpictogram of klik ergens op het scherm waar de slimme cursor zegt ",
-                        "6": "afspelen",
-                        "7": ". De doelen van elke puzzel worden beschreven op het bedieningspaneel. Om terug te keren naar het controlepaneel klikt u op de rechtermuisknop. Presetpartijen kunnen niet worden verplaatst."
-                    },
-                    "4": {
-                        "1": "Andere vooraf ingestelde puzzels selecteren"
-                    },
-                    "5": {
-                        "1": "Klik in het configuratiescherm op het puzzelpictogram ",
-                        "3": ". Je komt nu in het puzzelselectiemenu. Markeer de puzzel die je wilt spelen en klik vervolgens op de grote groene pijl ",
-                        "5": " in de rechteronderhoek van het scherm. Je moet vooraf ingestelde puzzels in volgorde oplossen, te beginnen met nummer één. Er zijn meer dan 75 puzzelniveaus. Nadat u een puzzel heeft opgelost, krijgt u een wachtwoord waarmee u later toegang kunt krijgen. Wachtwoorden zijn handig als je naar een niveau wilt springen of een puzzel wilt uitproberen die een van je vrienden al heeft opgelost. Jouw versie van ",
-                        "6": "The Incredible Machine",
-                        "7": " weet welke puzzels zijn opgelost en geeft je op elk moment gratis toegang."
-                    }
-                }
-            },
-            "19": {
-                "title": "Vrije modus",
-                "paragraphs": {
-                    "1": {
-                        "1": "Vrije modus"
-                    },
-                    "2": {
-                        "1": "Van de ",
-                        "2": "Bedieningspaneel",
-                        "3": ", klik op het moersleutelpictogram. U wordt gevraagd of u naar de vrije-vormmodus wilt gaan. In deze modus kun je elke machine bouwen die je maar kunt bedenken.",
-                        "5": "Om uw machine op te slaan voor later gebruik, klikt u met de rechtermuisknop in het hoofdafspeelscherm om toegang te krijgen tot het configuratiescherm en klikt u vervolgens op het pictogram Opslaan. ",
-                        "8": "Om een ​​eerder opgeslagen vrije-vormmachine af te spelen, klikt u op het laadpictogram. ",
-                        "10": "  Selecteer de machine die u wilt laden en klik vervolgens op de knop Laden. Voor uw kijkplezier zijn er enkele gekke machines meegeleverd."
-                    }
-                }
-            },
-            "20": {
-                "title": "Zwaartekracht en luchtdruk",
-                "paragraphs": {
-                    "1": {
-                        "1": "Zwaartekracht en luchtdruk"
-                    },
-                    "2": {
-                        "1": "In ",
-                        "2": "Vrije modus",
-                        "3": ", je kunt de zwaartekracht aanpassen ",
-                        "5": " van nul zwaartekracht (gewichtloosheid) naar zwaartekracht zo sterk als die op de planeet Saturnus. U kunt de luchtdruk aanpassen ",
-                        "7": " van geen druk, zoals in de diepe ruimte, naar een druk die zo groot is als die onder de oceaan. Deze factoren zullen de fysica van uw machine beïnvloeden. Om de zwaartekracht en luchtdruk aan te passen, verplaatst u de schuifregelaars naar links of rechts langs de grafieken op de ",
-                        "8": "Bedieningspaneel",
-                        "9": "."
-                    }
-                }
-            },
-            "21": {
-                "title": "Puzzels spelen",
-                "paragraphs": {
-                    "1": {
-                        "1": "Puzzels spelen"
-                    },
-                    "2": {
-                        "1": "Zodra je een puzzel hebt geselecteerd, ga je naar het hoofdafspeelscherm. Vanaf hier worden alle acties bestuurd door de muis en de slimme cursor-'handvatten'.",
-                        "3": "  Dit zijn de kleine geïllustreerde \"handvatten\" die naast een object verschijnen wanneer je het naar het afspeelscherm sleept. door op de \"handvatten\" te klikken kunt u een object op verschillende manieren manipuleren."
-                    }
-                }
-            },
-            "22": {
-                "title": "De slimme cursorgrepen gebruiken",
-                "paragraphs": {
-                    "1": {
-                        "1": "De slimme cursorgrepen gebruiken"
-                    },
-                    "2": {
-                        "1": "Sleep een object op zijn plaats, klik één keer met de linkermuisknop om het object te plaatsen en klik vervolgens één keer met de aanwijzer op het geïllustreerde \"handvat\" dat u wilt gebruiken. \"Handvatten\" verschijnen in de volgende basisvormen:",
-                        "3": "Groottehulpmiddel:",
-                        "4": " ",
-                        "6": " Wijzigt de grootte van de machineonderdelen.",
-                        "8": "Prullenbak:",
-                        "9": " ",
-                        "11": " Plaats een voorwerp terug in de onderdelenbak. Uw cursor verandert in een aanwijzer met recyclepijlen.",
-                        "13": "Rode pijlen:",
-                        "14": " ",
-                        "16": " Een object omdraaien of van richting veranderen."
-                    },
-                    "3": {
-                        "1": "Vergrendelen:",
-                        "2": " ",
-                        "4": " Een object op zijn plaats \"vergrendelen\". Deze is alleen verkrijgbaar binnen ",
-                        "5": "Vrije modus",
-                        "6": ".",
-                        "9": "Uw cursor kan ook de volgende vormen aannemen. Deze verschijnen niet als handvatten:",
-                        "11": "Bekijk:",
-                        "12": " ",
-                        "14": " \"Even geduld a.u.b.\" - dit pictogram geeft aan dat het spel toegang nodig heeft tot informatie van de schijf.",
-                        "16": "Pijl/hand:",
-                        "17": " ",
-                        "19": " Verplaats objecten van plaats naar plaats. Klik één keer met de linkermuisknop om een ​​object op te pakken of neer te zetten."
-                    }
-                }
-            },
-            "23": {
-                "title": "Objecten samenvoegen",
-                "paragraphs": {
-                    "1": {
-                        "1": "Objecten samenvoegen"
-                    },
-                    "2": {
-                        "1": "Om je machine te bouwen, kun je objecten samenvoegen door ze naast elkaar op hun plaats te slepen. Om voorwerpen zoals aandrijfriemen of touw te bevestigen, sleept u deze naar het onderdeel waar u ze wilt bevestigen. Klik eenmaal op het punt waarop u wilt bevestigen en het aanwijzerpictogram verandert in een rode lijn. Strek de lijn tussen de gewenste delen en klik één keer met de linkermuisknop om te bevestigen.",
-                        "4": "Sluit elektrische onderdelen aan door ze dicht bij een stopcontact te plaatsen. Plaats bijvoorbeeld een elektrische ventilator dichtbij een stopcontact en er verschijnt een stekker als het onderdeel dichtbij genoeg is om aangesloten te worden. Verplaats het onderdeel weg van het stopcontact en de stekker verdwijnt."
-                    }
-                }
-            },
-            "24": {
-                "title": "Uw machine gebruiken",
-                "paragraphs": {
-                    "1": {
-                        "1": "Om uw machine te gebruiken:"
-                    },
-                    "2": {
-                        "1": "Klik op het starterpictogram - Een loper in startblokken - in de rechterbovenhoek van je speelscherm. Om uw machine te stoppen, klikt u eenmaal met de linkermuisknop, waar dan ook."
-                    }
-                }
-            },
-            "25": {
-                "title": "Voorbeeldoplossing",
-                "paragraphs": {
-                    "1": {
-                        "1": "Een voorbeeldoplossing:"
-                    },
-                    "2": {
-                        "3": "Beschrijving:",
-                        "5": "Bal valt en laat muis nummer één schrikken. Ze begint te rennen in haar kooi die is vastgehaakt aan de eerste transportband die begint te lopen.",
-                        "7": "Hierdoor begint de tweede bowlingbal te bewegen. De tweede bowlingbal raakt de tweede door een muis aangedreven motor, waardoor muis nummer twee in zijn kooi begint te rennen, die aan de tweede transportband is vastgehaakt en vervolgens begint te draaien.",
-                        "9": "Hierdoor begint de derde bowlingbal te bewegen. De derde bowlingbal raakt de derde door een muis aangedreven motor, waardoor muis nummer drie in haar kooi begint te rennen, die aan de derde transportband is vastgehaakt en vervolgens begint te draaien."
-                    },
-                    "3": {
-                        "1": "Hierdoor rolt de basketbal de helling af en door de basketbalring!  Hoera!!!",
-                        "3": "Instructies:",
-                        "5": "1. Plaats muisaangedreven motoren zoals in het bovenstaande diagram door erop te klikken met de linkermuisknop en ze naar hun positie te slepen. Klik nogmaals met de linkermuisknop om ze te plaatsen.",
-                        "7": "2. Verbind aandrijfriemen tussen de transportbanden en muisaangedreven motoren door de aandrijfriemen met de linkermuisknop in positie te slepen en eenmaal te klikken waar je ze wilt aanvallen. Cursor verandert in een rode lijn. Strek de lijn tussen de onderdelen en klik één keer met de linkermuisknop op de bestemming om de aandrijfriem te plaatsen."
-                    },
-                    "4": {
-                        "1": "3. Klik met de linkermuisknop op de oprit en sleep deze op zijn plaats naast de bovenste transportband. Klik één keer met de linkermuisknop om te plaatsen.",
-                        "3": "4. Klik op het run-pictogram in de rechterbovenhoek om uw machine te starten. Genieten!"
-                    }
-                }
-            }
         }
     }
 }

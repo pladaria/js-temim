@@ -1,3 +1,4 @@
+import { RasterCache } from './scaling/cache.mjs';
 import { reverseRope } from '../game/connection-order.mjs';
 import { Appearance, PartType, TILED_TYPES, partDefinition } from '../game/parts.mjs';
 import { ORIGINAL_INTERFACE } from '../data/interface.mjs';
@@ -5,9 +6,10 @@ import { rasterLine, ropeCurve, rasterPolygon } from './raster.mjs';
 import { beltSegments, ropeSegments, RopeLengths } from './connections.mjs';
 
 export class SpriteRenderer {
-    constructor(context, resources) {
+    constructor(context, resources, { scalingAlgorithm = 'original' } = {}) {
         this.context = context;
         this.resources = resources;
+        this.rasters = new RasterCache(scalingAlgorithm);
         this.ropeLengths = new RopeLengths((part) => this.attachmentOrigin(part));
     }
 
@@ -44,19 +46,32 @@ export class SpriteRenderer {
             Math.round(y) + (flipY ? height : 0),
         );
         context.scale(flipX ? -1 : 1, flipY ? -1 : 1);
-        context.drawImage(
-            this.surface(shape),
-            frame.x,
-            frame.y,
-            frame.width,
-            frame.height,
-            0,
-            0,
+        context.drawImage(this.rasters.frame(shape, frameIndex), 0, 0, width, height);
+        context.restore();
+        return true;
+    }
+
+    image(source, x, y) {
+        this.context.drawImage(this.rasters.get(source), x, y, source.width, source.height);
+    }
+
+    frameRegion(type, index, region, x, y, width = region.width, height = region.height) {
+        const shape = this.resources.shape(type);
+        const frame = shape.frames[index];
+        const image = this.rasters.frame(shape, index);
+        const scaleX = image.width / frame.width;
+        const scaleY = image.height / frame.height;
+        this.context.drawImage(
+            image,
+            region.x * scaleX,
+            region.y * scaleY,
+            region.width * scaleX,
+            region.height * scaleY,
+            x,
+            y,
             width,
             height,
         );
-        context.restore();
-        return true;
     }
 
     bounds(part) {

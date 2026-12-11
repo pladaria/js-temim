@@ -1,0 +1,543 @@
+{
+    "source": "https://github.com/Jimbly/xbrz-js/tree/2a1a3480417aa4b1d21967b99432424a8d1617ac/src/xBRZ_1.9",
+    "xbrzVersion": "1.9",
+    "sourceSha256": "5ed4a21b566f55ffa0032b573cd25bd2a4718cbc5271eaf71f916fe6664b1f19",
+    "mode": "argbUnbuffered, default thresholds, two duplicated border pixels before scaling; crop output to original frame",
+    "palette": [
+        0, 4279375904, 4293783028, 4289736728, 4281381056, 4283029291, 2153881657, 812126400
+    ],
+    "cases": [
+        {
+            "name": "drawing-0",
+            "width": 1,
+            "height": 1,
+            "indices": "0",
+            "sha256": "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b"
+        },
+        {
+            "name": "drawing-1",
+            "width": 1,
+            "height": 1,
+            "indices": "1",
+            "sha256": "9389d2604a9d40e682e7a7272b102467f364257ac1e5d077b84155f5d9c5bee0"
+        },
+        {
+            "name": "drawing-2",
+            "width": 1,
+            "height": 1,
+            "indices": "6",
+            "sha256": "14b1933ac2357301658c2626f10b8b142bd1082fa321ff449e7e9bd0991ad351"
+        },
+        {
+            "name": "drawing-3",
+            "width": 9,
+            "height": 1,
+            "indices": "012345670",
+            "sha256": "7fa975c4d79219eb5e27db8dd8438ab61d17ce4edf6271893412741d4d0d7fa8"
+        },
+        {
+            "name": "drawing-4",
+            "width": 1,
+            "height": 9,
+            "indices": "012345670",
+            "sha256": "77119872ee32e432d4f67945f6d293e42e4477df3e9d18fa62702309ba612d1a"
+        },
+        {
+            "name": "drawing-5",
+            "width": 8,
+            "height": 8,
+            "indices": "1000000011000000011000000011000000011000000011000000011000000011",
+            "sha256": "bdae14063925676af75465854c1d57c1bf4c4debbc2224275e86d81c6bb01342"
+        },
+        {
+            "name": "drawing-6",
+            "width": 8,
+            "height": 5,
+            "indices": "1000000011100000001110000000111000000011",
+            "sha256": "39303e97c9d8df1d69678f234b70a55e5f1f20ecdff2fb559a561e38e428d77d"
+        },
+        {
+            "name": "drawing-7",
+            "width": 8,
+            "height": 8,
+            "indices": "0000020000002120000211120021112002111200211120000212000000200000",
+            "sha256": "78856106699412c8a97bd26e2c1482b474980215ec5dd4e8b1b42a43230d1e52"
+        },
+        {
+            "name": "drawing-8",
+            "width": 7,
+            "height": 7,
+            "indices": "0000000002220002111200213120021112000222000000000",
+            "sha256": "27a6e64cb73aca7fb3ba3e80c4994fe0a9094172a56945063f8d9f4d1ffb23df"
+        },
+        {
+            "name": "drawing-9",
+            "width": 7,
+            "height": 6,
+            "indices": "005000000550000055500005555000555550000000",
+            "sha256": "de783a0af74586756f1265d0cd385efd70029a92c1ac61d37612a31417d4d766"
+        },
+        {
+            "name": "drawing-10",
+            "width": 7,
+            "height": 6,
+            "indices": "006000000660000066600006666000666660000000",
+            "sha256": "29e2c134e0f4473bb3239f994a5152bc21749c4022248ce7f5ea28d53e53be3c"
+        },
+        {
+            "name": "drawing-11",
+            "width": 7,
+            "height": 7,
+            "indices": "7777777766667776556677655567765556776666777777777",
+            "sha256": "ad95a2329fa607fa9ed7f63193b3e204897a03d08870f47153a0c92d569d950f"
+        },
+        {
+            "name": "palette-0",
+            "width": 2,
+            "height": 2,
+            "indices": "4335",
+            "sha256": "95ee33a9fb54c2af1d53f87ebde49e8ff461cdeb72bacdd0f077adeb5abb8c0d"
+        },
+        {
+            "name": "palette-1",
+            "width": 3,
+            "height": 5,
+            "indices": "241226664057450",
+            "sha256": "986e80ff3798a1d80f0b299cd7f3e5682e91d091cdcd42d74120eac488eb3cbb"
+        },
+        {
+            "name": "palette-2",
+            "width": 4,
+            "height": 8,
+            "indices": "30407415014446227210401357564113",
+            "sha256": "d02422f121ac34a6b264f6c50a45b3e32b5338bd180b3150c552dfe1c19660c2"
+        },
+        {
+            "name": "palette-3",
+            "width": 5,
+            "height": 4,
+            "indices": "67726253466424357230",
+            "sha256": "091d8dfe702913f2f3f6ea024774ab7bca330afdfe77a3a5e5227fd723cb1c30"
+        },
+        {
+            "name": "palette-4",
+            "width": 6,
+            "height": 7,
+            "indices": "123672627617251264241612323545176215265511",
+            "sha256": "03482abaa939ff37c504aae5589e61c31e40656491dca3ba30a19c17026c4372"
+        },
+        {
+            "name": "palette-5",
+            "width": 7,
+            "height": 3,
+            "indices": "230666057111737112611",
+            "sha256": "2fbd7e77f276ae5f0f1b850eecc29a45a7dfe24e0b3fcb949b9bdb4f6c448e74"
+        },
+        {
+            "name": "palette-6",
+            "width": 8,
+            "height": 6,
+            "indices": "677451774551714520410072645375341223645711027051",
+            "sha256": "8f547c24181771d0519293189ae5e567a3ed6d6baa09dccfb7e39095690cae55"
+        },
+        {
+            "name": "palette-7",
+            "width": 2,
+            "height": 2,
+            "indices": "6656",
+            "sha256": "3ebb8976acfb44406837af0e1a948b68c1f9a342e7d5cc7da442293523b194b3"
+        },
+        {
+            "name": "palette-8",
+            "width": 3,
+            "height": 5,
+            "indices": "371423713207410",
+            "sha256": "c78af247f45c9f49f323aa013966a6a264f87a36caf15589dd4c231b9037cec3"
+        },
+        {
+            "name": "palette-9",
+            "width": 4,
+            "height": 8,
+            "indices": "73433425256015711036751500252323",
+            "sha256": "7e12c8e8011e07bc9f15bc1d1e2e5a5ad16e50061d3e6b341bb2f72cc0990706"
+        },
+        {
+            "name": "palette-10",
+            "width": 5,
+            "height": 4,
+            "indices": "55134663554406314140",
+            "sha256": "ed98c812aa4e5ed44a56b9dfae6f0d40ab7b1a053604db7336e288af54a6d0fd"
+        },
+        {
+            "name": "palette-11",
+            "width": 6,
+            "height": 7,
+            "indices": "740676714701776027140162456714753047477646",
+            "sha256": "6e9d92cd760d8e5a6c12e3958d2dbe6f9c7463e62439c3a987605863db385bb9"
+        },
+        {
+            "name": "palette-12",
+            "width": 7,
+            "height": 3,
+            "indices": "133103502705362015736",
+            "sha256": "d768b4218116fb20d469ec2da109ba7cbb6de4e24ab4a4e8e9a517c9ee7e4fee"
+        },
+        {
+            "name": "palette-13",
+            "width": 8,
+            "height": 6,
+            "indices": "675000253116710474747020205743343341763552677727",
+            "sha256": "06f62bb25351358bbcb27937978ee4aeac49abd94c331354e0f16f04208d135b"
+        },
+        {
+            "name": "palette-14",
+            "width": 2,
+            "height": 2,
+            "indices": "6107",
+            "sha256": "2e77f77d8d50b73655d8a81d38906681c4c8d6aabf158edea83552bf4c8c212f"
+        },
+        {
+            "name": "palette-15",
+            "width": 3,
+            "height": 5,
+            "indices": "166431127373640",
+            "sha256": "586d0515fd545e5ca927f5b4e6585104223410303dc0f3a0a04abe6e5a25acc8"
+        },
+        {
+            "name": "palette-16",
+            "width": 4,
+            "height": 8,
+            "indices": "75701267610552206261233145347423",
+            "sha256": "32c1a5ab0469dd132458f1e4faeb52ff08bdba2b75b6d277faf00ea998e424f3"
+        },
+        {
+            "name": "palette-17",
+            "width": 5,
+            "height": 4,
+            "indices": "05040550150744130047",
+            "sha256": "6e1035173aef93a274c27beda4611672c2865780174d0aaa849112376ed0d4fe"
+        },
+        {
+            "name": "palette-18",
+            "width": 6,
+            "height": 7,
+            "indices": "453303352071601525422315713614533474007670",
+            "sha256": "16e1ec61fed1075e06b388035ac67a4b155cfcd55e50117cc83cc27bd3882457"
+        },
+        {
+            "name": "palette-19",
+            "width": 7,
+            "height": 3,
+            "indices": "615470764502175043777",
+            "sha256": "c49471b3d5196351962f9a1e4b001951cc1ef5fe02c51a913951002ed8ce646d"
+        },
+        {
+            "name": "palette-20",
+            "width": 8,
+            "height": 6,
+            "indices": "015325053051270327727421116126230114142212702120",
+            "sha256": "ffd6a900268330f032d7df217c2cc20f7b19b9757103d7cac865d10a59b57b85"
+        },
+        {
+            "name": "palette-21",
+            "width": 2,
+            "height": 2,
+            "indices": "7037",
+            "sha256": "6511af0af8fc14ce04e8a272c949ceea78a3b0ffde4ade077b75a6e150a3f514"
+        },
+        {
+            "name": "palette-22",
+            "width": 3,
+            "height": 5,
+            "indices": "153621345541024",
+            "sha256": "12a979162cea0ad3de2daafc3ba972b0623512cc3018ad2f806bcc37fae80403"
+        },
+        {
+            "name": "palette-23",
+            "width": 4,
+            "height": 8,
+            "indices": "70524250065106501164360341004011",
+            "sha256": "fdb7c2d7f081a689c9e286b70a64463c38fb60d066dc8314ede8293824a7650b"
+        },
+        {
+            "name": "palette-24",
+            "width": 5,
+            "height": 4,
+            "indices": "14470465107461230755",
+            "sha256": "8fd6bef4c1cbcecf04cbd35649bc4abd3841a287471070dfaee23681550a8d99"
+        },
+        {
+            "name": "palette-25",
+            "width": 6,
+            "height": 7,
+            "indices": "465512651654021650607211472213364537262532",
+            "sha256": "8aa763e48e1c0f2ebf68d3127f050e21f71699cc575e572943ab9e1a1f6cca7c"
+        },
+        {
+            "name": "palette-26",
+            "width": 7,
+            "height": 3,
+            "indices": "260706762116176431630",
+            "sha256": "794c88a71096e53b4c85f6c5703a3c6dc6f1ad2557e61fd34d5d9162999c79c6"
+        },
+        {
+            "name": "palette-27",
+            "width": 8,
+            "height": 6,
+            "indices": "673112047111562334520407556563055741664655431064",
+            "sha256": "a1830594e75af24c0cb0d694b322aaadd8f622db883f20ad7274da2043ff41ee"
+        },
+        {
+            "name": "palette-28",
+            "width": 2,
+            "height": 2,
+            "indices": "4163",
+            "sha256": "3bbe305bec675892c3ecc02b0c0b7994c83c2bbc25ab3e0656f910aecd7fae84"
+        },
+        {
+            "name": "palette-29",
+            "width": 3,
+            "height": 5,
+            "indices": "571115005171330",
+            "sha256": "18c66258351bc4e7b63e72471646cb053d676110a313bbf2071123287b8e3dca"
+        },
+        {
+            "name": "palette-30",
+            "width": 4,
+            "height": 8,
+            "indices": "26170660312455506004036156636622",
+            "sha256": "6293d12a357c11620f7d68f9e23647198543182e209426241efb30be1a373f57"
+        },
+        {
+            "name": "palette-31",
+            "width": 5,
+            "height": 4,
+            "indices": "67776677242525431252",
+            "sha256": "6e1004dfec5bfed41e3081234be9795d6db34c17e3c06448acc92744f7fa6e7f"
+        },
+        {
+            "name": "palette-32",
+            "width": 6,
+            "height": 7,
+            "indices": "275312203044674551542142315123307737713017",
+            "sha256": "dd62b44c7dafb726ae98d609055e02cce5cdb050ecf584cf7c8b46c24793fee4"
+        },
+        {
+            "name": "palette-33",
+            "width": 7,
+            "height": 3,
+            "indices": "103461344150664736012",
+            "sha256": "ffa23264de6d9b8eac80c614d8255ec21a5481df6e4e19db1c7d5b973d930541"
+        },
+        {
+            "name": "palette-34",
+            "width": 8,
+            "height": 6,
+            "indices": "656463710747745546422463154753060661013227574472",
+            "sha256": "f78bbd7d0f1b44a96ff13009838c58766138e9ad54c88f98f9a8ecffaaf498c4"
+        },
+        {
+            "name": "palette-35",
+            "width": 2,
+            "height": 2,
+            "indices": "6151",
+            "sha256": "3db2c89d3814dc4aa5f94312fc9c74c8acbc81b426692fa18eb4aeed6ed781c9"
+        },
+        {
+            "name": "palette-36",
+            "width": 3,
+            "height": 5,
+            "indices": "126453034057064",
+            "sha256": "af9b26b6fb498333e06ce675ff70d3765493677bdf3f83ce745107cdd29227ab"
+        },
+        {
+            "name": "palette-37",
+            "width": 4,
+            "height": 8,
+            "indices": "60576304702140450373237505021067",
+            "sha256": "3831e53243721b23850c352fd3c0d189c02b0fad7b5b9a9272ef56c9d9960128"
+        },
+        {
+            "name": "palette-38",
+            "width": 5,
+            "height": 4,
+            "indices": "44233436161031272077",
+            "sha256": "5a09fcb8362d20cdab1952ff6a57345f0e2b0643efde4b22b67de72ece4414d7"
+        },
+        {
+            "name": "palette-39",
+            "width": 6,
+            "height": 7,
+            "indices": "454406754255076223742674132155276327416142",
+            "sha256": "88c5647a2cbce3a541b11cb818ec6e504756ff9b3e7f3c4b93f5ad41b71e18aa"
+        },
+        {
+            "name": "palette-40",
+            "width": 7,
+            "height": 3,
+            "indices": "361114727544724507333",
+            "sha256": "4ad31c8deae2e62a3cce7fdbc07e34c01bffe8f7cd506bc4289cdc4c46b4b89e"
+        },
+        {
+            "name": "palette-41",
+            "width": 8,
+            "height": 6,
+            "indices": "571707333116743234503410041364024262106570271263",
+            "sha256": "b4a9626b556ba325e10c1af0529d9e9d8c413aee820ec58c6f66de0c5f02aaee"
+        },
+        {
+            "name": "palette-42",
+            "width": 2,
+            "height": 2,
+            "indices": "6666",
+            "sha256": "894c433b4f583e6532ea8b0b045339c71b325ecd96bccb9822505e2465f9cd46"
+        },
+        {
+            "name": "palette-43",
+            "width": 3,
+            "height": 5,
+            "indices": "237442651144055",
+            "sha256": "e6723f41ac6330e5a6ff7b49d18eb994a589b4535dd6a133b0f6a51a0afdefe4"
+        },
+        {
+            "name": "palette-44",
+            "width": 4,
+            "height": 8,
+            "indices": "73312177300411635577356677137446",
+            "sha256": "ec956681879ab3ebcb361ba2b6667b6bc2fcf847572391b4dadc201f94ba5593"
+        },
+        {
+            "name": "palette-45",
+            "width": 5,
+            "height": 4,
+            "indices": "70752533446363041034",
+            "sha256": "46163d67df22389e629d5f894d1797e54243c3888a43134e1d49d998b4cd60a1"
+        },
+        {
+            "name": "palette-46",
+            "width": 6,
+            "height": 7,
+            "indices": "017733770363611020506307076077200674242560",
+            "sha256": "debea38251628d7296ae3104adb8a055e50c462e98bc3efe0a6768c7be3db624"
+        },
+        {
+            "name": "palette-47",
+            "width": 7,
+            "height": 3,
+            "indices": "665175340136772457367",
+            "sha256": "2e6b7c67befe13e54764d14084b70be5a4d11dd0f48ccadd26d64e0d6f8c2d7c"
+        },
+        {
+            "name": "palette-48",
+            "width": 8,
+            "height": 6,
+            "indices": "571335336653077502046100675702703436660166071502",
+            "sha256": "40544fe580c1c2894b8755fb5ee1fd27969ad8c622b0c282f261593fffc1fba8"
+        },
+        {
+            "name": "palette-49",
+            "width": 2,
+            "height": 2,
+            "indices": "4066",
+            "sha256": "85cc34a46cb3a1a27f60bfc16188cbfd9fa9c9232d180364e27b5ff83bc70e2a"
+        },
+        {
+            "name": "palette-50",
+            "width": 3,
+            "height": 5,
+            "indices": "502323263605727",
+            "sha256": "9fc509e0d9b5a7008a5abca7d5a6777af77e74ad17099a0f3c351e0ff379a719"
+        },
+        {
+            "name": "palette-51",
+            "width": 4,
+            "height": 8,
+            "indices": "65550732353437145672473566725765",
+            "sha256": "a79437097e75870d71ec5622674dc19f2bdc76525bffb91fdbb9ee004b541965"
+        },
+        {
+            "name": "palette-52",
+            "width": 5,
+            "height": 4,
+            "indices": "51425547042463545550",
+            "sha256": "a8902e1ea53d7449e927e7d290abdc87275bd4b8255d0ce22ab3a026aa69d6e7"
+        },
+        {
+            "name": "palette-53",
+            "width": 6,
+            "height": 7,
+            "indices": "521633541142016021617063053472171031660665",
+            "sha256": "2d4119b58509155389fb43b69ad8731a0ed2c34a0860b7b648f297c8be4440d9"
+        },
+        {
+            "name": "palette-54",
+            "width": 7,
+            "height": 3,
+            "indices": "363716710510627027634",
+            "sha256": "44d72b97c9fb41cbad966032ce9f6baa4e0b63c36dab2b89f08f8a68efaa1833"
+        },
+        {
+            "name": "palette-55",
+            "width": 8,
+            "height": 6,
+            "indices": "320134116656531076454710271022625334062077237134",
+            "sha256": "6c5049d4a62d634f0886e652cf534f182c45fcef9052ecc7ceee7870bc58365a"
+        },
+        {
+            "name": "palette-56",
+            "width": 2,
+            "height": 2,
+            "indices": "2617",
+            "sha256": "c1777240adc6e93b5e540e0832352c0ea72074b01e8057aab55b547a0c77ab3b"
+        },
+        {
+            "name": "palette-57",
+            "width": 3,
+            "height": 5,
+            "indices": "432471350016161",
+            "sha256": "c6c05913d5d69afda5e0979c42f8bab057fc4fac52e6f3aab97ae6aacf4d05db"
+        },
+        {
+            "name": "palette-58",
+            "width": 4,
+            "height": 8,
+            "indices": "30225517515201177546576357055165",
+            "sha256": "97cc3521836335b15d1ecccdc046ede14eff5cfbca86c0df80dedcf150f0019f"
+        },
+        {
+            "name": "palette-59",
+            "width": 5,
+            "height": 4,
+            "indices": "56761346317122557455",
+            "sha256": "5078c20f1ef3731c9ff81405c46a22639e9930b53bb1dc763d82a81e7acd12c1"
+        },
+        {
+            "name": "palette-60",
+            "width": 6,
+            "height": 7,
+            "indices": "577331557755304045717676625124517701247237",
+            "sha256": "347aa583a35d58e4fc706cf5905d86a2d45e250d92561f9646ed96af614857d5"
+        },
+        {
+            "name": "palette-61",
+            "width": 7,
+            "height": 3,
+            "indices": "664205571016543503700",
+            "sha256": "947604a7342a96a0147b37600244fac16583e082625232b180dd26af8d6306e1"
+        },
+        {
+            "name": "palette-62",
+            "width": 8,
+            "height": 6,
+            "indices": "341073340133513267430371150023346072343207605063",
+            "sha256": "10a6267db381341aa5adbc9576b7544fd3e0f29c3a094440d8e5d9c6a89f30bb"
+        },
+        {
+            "name": "palette-63",
+            "width": 2,
+            "height": 2,
+            "indices": "2703",
+            "sha256": "ee263ef999bd53035c8b5fea8b29e28ba94aeddd3c09d607c971e53f430dba7e"
+        }
+    ]
+}

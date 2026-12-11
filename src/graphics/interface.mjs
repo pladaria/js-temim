@@ -191,12 +191,10 @@ export class InterfaceRenderer {
             // Repair the shipped middle tile's yellow stripe using the clean corner edge.
             const shape = this.sprites.resources.shape(ASSET.PANEL);
             const corner = shape.frames[50];
-            this.context.drawImage(
-                this.sprites.surface(shape),
-                corner.x,
-                corner.y + corner.height - 1,
-                8,
-                1,
+            this.sprites.frameRegion(
+                ASSET.PANEL,
+                50,
+                { x: 0, y: corner.height - 1, width: 8, height: 1 },
                 x,
                 y + 16,
                 8,
@@ -257,7 +255,7 @@ export class InterfaceRenderer {
             );
             this.panelLabels.set(frameIndex, plate);
         }
-        this.context.drawImage(plate, x, y);
+        this.sprites.image(plate, x, y);
         this.context.save();
         this.context.font = PANEL_LABEL_FONT;
         this.context.textAlign = 'center';
@@ -341,8 +339,8 @@ export class InterfaceRenderer {
     // 1078:14b6, 1060:0ef9/0f71/0fde/1044, and 1060:119c (ASM reviewed).
     gameFrame(app) {
         const { left, top, right, bottom } = PLAYFIELD;
-        // 1030:11dc selects BLACK_BRUSH; transparent frame corners expose that background.
-        this.fill(0, 0, right + left, bottom + top, COLOR[0]);
+        // 1030:11dc selects BLACK_BRUSH, also behind the transparent runner/bin borders.
+        this.fill(0, 0, this.width, bottom + top, COLOR[0]);
         this.fill(left, top, right - left, bottom - top, COLOR[3]);
         const border = ASSET.BORDERS;
         for (let x = 16; x < 559; x += 8) {
@@ -748,12 +746,12 @@ export class InterfaceRenderer {
         if (image.inversion) {
             // White difference implements the XOR mask over the opaque game frame.
             this.context.globalCompositeOperation = 'difference';
-            this.context.drawImage(image.inversion, x, y);
+            this.sprites.image(image.inversion, x, y);
         }
         // All supplied cursors contain only black, white and transparent pixels.
         // Cached bitmaps avoid a GPU readback and ImageData allocation every frame.
         this.context.globalCompositeOperation = 'source-over';
-        this.context.drawImage(image.canvas, x, y);
+        this.sprites.image(image.canvas, x, y);
         this.context.restore();
         return true;
     }

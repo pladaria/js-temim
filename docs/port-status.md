@@ -27,8 +27,6 @@ instruction addresses or dispatch keys. Windows and x86 are not emulated.
   mapping and single-channel interruption. MIDI is synthesized in JavaScript with SpessaSynth and an
   optimized GeneralUser GS SoundFont, using an audio-thread sample clock. See
   [audio-reference.md](audio-reference.md) for the subset and validation details.
-- Original `TIMHELP.HLP` topics, formatting, links and inline bitmaps in a separate HTML help
-  viewer.
 - `.TIM` import/export and localStorage at `js-temim:save:v1`. Progress, score, designs, freeform
   environment/description settings and preferences are stored separately. Older machine arrays
   remain readable.
@@ -43,10 +41,10 @@ test-only.
 
 The Chrome check renders all 160 puzzles and exercises the interface. It solves the first original
 puzzle using three motors and belts, checks replay/rewards/progression, renders PCM and MIDI through
-Web Audio, and follows original help links. It also checks repeated song/screen changes, music
-timing during a UI-thread stall, the worker fallback, cancellation and original cursors without
-canvas readback. This establishes functional coverage, **not proof that every original solution has
-identical trajectories or timings**.
+Web Audio. It also checks repeated song/screen changes, music timing during a UI-thread stall, the
+worker fallback, cancellation and original cursors without canvas readback. This establishes
+functional coverage, **not proof that every original solution has identical trajectories or
+timings**.
 
 Direct comparison with a running Win16 original has not been performed. In particular:
 
@@ -119,8 +117,8 @@ still apply.
   their records are retained and empty collision geometry is ignored.
 - Original CPU-benchmark-based sound suppression is omitted: browser performance is not a Win16 CPU
   benchmark. Triggered original effects play when sound is enabled.
-- Windows menus live in the floating HTML gear; file dialogs use browser file import/download. The
-  external WinHelp document is displayed in HTML. Gameplay artwork remains on Canvas 2D.
+- The floating HTML gear contains port settings and About. The original interface provides file
+  import/download and exit controls. Gameplay artwork remains on Canvas 2D.
 
 ## Reproduction
 

@@ -11,6 +11,7 @@ import { UnsupportedPartError } from './game/simulation.mjs';
 import { EnhancedSimulation } from './game/enhanced-simulation.mjs';
 import { resolvePhysicsMode } from './game/physics-mode.mjs';
 import { SpriteRenderer } from './graphics/sprites.mjs';
+import { resolveScalingAlgorithm } from './graphics/scaling/algorithms.mjs';
 import { InterfaceRenderer } from './graphics/interface.mjs';
 import { ORIGINAL_INTERFACE } from './data/interface.mjs';
 import { texts as TEXT } from './localization.mjs';
@@ -73,9 +74,11 @@ export class TemimApp {
         canvas.width = width * renderScale;
         canvas.height = height * renderScale;
         this.resources = new Resources(this.options.assetsUrl);
-        this.sprites = new SpriteRenderer(this.context, this.resources);
-        this.ui = new InterfaceRenderer(this.context, this.sprites, this.options);
         this.save = new SaveStore();
+        this.sprites = new SpriteRenderer(this.context, this.resources, {
+            scalingAlgorithm: this.scalingAlgorithm,
+        });
+        this.ui = new InterfaceRenderer(this.context, this.sprites, this.options);
         this.audio = new AudioBackend(this.resources, this.save.data.preferences);
         this.screen = Screen.LOADING;
         this.playback = Playback.STOPPED;
@@ -558,10 +561,6 @@ export class TemimApp {
             event.preventDefault();
             this.command('run');
         } else if (key === 'p' && this.playback !== Playback.STOPPED) this.command('pause');
-        else if (key === 'f1') {
-            event.preventDefault();
-            this.command('help');
-        }
     }
 
     confirm(title, text, action) {
@@ -577,7 +576,7 @@ export class TemimApp {
 
     command(action) {
         if (this.screen === Screen.LOADING || this.screen === Screen.FAILED) return;
-        if (this.victory?.summary && !['sound', 'music', 'help'].includes(action)) return;
+        if (this.victory?.summary && !['sound', 'music'].includes(action)) return;
         if (action.startsWith('physics:')) {
             this.setPhysicsMode(action.slice('physics:'.length));
             return;
@@ -824,12 +823,6 @@ export class TemimApp {
                 this.stop();
                 this.openDemonstration(1);
                 break;
-            case 'help':
-                this.canvas.dispatchEvent(new CustomEvent('temim-help', { bubbles: true }));
-                break;
-            case 'about':
-                console.info(TEXT.about);
-                break;
             default:
                 console.warn('Unhandled TEMIM command:', action);
         }
@@ -934,6 +927,21 @@ export class TemimApp {
         this.hoveredPart = null;
         this.dialog = null;
         this.screen = Screen.CONTROL_PANEL;
+    }
+
+    get scalingAlgorithm() {
+        return resolveScalingAlgorithm(
+            this.save.data.preferences.scalingAlgorithm,
+            resolveScalingAlgorithm(this.options.scalingAlgorithm),
+        );
+    }
+
+    setScalingAlgorithm(value) {
+        const algorithm = resolveScalingAlgorithm(value);
+        this.save.data.preferences.scalingAlgorithm = algorithm;
+        this.sprites.rasters.setAlgorithm(algorithm);
+        this.save.write();
+        this.draw();
     }
 
     get physicsMode() {

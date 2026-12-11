@@ -161,7 +161,8 @@ def main():
         palette=['#' + data[0x09be + index * 4:0x09be + index * 4 + 3].hex()
                  for index in range(16)],
         catalog=list(struct.unpack_from('<60H', data, 0x0e62)),
-        menus=menu(table[4, 1]),
+        # Only the sound and speed menus are retained in the browser settings.
+        menus=menu(table[4, 1])[1:3],
         # LOGFONT initialization at 1038:0162..0190; an empty face uses the GDI default.
         font=dict(pointSize=7, weight=300, quality=2, faceName=''),
     )

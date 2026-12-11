@@ -21,7 +21,7 @@ It falls back to English if none match.
 | `ja`      | Japanese              |
 
 The translations are machine-assisted, with edits to interface wording and game terminology. All
-catalogs include the interface, 160 puzzle titles/objectives and the help text.
+catalogs include the interface, settings labels and 160 puzzle titles/objectives.
 
 To add a language, copy `en.json`, translate its string values and add its code/native name to
 `LANGUAGES` in [localization.mjs](../localization.mjs). Missing strings fall back to English.
@@ -31,13 +31,10 @@ code can override the initial default, while an explicit saved choice still take
 - Keep object keys and numeric IDs unchanged. Puzzle IDs are the original level numbers.
 - Keep the original game title in Latin-script languages. Non-Latin scripts may translate it.
 - Preserve `{number}`, `{title}` and `{points}` in templates; their order may change.
-- Use `\n` for line breaks. Preserve spaces around help fragments, which are split at the original
-  formatting and link boundaries.
-- Help text is grouped by topic ID, then paragraph and run numbers. Images, formatting and link
-  targets come from the original help archive.
+- Use `\n` for line breaks.
 - Custom machine descriptions and saves are never translated or rewritten when changing language.
 
-Logos, score artwork and text inside help images remain original raster graphics.
+Logos and score artwork remain original raster graphics.
 
 To verify the English catalog against the supplied original resources:
 

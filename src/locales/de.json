@@ -45,33 +45,29 @@
     },
     "menus": {
         "groups": {
-            "file": "Datei",
             "sound": "Ton",
-            "speed": "Geschwindigkeit",
-            "help": "Hilfe"
+            "speed": "Geschwindigkeit"
         },
         "commands": {
-            "newLevel": "Neues Level...",
-            "loadMachine": "Maschine laden...",
-            "saveMachine": "Maschine speichern...",
-            "exit": "Beenden",
             "soundOn": "Ton an",
-            "musicOn": "Musik an",
-            "help": "Hilfe",
-            "about": "Über TIM..."
+            "musicOn": "Musik an"
         }
     },
     "browser": {
+        "graphics": "Grafik",
+        "upscaling": "Skalierung",
+        "upscalingOriginal": "Originalpixel",
+        "upscalingXBRZ4x": "xBRZ 4×",
         "title": "The Even More Incredible Machine",
         "language": "Sprache",
         "gameMenu": "Spielmenü",
         "gameCanvas": "Spiel The Even More Incredible Machine",
         "canvasUnsupported": "Dieses Spiel erfordert einen Browser mit Canvas 2D-Unterstützung.",
-        "helpTopic": "Hilfethema",
-        "closeHelp": "Hilfe schließen",
         "physicsMode": "Physikmodus",
         "physicsOriginal": "Original (18,18 Hz)",
-        "physicsEnhanced": "Verbessert (60 Hz, experimentell)"
+        "physicsEnhanced": "Verbessert (60 Hz, experimentell)",
+        "about": "Über",
+        "viewProject": "Projekt auf GitHub ansehen"
     },
     "puzzles": {
         "1": {
@@ -713,208 +709,6 @@
         "160": {
             "title": "EXPERTE: EIN LANGER SPAZIERGANG",
             "objective": "Begleiten Sie Mel und seine Freunde zu seinem Haus."
-        }
-    },
-    "help": {
-        "title": "TIM Windows",
-        "topics": {
-            "16": {
-                "title": "Inhalt",
-                "paragraphs": {
-                    "1": {
-                        "1": "The Incredible Machine",
-                        "2": " für Microsoft Windows (tm)"
-                    },
-                    "2": {
-                        "1": "Inhalt"
-                    },
-                    "3": {
-                        "1": "Bedienfeld",
-                        "3": "Rätsel auswählen",
-                        "5": "Freier Modus",
-                        "7": "Schwerkraft und Luftdruck",
-                        "9": "Rätsel spielen",
-                        "11": "Verwenden der intelligenten Cursorgriffe",
-                        "13": "Objekte verbinden",
-                        "15": "Ihre Maschine laufen lassen",
-                        "17": "Beispiellösung"
-                    }
-                }
-            },
-            "17": {
-                "title": "Bedienfeld",
-                "paragraphs": {
-                    "1": {
-                        "1": "Bedienfeld"
-                    },
-                    "2": {
-                        "1": "Die ",
-                        "3": " führt Sie sofort zum ausgewählten Rätsel, klicken Sie auf ",
-                        "5": " um die Lautstärke anzupassen. Die ",
-                        "7": " löscht alle derzeit auf dem Bildschirm angezeigten Teile und ermöglicht Ihnen, ein Puzzle neu zu starten. Die ",
-                        "9": " beendet Incredible Machine. Die ",
-                        "11": " führt Sie zum Puzzle-Auswahlmenü. Die ",
-                        "13": " führt Sie dorthin ",
-                        "14": "Freier Modus",
-                        "15": "."
-                    }
-                }
-            },
-            "18": {
-                "title": "Wählen Sie Rätsel",
-                "paragraphs": {
-                    "1": {
-                        "1": "Rätsel auswählen"
-                    },
-                    "2": {
-                        "1": "So wählen Sie das voreingestellte Puzzle Nummer Eins aus:"
-                    },
-                    "3": {
-                        "1": "Von der ",
-                        "2": "Bedienfeld",
-                        "3": ", klicken Sie auf ",
-                        "5": " Pfeilsymbol oder klicken Sie auf eine beliebige Stelle auf dem Bildschirm, wo der intelligente Cursor sagt ",
-                        "6": "spielen",
-                        "7": ". Die Ziele jedes Puzzles werden auf dem Bedienfeld beschrieben. Um zur Systemsteuerung zurückzukehren, klicken Sie mit der rechten Maustaste. Voreingestellte Teile können nicht verschoben werden."
-                    },
-                    "4": {
-                        "1": "Um andere voreingestellte Rätsel auszuwählen"
-                    },
-                    "5": {
-                        "1": "Klicken Sie im Bedienfeld auf das Puzzle-Symbol ",
-                        "3": ". Dadurch gelangen Sie zum Puzzle-Auswahlmenü. Markieren Sie das Puzzle, das Sie spielen möchten, und klicken Sie dann auf den großen grünen Pfeil ",
-                        "5": " in der unteren rechten Ecke des Bildschirms. Sie müssen vorgegebene Rätsel der Reihe nach lösen, beginnend mit Nummer eins. Es gibt mehr als 75 Rätselstufen. Nachdem Sie ein Rätsel gelöst haben, erhalten Sie ein Passwort für den späteren Zugriff. Passwörter sind nützlich, wenn Sie zu einem Level springen oder ein Rätsel ausprobieren möchten, das einer Ihrer Freunde bereits gelöst hat. Deine Version von ",
-                        "6": "The Incredible Machine",
-                        "7": " erfährt, welche Rätsel gelöst wurden und ermöglicht Ihnen jederzeit freien Zugriff darauf."
-                    }
-                }
-            },
-            "19": {
-                "title": "Freier Modus",
-                "paragraphs": {
-                    "1": {
-                        "1": "Freier Modus"
-                    },
-                    "2": {
-                        "1": "Von der ",
-                        "2": "Bedienfeld",
-                        "3": ", klicken Sie auf das Schraubenschlüssel-Symbol. Sie werden gefragt, ob Sie in den Freiformmodus wechseln möchten. In diesem Modus können Sie jede Maschine bauen, die Sie sich vorstellen können.",
-                        "5": "Um Ihr Gerät für die spätere Verwendung zu speichern, klicken Sie mit der rechten Maustaste auf den Hauptspielbildschirm, um auf das Bedienfeld zuzugreifen, und klicken Sie dann auf das Speichersymbol. ",
-                        "8": "Um eine zuvor gespeicherte Freiformmaschine abzuspielen, klicken Sie auf das Ladesymbol. ",
-                        "10": "  Wählen Sie die Maschine aus, die Sie laden möchten, und klicken Sie dann auf die Schaltfläche „Laden“. Für Ihr Sehvergnügen sind einige verrückte Beispielmaschinen enthalten."
-                    }
-                }
-            },
-            "20": {
-                "title": "Schwerkraft und Luftdruck",
-                "paragraphs": {
-                    "1": {
-                        "1": "Schwerkraft und Luftdruck"
-                    },
-                    "2": {
-                        "1": "In ",
-                        "2": "Freier Modus",
-                        "3": ", Sie können die Schwerkraft anpassen ",
-                        "5": " von der Schwerelosigkeit (Schwerelosigkeit) bis zur Schwerkraft, die so stark ist wie die auf dem Planeten Saturn. Sie können den Luftdruck anpassen ",
-                        "7": " von keinem Druck, wie im Weltraum, bis zu einem Druck, der so groß ist, wie er unter dem Ozean herrscht. Diese Faktoren wirken sich auf die Physik Ihrer Maschine aus. Um die Schwerkraft und den Luftdruck anzupassen, bewegen Sie die Schieberegler entlang der Diagramme auf dem nach links oder rechts ",
-                        "8": "Bedienfeld",
-                        "9": "."
-                    }
-                }
-            },
-            "21": {
-                "title": "Rätsel spielen",
-                "paragraphs": {
-                    "1": {
-                        "1": "Rätsel spielen"
-                    },
-                    "2": {
-                        "1": "Sobald Sie ein Puzzle ausgewählt haben, gelangen Sie zum Hauptspielbildschirm. Von hier aus werden alle Aktionen mit der Maus und den intelligenten Cursor-„Griffen“ gesteuert.",
-                        "3": "  Dies sind die kleinen illustrierten „Griffe“, die neben einem Objekt erscheinen, wenn Sie es auf den Wiedergabebildschirm ziehen. Durch Klicken auf die „Griffe“ können Sie ein Objekt auf verschiedene Arten manipulieren."
-                    }
-                }
-            },
-            "22": {
-                "title": "Verwenden der intelligenten Cursorgriffe",
-                "paragraphs": {
-                    "1": {
-                        "1": "Um die intelligenten Cursorgriffe zu verwenden"
-                    },
-                    "2": {
-                        "1": "Ziehen Sie ein Objekt an seinen Platz, klicken Sie einmal mit der linken Maustaste, um das Objekt zu platzieren, und klicken Sie dann einmal mit dem Zeiger über den abgebildeten „Griff“, den Sie verwenden möchten. „Griffe“ kommen in folgenden Grundformen vor:",
-                        "3": "Größentool:",
-                        "4": " ",
-                        "6": " Ändert die Größe der Maschinenteile.",
-                        "8": "Mülleimer:",
-                        "9": " ",
-                        "11": " Platziert ein Objekt zurück im Teilebehälter. Ihr Cursor verwandelt sich in einen Zeiger mit Recycling-Pfeilen.",
-                        "13": "Rote Pfeile:",
-                        "14": " ",
-                        "16": " Drehen Sie ein Objekt um oder ändern Sie seine Richtung."
-                    },
-                    "3": {
-                        "1": "Sperre:",
-                        "2": " ",
-                        "4": " Ein Objekt an Ort und Stelle „sperren“. Dies ist nur in verfügbar ",
-                        "5": "Freier Modus",
-                        "6": ".",
-                        "9": "Ihr Cursor kann auch die folgenden Formen annehmen. Diese werden nicht als Handles angezeigt:",
-                        "11": "Ansehen:",
-                        "12": " ",
-                        "14": " „Bitte warten“ – dieses Symbol zeigt an, dass das Spiel auf Informationen von der Festplatte zugreifen muss.",
-                        "16": "Pfeil/Hand:",
-                        "17": " ",
-                        "19": " Objekte von Ort zu Ort bewegen. Klicken Sie einmal mit der linken Maustaste, um ein Objekt aufzunehmen oder fallen zu lassen."
-                    }
-                }
-            },
-            "23": {
-                "title": "Objekte verbinden",
-                "paragraphs": {
-                    "1": {
-                        "1": "Objekte verbinden"
-                    },
-                    "2": {
-                        "1": "Um Ihre Maschine zu bauen, können Sie Objekte zusammenfügen, indem Sie sie nebeneinander an ihren Platz ziehen. Um Gegenstände wie Antriebsriemen oder Seile zu befestigen, ziehen Sie diese zu dem Teil, an dem Sie sie befestigen möchten. Klicken Sie einmal auf den Punkt, an dem Sie eine Verbindung herstellen möchten, und das Zeigersymbol ändert sich in eine rote Linie. Ziehen Sie die Linie zwischen den gewünschten Teilen und klicken Sie zum Anhängen einmal mit der linken Maustaste.",
-                        "4": "Schließen Sie elektrische Teile an, indem Sie sie in die Nähe einer Steckdose bringen. Platzieren Sie beispielsweise einen elektrischen Ventilator in der Nähe einer Steckdose und ein elektrischer Stecker erscheint, wenn das Teil nahe genug ist, um angeschlossen zu werden. Bewegen Sie das Teil von der Steckdose weg und der Stecker verschwindet."
-                    }
-                }
-            },
-            "24": {
-                "title": "Ihre Maschine laufen lassen",
-                "paragraphs": {
-                    "1": {
-                        "1": "So betreiben Sie Ihre Maschine:"
-                    },
-                    "2": {
-                        "1": "Klicken Sie auf das Startersymbol – ein Läufer in Startblöcken – in der oberen rechten Ecke Ihres Spielbildschirms. Um Ihre Maschine anzuhalten, klicken Sie einmal mit der linken Maustaste an eine beliebige Stelle."
-                    }
-                }
-            },
-            "25": {
-                "title": "Beispiellösung",
-                "paragraphs": {
-                    "1": {
-                        "1": "Eine Beispiellösung:"
-                    },
-                    "2": {
-                        "3": "Beschreibung:",
-                        "5": "Ball fällt und erschreckt Maus Nummer eins. Sie beginnt in ihrem Käfig zu laufen, der an das erste Förderband angeschlossen ist, das dann in Betrieb geht.",
-                        "7": "Dadurch beginnt sich die zweite Bowlingkugel zu bewegen. Die zweite Bowlingkugel trifft auf den zweiten mausbetriebenen Motor, der Maus Nummer zwei in seinem Käfig in Bewegung setzt, der am zweiten Förderband befestigt ist und sich dann zu drehen beginnt.",
-                        "9": "Dadurch beginnt sich die dritte Bowlingkugel zu bewegen. Die dritte Bowlingkugel trifft auf den dritten mausbetriebenen Motor, wodurch Maus Nummer drei in ihrem Käfig zu laufen beginnt, der am dritten Förderband befestigt ist, das sich dann zu drehen beginnt."
-                    },
-                    "3": {
-                        "1": "Dadurch rollt der Basketball die Rampe hinunter und durch den Basketballkorb!  Hurra!!!",
-                        "3": "Anleitung:",
-                        "5": "1. Platzieren Sie mausbetriebene Motoren wie im obigen Diagramm, indem Sie mit der linken Maustaste darauf klicken und sie an die richtige Position ziehen. Klicken Sie erneut mit der linken Maustaste, um sie zu platzieren.",
-                        "7": "2. Verbinden Sie Antriebsriemen zwischen den Förderbändern und mausbetriebenen Motoren, indem Sie die Antriebsriemen mit der linken Maustaste in Position ziehen und einmal auf die Stelle klicken, an der Sie sie angreifen möchten. Der Cursor ändert sich in eine rote Linie. Ziehen Sie die Linie zwischen den Teilen und klicken Sie einmal mit der linken Maustaste auf die Stelle, an der der Antriebsriemen platziert werden soll."
-                    },
-                    "4": {
-                        "1": "3. Klicken Sie mit der linken Maustaste auf die Rampe und ziehen Sie sie neben das oberste Förderband. Zum Platzieren einmal mit der linken Maustaste klicken.",
-                        "3": "4. Klicken Sie auf das Ausführen-Symbol in der oberen rechten Ecke, um Ihre Maschine zu starten. Genießen!"
-                    }
-                }
-            }
         }
     }
 }

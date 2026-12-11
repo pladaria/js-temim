@@ -5,7 +5,6 @@ import english from '../src/locales/en.json' with { type: 'json' };
 import { ORIGINAL_INTERFACE } from '../src/data/interface.mjs';
 import { MENU_COMMAND_KEYS } from '../src/data/menu-keys.mjs';
 import { Resources } from '../src/resources.mjs';
-import { HelpArchive } from '../src/io/help.mjs';
 import {
     formatText,
     menus,
@@ -61,15 +60,12 @@ test('missing translation strings fall back independently without changing the s
     const translation = resolveCatalog({
         interface: { continue: 'CONTINUAR' },
         puzzles: { 1: { title: 'Primera máquina' } },
-        help: { topics: { 16: { title: 'Contenido' } } },
     });
     assert.equal(translation.interface.continue, 'CONTINUAR');
     assert.equal(translation.interface.quitQuestion, english.interface.quitQuestion);
     assert.equal(translation.puzzles[1].title, 'Primera máquina');
     assert.equal(translation.puzzles[1].objective, english.puzzles[1].objective);
     assert.equal(translation.puzzles[160].title, english.puzzles[160].title);
-    assert.equal(translation.help.topics[16].title, 'Contenido');
-    assert.deepEqual(translation.help.topics[16].paragraphs, english.help.topics[16].paragraphs);
     assert.equal(english.interface.continue, 'CONTINUE');
 });
 
@@ -87,25 +83,6 @@ test('localized menu wording keeps the original accelerators and command IDs', (
             assert.equal(localized.shortcut, item.label.split(/[\t\b]/)[1] ?? '');
         }
     }
-});
-
-test('every WinHelp title and text run is extracted while formatting/link metadata stays original', async () => {
-    const help = new HelpArchive(await resources.bytes('TIMHELP.HLP'));
-    assert.equal(english.help.title, help.title);
-    assert.equal(Object.keys(english.help.topics).length, 10);
-    let strings = 0;
-    for (const topic of help.topics.values()) {
-        const translated = english.help.topics[topic.id];
-        assert.equal(translated.title, topic.title);
-        for (const [paragraph, block] of topic.blocks.entries()) {
-            for (const [index, run] of block.runs.entries()) {
-                if (run.text === undefined) continue;
-                assert.equal(translated.paragraphs[paragraph + 1][index + 1], run.text);
-                strings++;
-            }
-        }
-    }
-    assert.equal(strings, 93);
 });
 
 test('all supported catalogs have every English key and preserve template parameters', async () => {
@@ -126,11 +103,7 @@ test('all supported catalogs have every English key and preserve template parame
             locale.code,
         );
         for (const [index, [key, value]] of actual.entries()) {
-            const omittedArticle = key.startsWith('.help.') && source[index][1].trim() === 'The';
-            assert.ok(
-                value.trim() || !source[index][1].trim() || omittedArticle,
-                `${locale.code}${key}`,
-            );
+            assert.ok(value.trim() || !source[index][1].trim(), `${locale.code}${key}`);
             assert.deepEqual(
                 value.match(/\{\w+\}/g)?.sort() ?? [],
                 source[index][1].match(/\{\w+\}/g)?.sort() ?? [],
@@ -173,15 +146,16 @@ test('browser language matching respects preference order, regions and Chinese s
 test('switching languages updates retained catalog references and discards stale changes', async () => {
     const localization = await import('../src/localization.mjs');
     const retainedTexts = localization.texts;
-    const retainedTopic = localization.catalog.help.topics[16];
+    const retainedPuzzle = localization.catalog.puzzles[1];
     const events = [];
     const unsubscribe = localization.onLanguageChange((event) => events.push(event.language));
     try {
         await localization.setLanguage('es-ES');
         assert.equal(retainedTexts.continue, 'CONTINUAR');
-        assert.equal(retainedTopic.title, 'Contenido');
+        assert.equal(retainedPuzzle.title, 'TUTORIAL: ENCESTA LA PELOTA');
+        assert.equal(retainedPuzzle, localization.catalog.puzzles[1]);
         assert.equal(localization.language, 'es-ES');
-        assert.equal(localization.menus[0].label, 'Archivo');
+        assert.equal(localization.menus[0].label, 'Sonido');
         await Promise.all([localization.setLanguage('de'), localization.setLanguage('ja')]);
         assert.equal(localization.language, 'ja');
         assert.equal(retainedTexts.continue, '続ける');

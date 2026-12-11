@@ -45,33 +45,29 @@
     },
     "menus": {
         "groups": {
-            "file": "File",
             "sound": "Suono",
-            "speed": "Velocità",
-            "help": "Aiuto"
+            "speed": "Velocità"
         },
         "commands": {
-            "newLevel": "Nuovo livello...",
-            "loadMachine": "Carica macchina...",
-            "saveMachine": "Salva macchina...",
-            "exit": "Esci",
             "soundOn": "Suono attivato",
-            "musicOn": "Musica attiva",
-            "help": "Aiuto",
-            "about": "Informazioni su TIM..."
+            "musicOn": "Musica attiva"
         }
     },
     "browser": {
+        "graphics": "Grafica",
+        "upscaling": "Ingrandimento",
+        "upscalingOriginal": "Pixel originali",
+        "upscalingXBRZ4x": "xBRZ 4×",
         "title": "The Even More Incredible Machine",
         "language": "Lingua",
         "gameMenu": "Menu di gioco",
         "gameCanvas": "Gioco The Even More Incredible Machine",
         "canvasUnsupported": "Questo gioco richiede un browser con supporto Canvas 2D.",
-        "helpTopic": "Argomento della guida",
-        "closeHelp": "Chiudi aiuto",
         "physicsMode": "Modalità fisica",
         "physicsOriginal": "Originale (18,18 Hz)",
-        "physicsEnhanced": "Migliorato (60 Hz, sperimentale)"
+        "physicsEnhanced": "Migliorato (60 Hz, sperimentale)",
+        "about": "Informazioni",
+        "viewProject": "Vedi il progetto su GitHub"
     },
     "puzzles": {
         "1": {
@@ -713,208 +709,6 @@
         "160": {
             "title": "ESPERTO: UNA LUNGA CAMMINATA",
             "objective": "Scorta Mel e i suoi amici a casa sua."
-        }
-    },
-    "help": {
-        "title": "TIM Windows",
-        "topics": {
-            "16": {
-                "title": "Indice",
-                "paragraphs": {
-                    "1": {
-                        "1": "The Incredible Machine",
-                        "2": " per Microsoft Windows (tm)"
-                    },
-                    "2": {
-                        "1": "Indice"
-                    },
-                    "3": {
-                        "1": "Pannello di controllo",
-                        "3": "Selezione dei puzzle",
-                        "5": "Modalità libera",
-                        "7": "Gravità e pressione dell'aria",
-                        "9": "Giocare ai puzzle",
-                        "11": "Utilizzo delle maniglie del cursore intelligente",
-                        "13": "Unione di oggetti",
-                        "15": "Funzionamento della macchina",
-                        "17": "Soluzione di esempio"
-                    }
-                }
-            },
-            "17": {
-                "title": "Pannello di controllo",
-                "paragraphs": {
-                    "1": {
-                        "1": "Pannello di controllo"
-                    },
-                    "2": {
-                        "1": "Il ",
-                        "3": " ti porta immediatamente al puzzle selezionato, clicca su ",
-                        "5": " per regolare il volume. Il ",
-                        "7": " cancella tutte le parti attualmente sullo schermo e ti consente di ricominciare un puzzle. Il ",
-                        "9": " esce da Incredible Machine. Il ",
-                        "11": " ti porta al menu di selezione del puzzle. Il ",
-                        "13": " ti porta a ",
-                        "14": "Modalità libera",
-                        "15": "."
-                    }
-                }
-            },
-            "18": {
-                "title": "Seleziona Puzzle",
-                "paragraphs": {
-                    "1": {
-                        "1": "Selezione dei puzzle"
-                    },
-                    "2": {
-                        "1": "Per selezionare il puzzle preimpostato numero uno:"
-                    },
-                    "3": {
-                        "1": "Dal ",
-                        "2": "Pannello di controllo",
-                        "3": ", fare clic su ",
-                        "5": " icona freccia o fai clic in qualsiasi punto dello schermo dove dice il cursore intelligente ",
-                        "6": "gioca",
-                        "7": ". Gli obiettivi di ogni puzzle sono descritti sul pannello di controllo. Per tornare al pannello di controllo cliccare con il tasto destro del mouse. Le parti preimpostate non possono essere spostate."
-                    },
-                    "4": {
-                        "1": "Per selezionare altri puzzle preimpostati"
-                    },
-                    "5": {
-                        "1": "Dal pannello di controllo clicca sull'icona del puzzle ",
-                        "3": ". Questo ti porterà al menu di selezione del puzzle. Evidenzia il puzzle a cui desideri giocare, quindi fai clic sulla grande freccia verde ",
-                        "5": " nell'angolo in basso a destra dello schermo. Devi risolvere i puzzle preimpostati in ordine, iniziando dal numero uno. Ci sono più di 75 livelli di puzzle. Dopo aver risolto un puzzle ti verrà data una password per l'accesso successivo. Le password sono utili se vuoi passare a un livello o provare un puzzle che uno dei tuoi amici ha già risolto. La tua versione di ",
-                        "6": "The Incredible Machine",
-                        "7": " saprà quali enigmi sono stati risolti e ti permetterà di accedervi gratuitamente in qualsiasi momento."
-                    }
-                }
-            },
-            "19": {
-                "title": "Modalità libera",
-                "paragraphs": {
-                    "1": {
-                        "1": "Modalità libera"
-                    },
-                    "2": {
-                        "1": "Dal ",
-                        "2": "Pannello di controllo",
-                        "3": ", fai clic sull'icona della chiave inglese. Ti verrà chiesto se desideri accedere alla modalità in formato libero. In questa modalità puoi costruire qualsiasi macchina tu possa immaginare.",
-                        "5": "Per salvare la macchina per un uso successivo, fare clic con il pulsante destro del mouse nella schermata di riproduzione principale per accedere al pannello di controllo, quindi fare clic sull'icona di salvataggio. ",
-                        "8": "Per riprodurre una macchina a forma libera precedentemente salvata, fare clic sull'icona di caricamento. ",
-                        "10": "  Seleziona la macchina che desideri caricare, quindi fai clic sul pulsante Carica. Alcuni esempi di macchine stravaganti sono inclusi per il tuo piacere di visione."
-                    }
-                }
-            },
-            "20": {
-                "title": "Gravità e pressione dell'aria",
-                "paragraphs": {
-                    "1": {
-                        "1": "Gravità e pressione dell'aria"
-                    },
-                    "2": {
-                        "1": "In ",
-                        "2": "Modalità libera",
-                        "3": ", puoi regolare la gravità ",
-                        "5": " da gravità zero (assenza di peso) a gravità forte come quella del pianeta Saturno. È possibile regolare la pressione dell'aria ",
-                        "7": " da nessuna pressione, come quella dello spazio profondo, a una pressione grande come quella che si trova sotto l'oceano. Questi fattori influenzeranno la fisica della tua macchina. Per regolare la gravità e la pressione dell'aria, spostare i cursori a sinistra o a destra lungo i grafici sul ",
-                        "8": "Pannello di controllo",
-                        "9": "."
-                    }
-                }
-            },
-            "21": {
-                "title": "Giocare ai puzzle",
-                "paragraphs": {
-                    "1": {
-                        "1": "Giocare ai puzzle"
-                    },
-                    "2": {
-                        "1": "Una volta selezionato un puzzle, passerai alla schermata di gioco principale. Da qui tutte le azioni sono controllate dal mouse e dalle \"maniglie\" del cursore intelligente.",
-                        "3": "  Queste sono le piccole \"maniglie\" illustrate che appaiono accanto a un oggetto quando lo trascini sulla schermata di riproduzione. cliccando sulle \"maniglie\" è possibile manipolare un oggetto in vari modi."
-                    }
-                }
-            },
-            "22": {
-                "title": "Utilizzo delle maniglie del cursore intelligente",
-                "paragraphs": {
-                    "1": {
-                        "1": "Per utilizzare le maniglie del cursore intelligente"
-                    },
-                    "2": {
-                        "1": "Trascina un oggetto in posizione, fai clic una volta con il pulsante sinistro del mouse per posizionare l'oggetto, quindi fai clic una volta con il puntatore sulla \"maniglia\" illustrata che desideri utilizzare. Le \"maniglie\" appaiono nelle seguenti forme base:",
-                        "3": "Strumento dimensione:",
-                        "4": " ",
-                        "6": " Cambia la dimensione delle parti della macchina.",
-                        "8": "Cestino:",
-                        "9": " ",
-                        "11": " Rimette un oggetto nel contenitore delle parti. Il cursore si trasformerà in un puntatore con frecce di riciclo.",
-                        "13": "Frecce rosse:",
-                        "14": " ",
-                        "16": " Capovolgi un oggetto o cambiane la direzione."
-                    },
-                    "3": {
-                        "1": "Blocca:",
-                        "2": " ",
-                        "4": " \"Blocca\" un oggetto sul posto. Questo è disponibile solo in ",
-                        "5": "Modalità libera",
-                        "6": ".",
-                        "9": "Il tuo cursore può anche assumere le seguenti forme. Questi non vengono visualizzati come maniglie:",
-                        "11": "Guarda:",
-                        "12": " ",
-                        "14": " \"Attendere prego\": questa icona indica che il gioco deve accedere alle informazioni dal disco.",
-                        "16": "Freccia/Mano:",
-                        "17": " ",
-                        "19": " Sposta oggetti da un posto all'altro. Fare clic una volta con il pulsante sinistro del mouse per raccogliere o rilasciare un oggetto."
-                    }
-                }
-            },
-            "23": {
-                "title": "Unione di oggetti",
-                "paragraphs": {
-                    "1": {
-                        "1": "Unione di oggetti"
-                    },
-                    "2": {
-                        "1": "Per costruire la tua macchina, puoi unire insieme gli oggetti trascinandoli in posizione uno accanto all'altro. Per attaccare elementi come cinghie di trasmissione o funi, trascinali sulla parte a cui desideri attaccarli. Fare clic una volta sul punto in cui si desidera allegare e l'icona del puntatore cambierà in una linea rossa. Allunga la linea tra le parti desiderate e fai clic una volta con il pulsante sinistro del mouse per collegarla.",
-                        "4": "Collegare le parti elettriche avvicinandole ad una presa. Ad esempio, posiziona un ventilatore elettrico vicino a una presa e una spina elettrica apparirà quando la parte sarà abbastanza vicina per essere collegata. Allontana la parte dalla presa e la spina scompare."
-                    }
-                }
-            },
-            "24": {
-                "title": "Funzionamento della macchina",
-                "paragraphs": {
-                    "1": {
-                        "1": "Per far funzionare la macchina:"
-                    },
-                    "2": {
-                        "1": "Fai clic sull'icona di partenza (Un corridore ai blocchi di partenza) nell'angolo in alto a destra della schermata di gioco. Per fermare la macchina, fai clic una volta con il pulsante sinistro del mouse, in un punto qualsiasi."
-                    }
-                }
-            },
-            "25": {
-                "title": "Soluzione di esempio",
-                "paragraphs": {
-                    "1": {
-                        "1": "Una soluzione campione:"
-                    },
-                    "2": {
-                        "3": "Descrizione:",
-                        "5": "La palla cade e spaventa il topo numero uno. Inizia a correre nella sua gabbia agganciata al primo nastro trasportatore che inizia a funzionare.",
-                        "7": "Questo fa sì che la seconda palla da bowling inizi a muoversi. La seconda palla da bowling colpisce il secondo motore alimentato dal topo che fa correre il topo numero due nella sua gabbia che è agganciata al secondo trasportatore che poi inizia a girare.",
-                        "9": "Questo fa sì che la terza palla da bowling inizi a muoversi. La terza palla da bowling colpisce il terzo motore alimentato dal topo che fa iniziare a correre il topo numero tre nella sua gabbia che è agganciata al terzo trasportatore che poi inizia a girare."
-                    },
-                    "3": {
-                        "1": "Questo fa rotolare la palla lungo la rampa e attraverso il canestro!  Evviva!!!",
-                        "3": "Istruzioni:",
-                        "5": "1. Posiziona i motori alimentati dal mouse come nel diagramma sopra facendo clic su di essi con il pulsante sinistro del mouse e trascinandoli in posizione. Fare nuovamente clic con il pulsante sinistro del mouse per posizionarli.",
-                        "7": "2. Collega le cinghie di trasmissione tra i trasportatori e i motori alimentati dal mouse trascinando le cinghie di trasmissione in posizione con il pulsante sinistro del mouse e facendo clic una volta nel punto in cui desideri attaccarle. Il cursore si trasforma in una linea rossa. Allunga la linea tra le parti e fai clic una volta con il pulsante sinistro del mouse sulla destinazione per posizionare la cinghia di trasmissione."
-                    },
-                    "4": {
-                        "1": "3. Fai clic sulla rampa con il pulsante sinistro del mouse e trascinala in posizione accanto al trasportatore più in alto. Fare clic una volta con il pulsante sinistro del mouse per posizionarlo.",
-                        "3": "4. Fare clic sull'icona Esegui nell'angolo in alto a destra per avviare la macchina. Godere!"
-                    }
-                }
-            }
         }
     }
 }

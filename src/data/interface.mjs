@@ -75,47 +75,6 @@ export const ORIGINAL_INTERFACE = {
     ],
     menus: [
         {
-            label: 'File',
-            items: [
-                {
-                    label: 'New Level...',
-                    id: 102,
-                    checked: false,
-                    disabled: true,
-                },
-                {
-                    label: '',
-                    id: 0,
-                    checked: false,
-                    disabled: false,
-                },
-                {
-                    label: 'Load Machine...',
-                    id: 104,
-                    checked: false,
-                    disabled: true,
-                },
-                {
-                    label: 'Save Machine...',
-                    id: 105,
-                    checked: false,
-                    disabled: true,
-                },
-                {
-                    label: '',
-                    id: 0,
-                    checked: false,
-                    disabled: false,
-                },
-                {
-                    label: 'Exit\bCtrl+X',
-                    id: 106,
-                    checked: false,
-                    disabled: false,
-                },
-            ],
-        },
-        {
             label: 'Sound',
             items: [
                 {
@@ -138,29 +97,6 @@ export const ORIGINAL_INTERFACE = {
                 {
                     label: 'Faster Rope Update',
                     id: 6011,
-                    checked: false,
-                    disabled: false,
-                },
-            ],
-        },
-        {
-            label: 'Help',
-            items: [
-                {
-                    label: 'Help!\tF1',
-                    id: 402,
-                    checked: false,
-                    disabled: false,
-                },
-                {
-                    label: '',
-                    id: 0,
-                    checked: false,
-                    disabled: false,
-                },
-                {
-                    label: 'About TIM...',
-                    id: 401,
                     checked: false,
                     disabled: false,
                 },
