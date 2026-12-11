@@ -2,3 +2,5 @@ win31/
 disasm/
 src/data/part-tables.mjs
 package-lock.json
+src/data/math-tables.mjs
+src/vendor/spessasynth.mjs

@@ -10,42 +10,17 @@
         <script type="module" src="./main.mjs"></script>
     </head>
     <body>
-        <main class="window">
-            <header class="titlebar">The Even More Incredible Machine</header>
-            <nav aria-label="Game menu">
-                <details>
-                    <summary>File</summary>
-                    <div class="menu">
-                        <button data-command="freeform">New machine</button>
-                        <button data-command="load">Load machine… <kbd>Ctrl+O</kbd></button>
-                        <button data-command="save">Save machine… <kbd>Ctrl+S</kbd></button>
-                        <hr />
-                        <button data-command="title">Title screen</button>
-                    </div>
-                </details>
-                <details>
-                    <summary>Puzzle</summary>
-                    <div class="menu">
-                        <button data-command="puzzles">Choose puzzle…</button>
-                        <button data-command="objective">Objective</button>
-                        <button data-command="run">Run / Stop <kbd>Space</kbd></button>
-                        <button data-command="pause">Pause <kbd>P</kbd></button>
-                        <button data-command="reset">Restart puzzle</button>
-                    </div>
-                </details>
-                <details>
-                    <summary>Help</summary>
-                    <div class="menu">
-                        <button data-command="help">Controls <kbd>F1</kbd></button>
-                        <button data-command="credits">Original credits</button>
-                        <button data-command="about">About this port</button>
-                    </div>
-                </details>
-            </nav>
+        <details id="settings" class="settings">
+            <summary aria-label="Game menu" title="Game menu">
+                <span class="settings-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="settings-menu" role="group" aria-label="Game menu"></div>
+        </details>
+        <main>
             <canvas
                 id="game"
                 width="640"
-                height="400"
+                height="440"
                 tabindex="0"
                 aria-label="The Even More Incredible Machine game"
             >

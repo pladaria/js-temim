@@ -1,3 +1,4 @@
+import { PART_CREATION } from '../data/part-creation.mjs';
 import { PART_TABLES } from '../data/part-tables.mjs';
 
 export const PART_NAMES = Object.freeze([
@@ -81,7 +82,13 @@ export const PartType = Object.freeze(
     ),
 );
 
-export const Appearance = Object.freeze({ FLIP_X: 0x0010, FLIP_Y: 0x0020, HIDDEN: 0x2000 });
+export const Appearance = Object.freeze({
+    FLIP_X: 0x0010,
+    FLIP_Y: 0x0020,
+    HANDLED: 0x0040,
+    PRIORITY_UPDATE: 0x0800,
+    HIDDEN: 0x2000,
+});
 export const Properties = Object.freeze({ LOCKED: 0x0040 });
 export const PartFlags = Object.freeze({ TILED: 0x0040, STATIC: 0x4000 });
 export const TILED_TYPES = new Set([
@@ -99,28 +106,34 @@ export function partDefinition(type) {
 
 export function createPart(type, id, x, y) {
     const definition = partDefinition(type);
+    const creation = PART_CREATION[type] ?? {};
     return {
         id,
         type,
         x,
         y,
         group: 'placed',
-        state: type === PartType.INCLINE ? 1 : 0,
-        secondaryState: 0,
-        flags: definition.flags,
-        appearance: 0,
-        properties: definition.properties,
+        state: creation.state ?? 0,
+        secondaryState: creation.secondaryState ?? 0,
+        flags: definition.flags | (creation.flags ?? 0),
+        appearance: creation.appearance ?? 0,
+        properties: definition.properties | (creation.properties ?? 0),
         width: definition.width,
         height: definition.height,
         designWidth: definition.designWidth,
         designHeight: definition.designHeight,
         extra: 0,
-        beltPosition: [0, 0],
-        beltWidth: 0,
-        belt: null,
+        beltPosition: [creation.beltX ?? 0, creation.beltY ?? 0],
+        beltWidth: creation.beltWidth ?? 0,
+        belt: type === PartType.BELT ? [0xffff, 0xffff] : null,
         ropes: [
-            { position: [0, 0], connection: null },
-            { position: [0, 0], connection: null },
+            {
+                position: [creation.ropeX ?? 0, creation.ropeY ?? 0],
+                connection: [PartType.ROPE, PartType.PULLEY].includes(type)
+                    ? { parts: [0xffff, 0xffff], slots: [0, 0] }
+                    : null,
+            },
+            { position: [creation.rope2X ?? 0, creation.rope2Y ?? 0], connection: null },
         ],
         links: [0xffff, 0xffff],
         plugs: [0xffff, 0xffff],

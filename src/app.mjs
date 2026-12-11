@@ -1,54 +1,87 @@
+import { Demonstration, PublisherIntro } from './game/scenes.mjs';
+import { Score } from './game/score.mjs';
+import { decodePassword, encodePassword } from './game/password.mjs';
 import { configuration } from './configuration.mjs';
 import { Resources } from './resources.mjs';
 import { World } from './game/world.mjs';
 import { Editor, PLAYFIELD } from './game/editor.mjs';
-import { PART_NAMES, PartType, partDefinition } from './game/parts.mjs';
-import { Simulation, PendingMechanicError } from './game/simulation.mjs';
+import { PartType, createPart, partDefinition } from './game/parts.mjs';
+import { Simulation, UnsupportedPartError } from './game/simulation.mjs';
 import { SpriteRenderer } from './graphics/sprites.mjs';
 import { InterfaceRenderer } from './graphics/interface.mjs';
+import { ORIGINAL_INTERFACE } from './data/interface.mjs';
 import { SaveStore } from './storage.mjs';
 import { AudioBackend } from './audio.mjs';
 import { decodePuzzle } from './io/puzzle.mjs';
 import { encodeMachine } from './io/write-puzzle.mjs';
 
+const TEXT = ORIGINAL_INTERFACE.texts;
+const PANEL_BUTTONS = new Set([
+    'edit',
+    'quit',
+    'confirm-reset',
+    'puzzles',
+    'confirm-freeform',
+    'load',
+    'save',
+]);
 export const Screen = Object.freeze({
     LOADING: 'loading',
+    STARTUP: 'startup',
     TITLE: 'title',
     PUZZLES: 'puzzles',
-    BRIEFING: 'briefing',
+    CONTROL_PANEL: 'control-panel',
     MACHINE: 'machine',
+    CATALOG: 'catalog',
     CREDITS: 'credits',
     FAILED: 'failed',
 });
-
 export const Playback = Object.freeze({ STOPPED: 'stopped', RUNNING: 'running', PAUSED: 'paused' });
 
 export class TemimApp {
     constructor(canvas, options = {}) {
         this.options = { ...configuration, ...options };
         this.canvas = canvas;
-        this.context = canvas.getContext('2d', { alpha: false });
+        canvas.style.imageRendering = this.options.smoothing ? 'auto' : 'pixelated';
+        // An alpha-capable canvas keeps text antialiasing grayscale instead of LCD subpixel RGB.
+        this.context = canvas.getContext('2d', { alpha: true });
         if (!this.context) throw new Error('Canvas 2D is not available');
-        canvas.width = this.options.width;
-        canvas.height = this.options.height;
+        const { width, height, renderScale } = this.options;
+        if (!Number.isInteger(renderScale) || renderScale < 1) {
+            throw new RangeError('renderScale must be a positive integer');
+        }
+        canvas.width = width * renderScale;
+        canvas.height = height * renderScale;
         this.resources = new Resources(this.options.assetsUrl);
         this.sprites = new SpriteRenderer(this.context, this.resources);
-        this.ui = new InterfaceRenderer(this.context, this.sprites);
+        this.ui = new InterfaceRenderer(this.context, this.sprites, this.options);
         this.save = new SaveStore();
-        this.audio = new AudioBackend();
+        this.audio = new AudioBackend(this.resources, this.save.data.preferences);
         this.screen = Screen.LOADING;
         this.playback = Playback.STOPPED;
         this.world = null;
         this.editor = null;
         this.dialog = null;
         this.page = 0;
+        this.selectionId = this.save.data.currentPuzzle;
         this.inventoryPage = 0;
+        this.catalogPage = 0;
+        this.catalogSecret = 0;
+        this.passwordText = '';
+        this.passwordFocus = false;
+        this.descriptionFocus = false;
         this.pointer = { x: 0, y: 0, inside: false };
+        this.camera = { x: -8, y: -8 };
         this.pendingPart = null;
+        this.hoveredPart = null;
+        this.slider = null;
         this.simulation = null;
         this.lastFrame = null;
         this.accumulator = 0;
-        this.animationFrame = null;
+        this.bonusAccumulator = 0;
+        this.score = null;
+        this.victory = null;
+        this.suspended = false;
         this.abort = new AbortController();
         this.frame = this.frame.bind(this);
         this.installInput();
@@ -58,14 +91,14 @@ export class TemimApp {
         this.draw();
         try {
             await this.resources.load();
-            this.sceneWorld = new World(this.resources.scene(200));
-            this.screen = Screen.TITLE;
+            this.publisherIntro = new PublisherIntro(this.audio);
+            this.sceneAccumulator = 0;
+            this.screen = Screen.STARTUP;
+            this.draw();
             this.animationFrame = requestAnimationFrame(this.frame);
         } catch (error) {
             console.error('Could not start TEMIM:', error);
             this.screen = Screen.FAILED;
-            this.dialog = { title: 'Unable to load the original game', text: error.message };
-            this.draw();
         }
         return this;
     }
@@ -77,7 +110,17 @@ export class TemimApp {
             'pointermove',
             (event) => {
                 Object.assign(this.pointer, this.coordinates(event), { inside: true });
-                if (this.editor?.drag) this.editor.move(this.pointer.x, this.pointer.y);
+                if (this.slider) this.updateSlider(this.slider);
+                if (this.editor?.resizing)
+                    this.editor.resizeTo(
+                        this.pointer.x + this.camera.x,
+                        this.pointer.y + this.camera.y,
+                    );
+                if (this.editor?.drag)
+                    this.editor.move(
+                        this.pointer.x + this.camera.x,
+                        this.pointer.y + this.camera.y,
+                    );
             },
             options,
         );
@@ -88,28 +131,35 @@ export class TemimApp {
             },
             options,
         );
-        const release = () => {
-            if (this.editor?.drag) {
-                this.editor.drag = null;
+        const release = (event) => {
+            const action = this.pressedAction;
+            this.pressedAction = null;
+            this.volumeHold = null;
+            if (
+                action &&
+                event?.type === 'pointerup' &&
+                this.ui.hit(this.pointer.x, this.pointer.y)?.action === action
+            )
+                this.command(action);
+            this.slider = null;
+            if (this.editor?.resizing) {
+                this.editor.endResize();
                 this.persistMachine();
             }
+            if (this.editor?.drag) {
+                if (this.editor.endDrag()) this.persistMachine();
+            }
         };
-        this.canvas.addEventListener('pointerup', release, options);
-        this.canvas.addEventListener('pointercancel', release, options);
-        this.canvas.addEventListener('lostpointercapture', release, options);
+        for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+            this.canvas.addEventListener(name, release, options);
+        }
         this.canvas.addEventListener('contextmenu', (event) => event.preventDefault(), options);
         this.canvas.addEventListener(
             'wheel',
             (event) => {
-                if (this.screen !== Screen.MACHINE || this.pointer.x < 568) return;
+                if (!this.world || this.screen !== Screen.MACHINE || this.pointer.x < 568) return;
                 event.preventDefault();
-                this.inventoryPage = Math.max(
-                    0,
-                    Math.min(
-                        this.inventoryPage + Math.sign(event.deltaY),
-                        Math.max(0, Math.ceil(this.inventory().length / 6) - 1),
-                    ),
-                );
+                this.changeInventory(Math.sign(event.deltaY));
             },
             { ...options, passive: false },
         );
@@ -137,150 +187,326 @@ export class TemimApp {
     coordinates(event) {
         const bounds = this.canvas.getBoundingClientRect();
         return {
-            x: ((event.clientX - bounds.left) * this.canvas.width) / bounds.width,
-            y: ((event.clientY - bounds.top) * this.canvas.height) / bounds.height,
+            x: ((event.clientX - bounds.left) * this.options.width) / bounds.width,
+            y: ((event.clientY - bounds.top) * this.options.height) / bounds.height,
         };
     }
 
     pointerDown(event) {
+        this.audio.unlock();
         Object.assign(this.pointer, this.coordinates(event), { inside: true });
         this.canvas.focus();
+        if (this.screen === Screen.STARTUP) {
+            this.openDemonstration();
+            return;
+        }
+        if (this.victory && !this.dialog) {
+            if (event.button === 0) this.showVictoryChoices();
+            return;
+        }
         if (event.button === 2) {
             this.pendingPart = null;
-            if (this.playback === Playback.STOPPED) this.editor?.flip();
+            if (this.editor?.connection) this.editor.cancelConnection();
+            else if (this.editor?.resizing) this.editor.endResize(true);
+            else if (this.screen === Screen.MACHINE) this.command('control-panel');
+            else if (this.screen === Screen.PUZZLES || this.screen === Screen.CATALOG) {
+                this.command('control-panel');
+            }
             return;
         }
         if (event.button !== 0) return;
+        if (this.dialog) {
+            const region = this.ui.hit(this.pointer.x, this.pointer.y);
+            if (region) this.command(region.action);
+            return;
+        }
+        if (this.playback === Playback.RUNNING || this.playback === Playback.PAUSED) {
+            this.stop();
+            return;
+        }
         const { x, y } = this.pointer;
         const region = this.ui.hit(x, y);
         if (region) {
-            this.command(region.action);
+            if (this.screen === Screen.CONTROL_PANEL && PANEL_BUTTONS.has(region.action)) {
+                this.pressedAction = region.action;
+                this.canvas.setPointerCapture(event.pointerId);
+                return;
+            }
+            if (region.action === 'volume-up' || region.action === 'volume-down') {
+                this.volumeHold = region.action;
+                this.volumeAccumulator = 0;
+                this.canvas.setPointerCapture(event.pointerId);
+            }
+            if (/^(grow|shrink)-[xy]$/.test(region.action)) {
+                this.editor.beginResize(
+                    region.action.endsWith('x') ? 'x' : 'y',
+                    region.action.startsWith('shrink'),
+                );
+                this.canvas.setPointerCapture(event.pointerId);
+                return;
+            }
+            if (region.action === 'gravity' || region.action === 'pressure') {
+                if (this.world.puzzle.freeform) {
+                    this.slider = region.action;
+                    this.updateSlider(region.action);
+                    this.canvas.setPointerCapture(event.pointerId);
+                } else this.command(region.action);
+            } else this.command(region.action);
             return;
         }
         if (this.dialog) return;
-        if (this.screen === Screen.TITLE) {
+        if (this.screen === Screen.TITLE || this.screen === Screen.CREDITS) {
             this.command('continue');
             return;
         }
-        if (this.screen === Screen.CREDITS) {
-            this.command('title');
-            return;
-        }
-        if (this.screen !== Screen.MACHINE || this.playback !== Playback.STOPPED) return;
         if (
+            this.screen !== Screen.MACHINE ||
             x < PLAYFIELD.left ||
             x >= PLAYFIELD.right ||
             y < PLAYFIELD.top ||
             y >= PLAYFIELD.bottom
         )
             return;
+        const worldX = x + this.camera.x;
+        const worldY = y + this.camera.y;
         if (this.pendingPart) {
             const part = this.pendingPart.freeform
-                ? this.editor.add(this.pendingPart.type, x, y)
-                : this.editor.place(this.pendingPart.id, x, y);
-            this.pendingPart = null;
-            if (part) this.persistMachine();
+                ? this.editor.add(this.pendingPart.type, worldX, worldY)
+                : this.editor.place(this.pendingPart.id, worldX, worldY);
+            if (part) {
+                this.pendingPart = null;
+                this.persistMachine();
+            }
             return;
         }
-        const part = this.sprites.hit(this.world, x, y);
-        if (part && this.editor.beginDrag(part.id, x, y)) {
+        const part = this.sprites.hit(this.world, worldX, worldY, {
+            connections: !this.editor.connection,
+        });
+        if (this.editor.drag) {
+            this.editor.move(worldX, worldY);
+            if (this.editor.endDrag()) this.persistMachine();
+            return;
+        }
+        if (this.editor.connection) {
+            this.editor.connection.attach(part, worldX);
+            if (!this.editor.connection) this.persistMachine();
+            return;
+        }
+        if (
+            part &&
+            [PartType.ROPE, PartType.BELT].includes(part.type) &&
+            this.editor.editable(part)
+        ) {
+            this.editor.beginConnection(part.id);
+            return;
+        }
+        if (part && this.editor.beginDrag(part.id, worldX, worldY)) {
             this.canvas.setPointerCapture(event.pointerId);
         } else if (!part) this.editor.selection = null;
     }
 
     keyDown(event) {
+        this.audio.unlock();
         if (
             event.target instanceof HTMLInputElement ||
-            event.target instanceof HTMLTextAreaElement
-        ) {
+            event.target instanceof HTMLTextAreaElement ||
+            this.suspended
+        )
             return;
-        }
         const key = event.key.toLowerCase();
-        if ((event.ctrlKey || event.metaKey) && key === 's') {
+        if (this.screen === Screen.STARTUP) {
             event.preventDefault();
-            this.command('save');
+            this.openDemonstration();
             return;
         }
-        if ((event.ctrlKey || event.metaKey) && key === 'o') {
-            event.preventDefault();
-            this.command('load');
+        if (this.victory && !this.dialog) return;
+        if (this.dialog) {
+            if (key === 'enter' || key === 'y')
+                this.command(this.dialog.buttons?.[0]?.action ?? 'close');
+            if (key === 'escape' || key === 'n') this.command('close');
             return;
         }
-        if ((event.ctrlKey || event.metaKey) && key === 'z' && this.playback === Playback.STOPPED) {
+        if ((event.ctrlKey || event.metaKey) && ['s', 'm', 'x'].includes(key)) {
             event.preventDefault();
-            if (event.shiftKey) this.editor?.redo();
-            else this.editor?.undo();
-            this.persistMachine();
+            this.command(key === 's' ? 'sound' : key === 'm' ? 'music' : 'quit');
             return;
+        }
+        if (this.screen === Screen.PUZZLES) {
+            if (this.passwordFocus) {
+                if (key === 'enter') this.command('accept-password');
+                else if (key === 'escape') this.passwordFocus = false;
+                else if (key === 'backspace') {
+                    event.preventDefault();
+                    this.passwordText = this.passwordText.slice(0, -1);
+                } else if (event.key.length === 1 && this.passwordText.length < 23) {
+                    this.passwordText += event.key.toUpperCase();
+                }
+                return;
+            }
+            if (key === 'enter') this.command('choose-puzzle');
+            else if (key === 'arrowup') this.command('previous');
+            else if (key === 'arrowdown') this.command('next');
+        }
+        if (this.descriptionFocus && this.world?.puzzle.freeform) {
+            if (key === 'enter' || key === 'escape') {
+                this.descriptionFocus = false;
+                this.persistMachine();
+            } else if (key === 'backspace') {
+                event.preventDefault();
+                this.world.puzzle.objective = this.world.puzzle.objective.slice(0, -1);
+            } else if (event.key.length === 1 && this.world.puzzle.objective.length < 399) {
+                this.world.puzzle.objective += event.key;
+            }
+            return;
+        }
+        if (this.screen === Screen.CATALOG) {
+            const expected = 'tim'[this.catalogSecret];
+            if (key === expected) this.catalogSecret++;
         }
         if (key === 'escape') {
             event.preventDefault();
-            if (this.dialog) this.dialog = null;
-            else if (this.pendingPart) this.pendingPart = null;
-            else if (this.playback !== Playback.STOPPED) this.stop();
-            else if (this.screen === Screen.MACHINE) this.command('puzzles');
-            else this.command('title');
-        } else if (key === 'enter' && this.screen === Screen.TITLE) this.command('continue');
-        else if (key === 'enter' && this.screen === Screen.BRIEFING) this.command('edit');
-        else if (key === ' ' && this.screen === Screen.MACHINE) {
+            if (this.pendingPart) this.pendingPart = null;
+            else if (
+                this.screen === Screen.MACHINE ||
+                this.screen === Screen.CATALOG ||
+                this.screen === Screen.PUZZLES
+            )
+                this.command('control-panel');
+            else if (this.screen === Screen.CONTROL_PANEL) this.command('quit');
+            else this.command('continue');
+        } else if (
+            (key === 'enter' || key === ' ') &&
+            [Screen.TITLE, Screen.CREDITS].includes(this.screen)
+        ) {
+            event.preventDefault();
+            this.command('continue');
+        } else if ((key === 'enter' || key === ' ') && this.screen === Screen.CONTROL_PANEL) {
+            event.preventDefault();
+            this.command('edit');
+        } else if (key === ' ' && this.screen === Screen.MACHINE) {
             event.preventDefault();
             this.command('run');
-        } else if (key === 'p') this.command('pause');
+        } else if (key === 'p' && this.playback !== Playback.STOPPED) this.command('pause');
         else if (key === 'f1') {
             event.preventDefault();
             this.command('help');
-        } else if (this.playback === Playback.STOPPED && this.screen === Screen.MACHINE) {
-            if (key === 'delete' || key === 'backspace') {
-                event.preventDefault();
-                this.editor.remove();
-            } else if (key === 'h') this.editor.flip();
-            else if (key === 'v') this.editor.flip(true);
-            else if (key === '+' || key === '=') this.editor.resize(1);
-            else if (key === '-') this.editor.resize(-1);
-            this.persistMachine();
         }
+    }
+
+    confirm(title, text, action) {
+        this.dialog = {
+            title,
+            text,
+            buttons: [
+                { label: TEXT.yes, action },
+                { label: TEXT.no, action: 'close' },
+            ],
+        };
     }
 
     command(action) {
         if (this.screen === Screen.LOADING || this.screen === Screen.FAILED) return;
+        if (this.victory?.summary && !['sound', 'music', 'help', 'faster-rope'].includes(action))
+            return;
         if (action.startsWith('puzzle:')) {
             this.openPuzzle(Number(action.split(':')[1]));
             return;
         }
-        if (action.startsWith('part:')) {
+        if (action.startsWith('select:')) {
             const id = Number(action.split(':')[1]);
-            if (this.playback !== Playback.STOPPED) return;
-            const part = this.world.part(id);
+            if (id > this.save.data.highestUnlocked) {
+                this.showDialog(TEXT.needPasswordTitle, TEXT.needPassword);
+                return;
+            }
+            this.selectionId = id;
+            this.passwordFocus = false;
+            return;
+        }
+        if (action.startsWith('part:')) {
+            if (this.screen !== Screen.MACHINE || this.playback !== Playback.STOPPED) return;
+            const part = this.world.part(Number(action.split(':')[1]));
             if (part && [PartType.BELT, PartType.ROPE].includes(part.type)) {
-                this.showDialog(
-                    'Connection editing',
-                    'Existing belts and ropes are loaded from the original machine. ' +
-                        'Creating new connections is still being ported.',
-                );
-            } else this.pendingPart = part ? { id } : null;
+                this.editor.beginConnection(part.id);
+                this.pendingPart = null;
+            } else this.pendingPart = part ? { id: part.id } : null;
+            return;
+        }
+        if (action.startsWith('catalog-part:')) {
+            const type = Number(action.split(':')[1]);
+            this.editor.checkpoint();
+            const id = Math.max(-1, ...this.world.parts.map((part) => part.id)) + 1;
+            const part = createPart(type, id, -1, -1);
+            part.group = 'inventory';
+            this.world.parts.push(part);
+            this.persistMachine();
             return;
         }
         if (action.startsWith('create:')) {
-            if (this.playback === Playback.STOPPED) {
-                this.pendingPart = { type: Number(action.split(':')[1]), freeform: true };
-            }
+            const type = Number(action.split(':')[1]);
+            if ([PartType.BELT, PartType.ROPE].includes(type)) {
+                const id = Math.max(-1, ...this.world.parts.map((part) => part.id)) + 1;
+                const part = createPart(type, id, -1, -1);
+                part.group = 'inventory';
+                this.world.parts.push(part);
+                this.editor.beginConnection(id);
+                this.pendingPart = null;
+            } else this.pendingPart = { type, freeform: true };
             return;
         }
+        const reset = () => {
+            this.stop();
+            this.world = new World(this.world.puzzle);
+            this.editor = new Editor(this.world, {
+                camera: () => this.camera,
+                frameSize: (type, state) => {
+                    const frame = this.resources.shape(type).frames[state];
+                    return frame ? [frame.width, frame.height] : null;
+                },
+            });
+            this.dialog = null;
+            this.persistMachine();
+        };
         switch (action) {
+            case 'noop':
+                break;
             case 'close':
                 this.dialog = null;
+                if (this.victory) this.showVictoryChoices();
                 break;
+            case 'replay':
+                this.stop();
+                this.victory = { replay: true };
+                this.dialog = null;
+                if (this.beginSimulation()) this.playback = Playback.RUNNING;
+                break;
+            case 'advance': {
+                const id = this.world.puzzle.id;
+                this.victory = null;
+                if (id === 160) {
+                    this.stop();
+                    this.world.puzzle.freeform = true;
+                    this.world.puzzle.objective = '';
+                    this.screen = Screen.CONTROL_PANEL;
+                } else this.openPuzzle(id + 1);
+                break;
+            }
             case 'continue':
                 this.openPuzzle(this.save.data.currentPuzzle);
                 break;
-            case 'title':
+            case 'control-panel':
+            case 'objective':
                 this.stop();
-                this.sceneWorld = new World(this.resources.scene(200));
-                this.screen = Screen.TITLE;
+                this.pendingPart = null;
                 this.dialog = null;
+                if (this.world) this.screen = Screen.CONTROL_PANEL;
+                else this.openPuzzle(this.save.data.currentPuzzle);
                 break;
             case 'puzzles':
                 this.stop();
+                this.selectionId = this.world?.puzzle.id ?? this.save.data.currentPuzzle;
+                this.page = Math.trunc((this.selectionId - 1) / 21);
+                this.passwordFocus = false;
+                this.passwordText = '';
                 this.screen = Screen.PUZZLES;
                 this.dialog = null;
                 this.pendingPart = null;
@@ -291,16 +517,21 @@ export class TemimApp {
             case 'next':
                 this.page = Math.min(7, this.page + 1);
                 break;
+            case 'choose-puzzle':
+                this.openPuzzle(this.selectionId);
+                break;
+            case 'password':
+                this.passwordFocus = true;
+                break;
+            case 'accept-password':
+                this.acceptPassword();
+                break;
             case 'edit':
                 this.screen = Screen.MACHINE;
                 this.dialog = null;
                 break;
-            case 'objective':
-                if (this.world)
-                    this.showDialog(
-                        this.world.puzzle.title || 'Machine',
-                        this.world.puzzle.objective || 'Build a machine of your own.',
-                    );
+            case 'confirm-freeform':
+                this.confirm(TEXT.freeform, TEXT.freeformQuestion, 'freeform');
                 break;
             case 'freeform':
                 this.openFreeform();
@@ -318,17 +549,14 @@ export class TemimApp {
             case 'step':
                 if (this.beginSimulation()) {
                     this.advanceSimulation();
-                    this.playback = Playback.PAUSED;
+                    if (!this.victory) this.playback = Playback.PAUSED;
                 }
                 break;
+            case 'confirm-reset':
+                this.confirm(TEXT.restartTitle, TEXT.restartQuestion, 'reset');
+                break;
             case 'reset':
-                if (this.world) {
-                    this.stop();
-                    const puzzle = this.world.puzzle;
-                    this.world = new World(puzzle);
-                    this.editor = new Editor(this.world);
-                    this.persistMachine();
-                }
+                if (this.world) reset();
                 break;
             case 'save':
                 this.exportMachine();
@@ -341,59 +569,163 @@ export class TemimApp {
                 this.persistMachine();
                 break;
             case 'flip':
-                if (this.playback === Playback.STOPPED) this.editor?.flip();
+            case 'flip-vertical':
+                if (this.playback === Playback.STOPPED)
+                    this.editor?.flip(action === 'flip-vertical');
+                this.persistMachine();
+                break;
+            case 'grow-x':
+            case 'grow-y':
+            case 'shrink-x':
+            case 'shrink-y':
+                this.editor.resize(
+                    action.startsWith('grow') ? 1 : -1,
+                    action.endsWith('y') ? 'y' : 'x',
+                );
+                this.persistMachine();
+                break;
+            case 'toggle-lock':
+                this.editor.toggleLock();
                 this.persistMachine();
                 break;
             case 'remove':
-                if (this.playback === Playback.STOPPED) this.editor?.remove();
+                this.editor?.remove();
                 this.persistMachine();
                 break;
             case 'inventory-up':
-                this.inventoryPage = Math.max(0, this.inventoryPage - 1);
+                this.changeInventory(-1);
                 break;
             case 'inventory-down':
-                this.inventoryPage = Math.min(
-                    Math.ceil(this.inventory().length / 6) - 1,
-                    this.inventoryPage + 1,
-                );
+                this.changeInventory(1);
+                break;
+            case 'catalog':
+                this.catalogPage = 0;
+                this.catalogSecret = 0;
+                this.screen = Screen.CATALOG;
+                break;
+            case 'catalog-next':
+                this.catalogPage = (this.catalogPage + 1) % (this.catalogSecret === 3 ? 3 : 2);
+                break;
+            case 'confirm-clear-bin':
+                this.confirm(TEXT.clearBinTitle, TEXT.clearBinQuestion, 'clear-bin');
+                break;
+            case 'clear-bin':
+                this.editor.checkpoint();
+                this.world.parts = this.world.parts.filter((part) => part.group !== 'inventory');
+                this.dialog = null;
+                this.persistMachine();
+                break;
+            case 'volume-up':
+                this.changeVolume(1);
+                break;
+            case 'volume-down':
+                this.changeVolume(-1);
+                break;
+            case 'sound':
+                this.togglePreference('soundOn', true);
+                break;
+            case 'music':
+                this.togglePreference('musicOn', true);
+                break;
+            case 'faster-rope':
+                this.togglePreference('fasterRopeUpdate', false);
+                break;
+            case 'gravity':
+                if (!this.world.puzzle.freeform)
+                    this.showDialog(TEXT.gravityTitle, TEXT.gravityWarning);
+                break;
+            case 'pressure':
+                if (!this.world.puzzle.freeform)
+                    this.showDialog(TEXT.pressureTitle, TEXT.pressureWarning);
+                break;
+            case 'description':
+                this.descriptionFocus = this.world.puzzle.freeform;
+                break;
+            case 'quit':
+                this.confirm(TEXT.quitTitle, TEXT.quitQuestion, 'exit');
+                break;
+            case 'exit':
+                this.stop();
+                this.openDemonstration();
+                this.dialog = null;
                 break;
             case 'credits':
                 this.stop();
-                this.sceneWorld = new World(this.resources.scene(201));
-                this.screen = Screen.CREDITS;
+                this.openDemonstration(1);
                 break;
             case 'help':
-                this.showDialog(
-                    'Controls',
-                    'Click a part in the bin, then click the machine area to place it. ' +
-                        'Drag placed parts to move them. H / V: flip. + / -: resize. ' +
-                        'Delete: return to bin. Ctrl+Z: undo. Space: run/stop. P: pause. ' +
-                        'Ctrl+S: export a TIM machine. Ctrl+O: import. Escape: back.',
-                );
+                this.canvas.dispatchEvent(new CustomEvent('temim-help', { bubbles: true }));
                 break;
             case 'about':
-                this.showDialog(
-                    'The Even More Incredible Machine',
-                    'Native JavaScript port of the Windows 1.02 edition. ' +
-                        'Original VGA graphics and puzzles. This is a work in progress: ' +
-                        'part behaviors, collisions, puzzle completion, audio and opening animation ' +
-                        'are not yet fully ported.',
-                );
+                console.info(ORIGINAL_INTERFACE.texts.about);
                 break;
             default:
                 console.warn('Unhandled TEMIM command:', action);
         }
     }
 
+    updateSlider(action) {
+        const maximum = action === 'gravity' ? 512 : 128;
+        const value = Math.max(
+            0,
+            Math.min(maximum, Math.trunc(((this.pointer.x - 67) * maximum) / 160)),
+        );
+        this.world.puzzle[action === 'gravity' ? 'gravity' : 'airPressure'] = value;
+        this.persistMachine();
+    }
+
+    changeVolume(delta) {
+        const preferences = this.save.data.preferences;
+        preferences.volume = Math.max(0, Math.min(6, (preferences.volume ?? 4) + delta));
+        this.audio.configure(preferences);
+        this.save.write();
+    }
+
+    togglePreference(name, fallback) {
+        this.save.data.preferences[name] = !(this.save.data.preferences[name] ?? fallback);
+        this.audio.configure(this.save.data.preferences);
+        this.save.write();
+    }
+
+    changeInventory(delta) {
+        const pages = Math.max(1, Math.ceil(this.inventory().length / 5));
+        this.inventoryPage = (this.inventoryPage + delta + pages) % pages;
+    }
+
+    acceptPassword() {
+        const decoded = decodePassword(this.passwordText, this.resources.passwords);
+        if (!decoded) this.showDialog(TEXT.badPasswordTitle, TEXT.badPassword);
+        else {
+            this.selectionId = decoded.id;
+            this.page = Math.trunc((decoded.id - 1) / 21);
+            this.passwordFocus = false;
+            this.save.data.highestUnlocked = Math.max(this.save.data.highestUnlocked, decoded.id);
+            this.save.data.score = decoded.score;
+            this.save.write();
+            if (this.score) this.score.total = decoded.score;
+            if (!decoded.validScore) this.showDialog(TEXT.invalidScoreTitle, TEXT.invalidScore);
+        }
+    }
+
     openPuzzle(id) {
         this.stop();
         this.world = new World(this.resources.puzzle(id));
-        this.editor = new Editor(this.world);
+        this.score = new Score(this.save.data.score, this.world.puzzle.bonus);
+        this.victory = null;
+        this.editor = new Editor(this.world, {
+            camera: () => this.camera,
+            frameSize: (type, state) => {
+                const frame = this.resources.shape(type).frames[state];
+                return frame ? [frame.width, frame.height] : null;
+            },
+        });
         this.restoreMachine(`puzzle:${id}`);
+        this.camera = { x: -8, y: -8 };
         this.inventoryPage = 0;
         this.pendingPart = null;
-        this.screen = Screen.BRIEFING;
+        this.hoveredPart = null;
         this.dialog = null;
+        this.screen = Screen.CONTROL_PANEL;
         this.save.data.currentPuzzle = id;
         this.save.write();
         this.audio.playMusic(this.world.puzzle.musicId);
@@ -404,9 +736,9 @@ export class TemimApp {
         const puzzle = {
             id: null,
             version: 0x105,
-            title: 'Freeform machine',
+            title: '',
             objective: '',
-            bonus: null,
+            bonus: [0, 0],
             airPressure: 67,
             gravity: 272,
             musicId: 1001,
@@ -416,51 +748,108 @@ export class TemimApp {
             inventoryCount: 0,
         };
         this.world = new World(puzzle);
-        this.editor = new Editor(this.world);
+        this.score = new Score(0, [0, 0]);
+        this.editor = new Editor(this.world, {
+            camera: () => this.camera,
+            frameSize: (type, state) => {
+                const frame = this.resources.shape(type).frames[state];
+                return frame ? [frame.width, frame.height] : null;
+            },
+        });
         this.restoreMachine('freeform');
+        this.camera = { x: -8, y: -8 };
         this.inventoryPage = 0;
         this.pendingPart = null;
+        this.hoveredPart = null;
         this.dialog = null;
-        this.screen = Screen.MACHINE;
+        this.screen = Screen.CONTROL_PANEL;
     }
 
     beginSimulation() {
+        this.editor?.cancelConnection();
+        if (this.editor?.drag && !this.editor.endDrag()) return false;
         if (this.screen !== Screen.MACHINE || !this.world) return false;
         if (this.simulation) return true;
         try {
-            this.simulation = new Simulation(this.world);
+            this.simulation = new Simulation(this.world, {
+                audio: this.audio,
+                frameSize: (type, state) => {
+                    const frame = this.resources.shape(type).frames[state];
+                    return frame ? [frame.width, frame.height] : null;
+                },
+            });
             this.pendingPart = null;
             this.accumulator = 0;
             return true;
         } catch (error) {
-            if (!(error instanceof PendingMechanicError)) console.error(error);
-            this.showDialog('Simulation port in progress', error.message);
+            if (error instanceof UnsupportedPartError) console.warn(error.message);
+            else console.error(error);
             return false;
         }
     }
 
     toggleRun() {
-        if (this.playback !== Playback.STOPPED) {
-            this.stop();
-        } else if (this.beginSimulation()) this.playback = Playback.RUNNING;
+        if (this.playback !== Playback.STOPPED) this.stop();
+        else if (this.beginSimulation()) this.playback = Playback.RUNNING;
     }
 
     advanceSimulation() {
         try {
             this.simulation.update();
+            if (this.simulation.completed) this.finishPuzzle();
         } catch (error) {
             this.playback = Playback.PAUSED;
-            if (!(error instanceof PendingMechanicError)) console.error(error);
-            this.showDialog('Simulation port in progress', error.message);
+            if (error instanceof UnsupportedPartError) console.warn(error.message);
+            else console.error(error);
         }
     }
 
+    // 10a0:0835 shows the original completion summary, then offers replay/advance.
+    finishPuzzle() {
+        this.playback = Playback.STOPPED;
+        this.accumulator = 0;
+        this.audio.stopEffects();
+        if (this.victory?.replay) {
+            this.victory = { replay: false, summary: false };
+            this.showVictoryChoices();
+            return;
+        }
+        const bonus = this.score.designBonus + this.score.runBonus;
+        const total = this.score.award();
+        const id = this.world.puzzle.id;
+        this.save.complete(id, total);
+        this.audio.playEffect(19);
+        this.victory = {
+            replay: false,
+            summary: true,
+            bonus,
+            password: id < 160 ? encodePassword(this.resources.passwords[id - 1], total) : '',
+        };
+    }
+
+    showVictoryChoices() {
+        this.victory.summary = false;
+        const last = this.world.puzzle.id === 160;
+        this.dialog = {
+            title: last ? TEXT.solvedAllTitle : TEXT.replayTitle,
+            text: last ? TEXT.solvedAllMessage : TEXT.advanceQuestion,
+            buttons: [
+                { label: TEXT.replay, action: 'replay' },
+                { label: TEXT.advance, action: 'advance' },
+            ],
+        };
+    }
+
     stop() {
+        this.editor?.cancelConnection();
+        this.editor?.endResize(true);
+        if (this.editor?.drag) this.editor.undo();
         this.simulation?.stop();
         this.simulation = null;
         this.playback = Playback.STOPPED;
         this.accumulator = 0;
         this.audio.stopEffects();
+        this.victory = null;
     }
 
     showDialog(title, text) {
@@ -473,8 +862,9 @@ export class TemimApp {
     }
 
     persistMachine() {
+        if (this.editor?.connection || this.editor?.drag || this.editor?.resizing) return;
         if (this.world && this.playback === Playback.STOPPED) {
-            this.save.saveMachine(this.machineKey(), this.world.snapshot());
+            this.save.saveMachine(this.machineKey(), this.world.snapshot(), this.world.puzzle);
         }
     }
 
@@ -482,19 +872,47 @@ export class TemimApp {
         const saved = this.save.data.machines[key];
         if (!Array.isArray(saved)) return;
         try {
-            const puzzle = this.world.puzzle;
-            const verified = decodePuzzle(encodeMachine(puzzle, saved), { freeform: true });
-            if (verified.parts.length === saved.length) this.world.restore(saved);
+            const settings = this.world.puzzle.freeform
+                ? this.save.data.machineSettings[key]
+                : null;
+            const puzzle = { ...this.world.puzzle };
+            if (settings) {
+                if (
+                    Number.isInteger(settings.gravity) &&
+                    settings.gravity >= 0 &&
+                    settings.gravity <= 512
+                )
+                    puzzle.gravity = settings.gravity;
+                if (
+                    Number.isInteger(settings.airPressure) &&
+                    settings.airPressure >= 0 &&
+                    settings.airPressure <= 128
+                )
+                    puzzle.airPressure = settings.airPressure;
+                if (typeof settings.objective === 'string')
+                    puzzle.objective = settings.objective.slice(0, 399);
+                if (Number.isInteger(settings.musicId)) puzzle.musicId = settings.musicId;
+            }
+            const verified = decodePuzzle(encodeMachine(puzzle, saved), {
+                freeform: true,
+            });
+            if (verified.parts.length === saved.length) {
+                Object.assign(this.world.puzzle, puzzle);
+                this.world.restore(saved);
+            }
         } catch (error) {
             console.warn('Ignoring an invalid saved machine:', error);
         }
     }
 
     exportMachine() {
+        this.editor?.cancelConnection();
         if (!this.world) return;
-        const parts = this.simulation?.design ?? this.world.parts;
         try {
-            const bytes = encodeMachine(this.world.puzzle, parts);
+            const bytes = encodeMachine(
+                this.world.puzzle,
+                this.simulation?.design ?? this.world.parts,
+            );
             const url = URL.createObjectURL(
                 new Blob([bytes], { type: 'application/octet-stream' }),
             );
@@ -506,7 +924,6 @@ export class TemimApp {
             this.persistMachine();
         } catch (error) {
             console.error('Cannot export the machine:', error);
-            this.showDialog('Save machine', error.message);
         }
     }
 
@@ -521,18 +938,24 @@ export class TemimApp {
                 if (!file) return;
                 try {
                     const puzzle = decodePuzzle(await file.arrayBuffer(), { freeform: true });
-                    puzzle.title = file.name;
                     this.stop();
                     this.world = new World(puzzle);
-                    this.editor = new Editor(this.world);
+                    this.score = new Score(0, [0, 0]);
+                    this.editor = new Editor(this.world, {
+                        camera: () => this.camera,
+                        frameSize: (type, state) => {
+                            const frame = this.resources.shape(type).frames[state];
+                            return frame ? [frame.width, frame.height] : null;
+                        },
+                    });
+                    this.camera = { x: -8, y: -8 };
                     this.inventoryPage = 0;
                     this.pendingPart = null;
                     this.dialog = null;
-                    this.screen = Screen.MACHINE;
+                    this.screen = Screen.CONTROL_PANEL;
                     this.persistMachine();
                 } catch (error) {
                     console.error('Could not import the machine:', error);
-                    this.showDialog('Load machine', error.message);
                 }
             },
             { once: true },
@@ -541,7 +964,6 @@ export class TemimApp {
     }
 
     inventory() {
-        if (this.world?.puzzle.freeform) return PART_NAMES.map((name, type) => ({ name, type }));
         const byType = new Map();
         for (const part of this.world?.inventory ?? []) {
             if (!byType.has(part.type)) byType.set(part.type, { ...part, count: 0 });
@@ -552,8 +974,89 @@ export class TemimApp {
         );
     }
 
+    openDemonstration(index = 0) {
+        this.demonstration = new Demonstration(
+            this.resources,
+            {
+                audio: this.audio,
+                frameSize: (type, state) => {
+                    const frame = this.resources.shape(type).frames[state];
+                    return frame ? [frame.width, frame.height] : null;
+                },
+            },
+            index,
+        );
+        this.screen = index ? Screen.CREDITS : Screen.TITLE;
+        this.sceneWorld = this.demonstration.world;
+        this.sceneAccumulator = 0;
+    }
+
     frame(timestamp) {
-        if (this.lastFrame !== null && this.playback === Playback.RUNNING && !this.dialog) {
+        if (
+            this.screen === Screen.STARTUP &&
+            this.lastFrame !== null &&
+            !this.suspended &&
+            !document.hidden
+        ) {
+            this.sceneAccumulator += Math.min(250, timestamp - this.lastFrame);
+            const interval = 1000 / this.options.updatesPerSecond;
+            while (this.sceneAccumulator >= interval) {
+                this.sceneAccumulator -= interval;
+                if (this.publisherIntro.update(interval)) {
+                    this.openDemonstration();
+                    break;
+                }
+            }
+        }
+        if (this.volumeHold && this.lastFrame !== null && !this.suspended) {
+            this.volumeAccumulator += Math.min(250, timestamp - this.lastFrame);
+            const interval = 8000 / this.options.updatesPerSecond;
+            while (this.volumeAccumulator >= interval) {
+                if (this.ui.hit(this.pointer.x, this.pointer.y)?.action === this.volumeHold)
+                    this.command(this.volumeHold);
+                this.volumeAccumulator -= interval;
+            }
+        }
+        if (
+            this.lastFrame !== null &&
+            this.demonstration &&
+            [Screen.TITLE, Screen.CREDITS].includes(this.screen) &&
+            !this.dialog &&
+            !this.suspended &&
+            !document.hidden
+        ) {
+            this.sceneAccumulator += Math.min(250, timestamp - this.lastFrame);
+            const interval = 1000 / this.options.updatesPerSecond;
+            while (this.sceneAccumulator >= interval) {
+                this.demonstration.update();
+                this.sceneWorld = this.demonstration.world;
+                this.screen = this.demonstration.index ? Screen.CREDITS : Screen.TITLE;
+                this.sceneAccumulator -= interval;
+            }
+        }
+        if (
+            this.lastFrame !== null &&
+            this.screen === Screen.MACHINE &&
+            !this.dialog &&
+            !this.suspended &&
+            !document.hidden &&
+            !this.victory &&
+            this.playback === Playback.STOPPED
+        ) {
+            this.bonusAccumulator += Math.min(250, timestamp - this.lastFrame);
+            const interval = 1000 / this.options.updatesPerSecond;
+            while (this.bonusAccumulator >= interval) {
+                // Only the design loop calls 10a0:062b in this Windows build.
+                this.score?.update(false);
+                this.bonusAccumulator -= interval;
+            }
+        }
+        if (
+            this.lastFrame !== null &&
+            this.playback === Playback.RUNNING &&
+            !this.dialog &&
+            !this.suspended
+        ) {
             this.accumulator += Math.min(250, timestamp - this.lastFrame);
             const interval = 1000 / this.options.updatesPerSecond;
             while (this.accumulator >= interval && this.playback === Playback.RUNNING) {
@@ -568,161 +1071,127 @@ export class TemimApp {
 
     draw() {
         this.ui.begin();
-        const context = this.context;
-        context.fillStyle = '#00a3a3';
-        context.fillRect(0, 0, this.canvas.width, this.canvas.height);
-        if (this.screen === Screen.LOADING) {
-            this.ui.text('Loading original resources...', 320, 200, { align: 'center' });
-            return;
+        this.context.fillStyle = ORIGINAL_INTERFACE.palette[3];
+        this.context.fillRect(0, 0, this.options.width, this.options.height);
+        if (this.screen === Screen.LOADING || this.screen === Screen.FAILED) return;
+        if (this.screen === Screen.STARTUP) {
+            this.context.fillStyle = '#000000';
+            this.context.fillRect(0, 0, this.options.width, this.options.height);
+            const logo = this.resources.shape(120).frames[0];
+            this.sprites.frame(120, 0, 320 - (logo.width >> 1), 150);
+            for (const [x, y, frame] of this.publisherIntro.frame)
+                this.sprites.frame(110, frame, x, 375 + y);
+        } else if (this.screen === Screen.TITLE || this.screen === Screen.CREDITS) {
+            this.sprites.world(this.sceneWorld, {
+                clip: { left: 0, top: 0, right: 640, bottom: 400 },
+                offsetX: this.demonstration.definition.camera.x,
+                offsetY: this.demonstration.definition.camera.y,
+            });
+        } else if (this.world) {
+            this.ui.gameFrame(this);
+            if (this.screen === Screen.MACHINE) this.drawMachine();
+            else if (this.screen === Screen.CONTROL_PANEL) this.ui.controlPanel(this);
+            else if (this.screen === Screen.PUZZLES) this.ui.puzzleSelection(this);
+            else if (this.screen === Screen.CATALOG) this.ui.catalog(this);
         }
-        if (this.screen === Screen.TITLE || this.screen === Screen.CREDITS) {
-            this.sprites.world(this.sceneWorld);
-            if (this.screen === Screen.TITLE) {
-                this.ui.button('Play', 200, 364, 74, 25, 'continue');
-                this.ui.button('Puzzles', 283, 364, 74, 25, 'puzzles');
-                this.ui.button('Freeform', 366, 364, 74, 25, 'freeform');
-            } else this.ui.button('Back', 8, 366, 64, 25, 'title');
-        } else if (this.screen === Screen.PUZZLES) this.drawPuzzles();
-        else if (this.world) {
-            this.drawMachine();
-            if (this.screen === Screen.BRIEFING) {
-                this.ui.regions.length = 0;
-                this.ui.dialog(this.world.puzzle.title, this.world.puzzle.objective, [
-                    { label: 'Start', action: 'edit' },
-                    { label: 'Puzzles', action: 'puzzles' },
-                ]);
-            }
+        if (this.victory?.summary) {
+            this.ui.regions.length = 0;
+            this.ui.completion(this);
         }
         if (this.dialog) {
             this.ui.regions.length = 0;
-            this.ui.dialog(this.dialog.title, this.dialog.text);
+            this.ui.dialog(this.dialog.title, this.dialog.text, this.dialog.buttons);
         }
-        this.canvas.style.cursor = this.editor?.drag
-            ? 'grabbing'
-            : this.ui.hit(this.pointer.x, this.pointer.y) || this.pendingPart
-              ? 'pointer'
-              : 'default';
-    }
-
-    drawPuzzles() {
-        this.ui.text('The Even More Incredible Machine', 320, 25, {
-            align: 'center',
-            font: 'bold 18px Arial, sans-serif',
-        });
-        this.ui.text('Choose a puzzle', 320, 47, { align: 'center' });
-        const puzzles = this.resources.puzzles.slice(this.page * 20, this.page * 20 + 20);
-        for (const [index, puzzle] of puzzles.entries()) {
-            const column = index >= 10 ? 1 : 0;
-            const x = 14 + column * 312;
-            const y = 60 + (index % 10) * 28;
-            const done = this.save.data.completed.includes(puzzle.id) ? '* ' : '';
-            const title = `${done}${puzzle.id}. ${puzzle.title.replace(/^TUTORIAL:\s*/, '')}`;
-            this.ui.button(
-                title.length > 39 ? `${title.slice(0, 36)}...` : title,
-                x,
-                y,
-                300,
-                24,
-                `puzzle:${puzzle.id}`,
-            );
-        }
-        this.ui.button('Back', 14, 363, 74, 25, 'title');
-        this.ui.button('Previous', 200, 363, 85, 25, 'previous', { disabled: this.page === 0 });
-        this.ui.text(`${this.page + 1} / 8`, 320, 380, { align: 'center' });
-        this.ui.button('Next', 354, 363, 85, 25, 'next', { disabled: this.page === 7 });
-        this.ui.text(`Levels completed: ${this.save.data.completed.length}/160`, 620, 350, {
-            align: 'right',
-        });
+        this.canvas.style.cursor = this.ui.cursor(this.pointer) ? 'none' : 'default';
     }
 
     drawMachine() {
-        const context = this.context;
-        context.strokeStyle = '#006363';
-        context.strokeRect(7.5, 7.5, 560, 352);
-        this.sprites.world(this.world, { clip: PLAYFIELD });
-        if (this.editor.selection !== null && this.playback === Playback.STOPPED) {
-            const part = this.world.part(this.editor.selection);
-            if (part && part.group !== 'inventory') {
-                const bounds = this.sprites.bounds(part);
-                context.setLineDash([3, 3]);
-                context.strokeStyle = '#fff';
-                context.strokeRect(
-                    bounds.x - 1.5,
-                    bounds.y - 1.5,
-                    bounds.width + 3,
-                    bounds.height + 3,
-                );
-                context.setLineDash([]);
-            }
-        }
-        this.drawInventory();
-        this.ui.panel(0, 365, 640, 35, '#00a3a3');
-        this.ui.spriteButton(
-            this.playback === Playback.STOPPED ? 16 : 18,
-            12,
-            370,
-            'run',
-            this.playback === Playback.STOPPED ? 'Run' : 'Stop',
-        );
-        this.ui.button('Pause', 44, 370, 48, 23, 'pause');
-        this.ui.button('Step', 98, 370, 42, 23, 'step');
-        this.ui.button('Reset', 146, 370, 48, 23, 'reset');
-        this.ui.button('Flip', 200, 370, 38, 23, 'flip');
-        this.ui.button('Bin', 244, 370, 36, 23, 'remove');
-        this.ui.button('Undo', 286, 370, 45, 23, 'undo');
-        this.ui.button('Goal', 337, 370, 42, 23, 'objective');
-        this.ui.button('Puzzles', 385, 370, 57, 23, 'puzzles');
-        this.ui.text(
-            this.playback === Playback.STOPPED
-                ? 'Design mode'
-                : `${this.playback} · Tick ${this.world.ticks}`,
-            452,
-            386,
-        );
-        if (this.pendingPart && this.pointer.inside) {
-            const type = this.pendingPart.type ?? this.world.part(this.pendingPart.id)?.type;
-            if (type !== undefined) {
-                const frame = this.resources.shape(90).frames[type];
-                context.globalAlpha = 0.6;
-                this.sprites.frame(
-                    90,
-                    type,
-                    this.pointer.x - frame.width / 2,
-                    this.pointer.y - frame.height / 2,
-                );
-                context.globalAlpha = 1;
-            }
-        }
-    }
-
-    drawInventory() {
-        const inventory = this.inventory();
-        const pageCount = Math.max(1, Math.ceil(inventory.length / 6));
-        this.inventoryPage = Math.max(0, Math.min(this.inventoryPage, pageCount - 1));
-        this.ui.spriteButton(37, 594, 7, 'inventory-up', 'Previous parts');
-        for (const [index, item] of inventory
-            .slice(this.inventoryPage * 6, this.inventoryPage * 6 + 6)
-            .entries()) {
-            const y = 31 + index * 48;
-            const frame = this.resources.shape(90).frames[item.type];
-            if (!frame) continue;
-            const scale = Math.min(1, 58 / frame.width, 36 / frame.height);
-            this.sprites.frame(90, item.type, 572 + (60 - frame.width * scale) / 2, y, { scale });
-            if (item.count) this.ui.text(String(item.count), 631, y + 39, { align: 'right' });
-            this.ui.regions.push({
-                x: 570,
-                y,
-                width: 66,
-                height: 45,
-                action: this.world.puzzle.freeform ? `create:${item.type}` : `part:${item.id}`,
-                label: PART_NAMES[item.type],
+        const connection = this.editor.connection;
+        if (connection)
+            connection.preview({
+                x: this.pointer.x + this.camera.x,
+                y: this.pointer.y + this.camera.y,
             });
+        this.sprites.world(this.world, {
+            clip: PLAYFIELD,
+            offsetX: this.camera.x,
+            offsetY: this.camera.y,
+        });
+        if (connection?.last && this.pointer.inside) {
+            const slot = connection.last.type === PartType.PULLEY ? 1 : connection.firstSlot;
+            const point =
+                connection.kind === PartType.BELT
+                    ? connection.last.beltPosition
+                    : connection.last.ropes[slot].position;
+            this.context.fillStyle = '#000000';
+            this.context.save();
+            this.context.beginPath();
+            this.context.rect(8, 8, 560, 352);
+            this.context.clip();
+            this.sprites.pixelLine(
+                connection.last.x + point[0] - this.camera.x,
+                connection.last.y + point[1] - this.camera.y,
+                Math.round(this.pointer.x),
+                Math.round(this.pointer.y),
+            );
+            this.context.restore();
         }
-        this.ui.spriteButton(39, 594, 330, 'inventory-down', 'More parts');
-        this.ui.text(`${this.inventoryPage + 1}/${pageCount}`, 602, 359, { align: 'center' });
-        const hit = this.ui.hit(this.pointer.x, this.pointer.y);
-        if (hit?.label) this.canvas.title = hit.label;
-        else this.canvas.removeAttribute('title');
+        const part = this.editor.drag
+            ? this.world.part(this.editor.drag.id)
+            : this.sprites.hit(
+                  this.world,
+                  this.pointer.x + this.camera.x,
+                  this.pointer.y + this.camera.y,
+                  { connections: !this.editor.connection },
+              );
+        if (!this.pointer.inside && !this.editor.drag) this.hoveredPart = null;
+        if (part && this.editor.canInspect(part)) this.hoveredPart = part.id;
+        const hovered = this.world.part(this.hoveredPart);
+        if (hovered && this.pointer.inside && !this.editor.drag) {
+            const box = this.sprites.selectionBounds(this.world, hovered);
+            const x = this.pointer.x + this.camera.x;
+            const y = this.pointer.y + this.camera.y;
+            if (
+                x < box.x - 12 ||
+                x > box.x + box.width + 28 ||
+                y < box.y - 11 ||
+                y > box.y + box.height + 24
+            )
+                this.hoveredPart = null;
+        }
+        const selected = this.editor.drag ? part : this.world.part(this.hoveredPart);
+        if (selected && this.playback === Playback.STOPPED && !this.pendingPart) {
+            this.editor.selection = selected.id;
+            this.ui.handles(this, selected);
+        }
+        if (this.pendingPart && this.pointer.inside) {
+            const source = this.pendingPart.freeform
+                ? createPart(this.pendingPart.type, -1, 0, 0)
+                : this.world.part(this.pendingPart.id);
+            if (source) {
+                const ghost = {
+                    ...source,
+                    x: this.pointer.x + this.camera.x,
+                    y: this.pointer.y + this.camera.y,
+                    group: 'placed',
+                };
+                this.editor.constrain(ghost);
+                const commands = [];
+                this.sprites.commands(ghost, 0, commands);
+                this.ui.clip(8, 8, 559, 351, () => {
+                    for (const command of commands) {
+                        if (!command.kind)
+                            this.sprites.frame(
+                                command.type,
+                                command.frame,
+                                command.x - this.camera.x,
+                                command.y - this.camera.y,
+                                command,
+                            );
+                    }
+                });
+            }
+        }
     }
 
     dispose() {

@@ -89,6 +89,20 @@ def extract(image):
     return result
 
 
+def write_math_tables(image, destination):
+    arctangent = struct.unpack('<512H', segment(image, 29))
+    cosine = struct.unpack_from('<2049h', segment(image, 26), 0x1943)
+    assert arctangent[0] == 0 and arctangent[-1] == 511
+    assert cosine[0] == 16384 and cosine[1024] == 0 and cosine[-1] == -16384
+    lines = ['// Original TEMIM 1.02 lookup data, not executable instructions.']
+    for name, values in [('ARCTANGENT', arctangent), ('COSINE', cosine)]:
+        lines.append('export const ' + name + ' = Object.freeze([')
+        for start in range(0, len(values), 12):
+            lines.append('    ' + ', '.join(map(str, values[start:start + 12])) + ',')
+        lines.append(']);')
+    destination.write_text('\n'.join(lines) + '\n')
+
+
 def main():
     # Reuse the separately verified patch reader. This script is an analysis/build tool only.
     analysis = runpy.run_path(str(ROOT / 'disasm/analyze.py'))
@@ -104,7 +118,8 @@ def main():
         f'// Executable SHA-256: {digest}\n'
         'export const PART_TABLES = ' + json.dumps(tables, indent=4) + ';\n'
     )
-    print(f'Extracted {len(tables)} original part definitions')
+    write_math_tables(image, ROOT / 'src/data/math-tables.mjs')
+    print(f'Extracted {len(tables)} original part definitions and integer trigonometry tables')
 
 
 if __name__ == '__main__':

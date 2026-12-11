@@ -1,55 +1,101 @@
-# Native port status
+# Native port: implementation and validation
 
-Reference executable: the supplied Windows 1.02 patch. Runtime code lives in `src/` and uses
-semantic objects for puzzles, parts, connections, editing and motion. It does not execute x86,
-emulate Windows, or implement a register/segmented-memory context.
+Primary reference: the supplied Windows 1.02 patch, SHA-256
+`891c57fc6242a155b865def9c17a2b6d8940ca443d67ae993bd64b66b8cabbb3`. The browser runs native ES
+modules and semantic game objects. Original addresses identify sources; they are never runtime
+instruction addresses or dispatch keys. Windows and x86 are not emulated.
 
 ## Implemented
 
-- Direct PRS parsing, including record bounds, names, types and IDs.
-- Original indexed Windows BMP decoding, row alignment, bottom-up storage and palette-index-5
-  transparency. Pak frame widths/heights use their original mixed byte order.
-- All 74 VGA atlases, including compound sprites, their original offsets and layer numbers.
-- Native readers for all 160 numbered puzzles, title/credits scenes and eight supplied machines.
-  Readers consume each complete resource and validate connection indexes.
-- Title and credits artwork, puzzle selection and objective text; machine layout and bin display.
-- Placement, drag, flips, resizing, undo/redo and freeform editing. Existing rope and belt
-  connections are read and displayed; rendering through pulleys and belt tangency need more work.
-- Freeform `.TIM` import/export, using the original 1.05 record format. Export reindexes links.
-- localStorage persistence at `js-temim:save:v1`; designs are separate from completed-level IDs.
-- Density-dependent acceleration and terminal velocities from `1090:0000`, velocity/force
-  integration from `1090:01b0` and fixed-point positions from `1090:0240`.
+- Original PRS archives, all 74 VGA atlases, indexed transparency and compound sprite layers.
+- All 160 puzzles, both demonstration machines and eight supplied freeform machines.
+- Native callbacks for all 66 part types: motion, contacts, animals, motors, belts, gears, ropes,
+  pulleys, electricity, light, fire, explosions, buckets, projectiles and Mel.
+- Original integer direction tables, nine-bit fixed-point positions, collision polygons, sweeps,
+  response ordering, mass ordering and creation of temporary parts. Moving objects retain their list
+  order; runtime insertions join the original mass/design-position order.
+- The 160 individual victory predicates, including per-puzzle counters and remembered events.
+- Rewards, score passwords, unlocking, replay and the final transition to freeform mode.
+- Dynamix's opening animation and alternating title/credit machines.
 
-## Required before this is a complete, faithful game port
+- Original client-area interface, control-panel graphics, pressed buttons, volume repeat, selector,
+  inventory, catalog, digit-strip transitions and AND/XOR cursors. Window chrome is omitted.
+- Placement checks, screen-relative mechanism grids, movable-part pixel positioning, flips, resize
+  handles, undo/redo, and freeform locking. Connection tools can route through pulleys and reconnect
+  existing ends. Loading a TIM reconstructs shared ownership from its indexed records.
+- Original PCM effects and MIDI events. Effects retain their samples, sample rates, logical-ID
+  mapping and single-channel interruption. MIDI is synthesized in JavaScript with SpessaSynth and
+  the GeneralUser GS SoundFont, using an audio-thread sample clock.
+- Original `TIMHELP.HLP` topics, formatting, links and inline bitmaps in a separate HTML help
+  viewer.
+- `.TIM` import/export and localStorage at `js-temim:save:v1`. Progress, score, designs, freeform
+  environment/description settings and preferences are stored separately. Older machine arrays
+  remain readable.
 
-- Collision detection and response (`1050:*`, `1090:033f`, `1090:0644`, `1090:0809`), including
-  border normals, integer trigonometry, rolling, ropes and moving-part contact ordering.
-- Machine-part callbacks and interactions: motors, conveyor drives, animals, explosions,
-  electricity, light, pipes, ropes, belts, gears and every edition-specific part.
-- Original puzzle-completion callbacks, rewards, progression/unlocking and password workflow.
-- Full connection editing, placement validation and original editing restrictions.
-- Startup demonstrations, original title/credits animation and replay/end-of-puzzle flow.
-- Windows dialogs, control-panel controls and exact original toolbar layout. Current controls are an
-  adaptation; browser font rendering does not reproduce Windows GDI text exactly.
-- Sound and MIDI backends. `audio.mjs` currently contains explicit empty stubs.
-- Runtime comparison of timing and visual output against the original Windows executable.
+## Evidence and limits
 
-The simulation currently supports free flight for ball types and refuses unported part behaviors. It
-stops before possible contact, rather than inventing a collision response. **No puzzle is marked
-complete by this unfinished simulation.** The configured 18.2 updates per second is provisional, not
-an established timing match.
+The tests cover all original resource records, all 160 goal registrations, representative
+interaction chains, editor transactions, passwords, scores and storage. Every supplied puzzle,
+demonstration and freeform machine runs for up to 500 updates with valid animation frames, then
+restores its design. The secondary C collision oracle covers 3,000 randomized polygon sweeps; it is
+test-only.
 
-## Development
+The Chrome check renders all 160 puzzles and exercises the interface. It solves the first original
+puzzle using three motors and belts, checks replay/rewards/progression, renders PCM and MIDI through
+Web Audio, and follows original help links. It also checks repeated song/screen changes, music
+timing during a UI-thread stall, the worker fallback, cancellation and original cursors without
+canvas readback. This establishes functional coverage, **not proof that every original solution has
+identical trajectories or timings**.
+
+Direct comparison with a running Win16 original has not been performed. In particular:
+
+- The nominal update interval is 55 ms, based on the original message-clock path. Machine-speed
+  effects and exact Win16/display-driver pacing still need an original-runtime baseline.
+- Browser fallback for the requested GDI font can differ in metrics and rasterization. No Windows
+  system font is supplied with the game. GDI polygon/selection coverage also needs driver
+  comparison.
+- MIDI instrument timbres depend on the synthesizer; the port does not include an original Windows
+  MIDI device's instrument bank. Browser audio starts after a user gesture.
+- Automated rendering and smoke simulation do not establish that all 160 puzzles are solvable with
+  every solution accepted by the Windows version. Complex rope/teeter/contact chains need broader
+  differential fixtures before claiming complete behavioral equivalence.
+
+## Preserved quirks and explicit adaptations
+
+- The original manual-based copy-protection check is omitted.
+
+- Conveyor and gear negative velocity saturation quirks are retained.
+- `10a8:1e46` reads the preceding list item when applying its rope insertion exception.
+- `10a8:4645` copies history before victory dispatch. Goal predicates account for that ordering.
+- The Windows bonus routine `10a0:062b` is called by the design loop `1068:02f8`, not the simulation
+  loop `1098:0000`. The port follows that call path rather than inventing a running bonus decay.
+- The long hum resource has an extra 64 KiB beyond its 16-bit PCM length. Playback follows the
+  original 16-bit sample count.
+- The vacuum's lateral-force local can be read before assignment. The port initializes it to zero
+  per call and retains it between candidates. Undefined stack contents cannot be reproduced as a
+  semantic JavaScript rule.
+- Goal 101 can divide by zero after all relevant wall fragments disappear. The port returns false
+  for that undefined case. Two original levels contain empty inclines with state -1 and height -2;
+  their records are retained and empty collision geometry is ignored.
+- Original CPU-benchmark-based sound suppression is omitted: browser performance is not a Win16 CPU
+  benchmark. Triggered original effects play when sound is enabled.
+- Windows menus live in the floating HTML gear; file dialogs use browser file import/download. The
+  external WinHelp document is displayed in HTML. Gameplay artwork remains on Canvas 2D.
+
+## Reproduction
 
 ```sh
 npm test
-python3 scripts/extract-part-tables.py
+npm run test:browser
+npm run format:check
+npm run extract:tables
+npm run extract:interface
+npm run extract:behaviors
+npm run extract:goals
+npm run extract:audio
+npm run extract:startup
 ```
 
-The table extractor reads only original data from NE segments 30, 31 and 34. It uses the previously
-verified patch decompressor in `disasm/analyze.py`, checks the 1.02 executable hash and generates
-`src/data/part-tables.mjs`. The browser does not need `disasm/` or the executable to run.
-
-The original Windows archive includes UI frame descriptions that extend beyond their source BMP in
-two atlases. Their blits are clipped, as by GDI; the decoder preserves those frame dimensions. Keep
-these cases when strengthening resource validation.
+Extractors verify the patched executable hash and read data only. They never execute the Windows
+binary. `extract:behaviors` and `extract:goals` also group original pseudocode into provenance files
+under `disasm/`. Raw Ghidra exports are preserved. The browser does not need `disasm/` or an EXE.

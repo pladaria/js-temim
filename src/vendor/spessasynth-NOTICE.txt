@@ -1,0 +1,7 @@
+SpessaSynth core 4.4.16 by Spessasus (Apache-2.0).
+https://github.com/spessasus/spessasynth_core
+
+Bundled with esbuild by scripts/vendor-audio.mjs. Optional Vorbis decoding is
+excluded: this port uses PCM SF2 banks and synthesizes entirely in JavaScript.
+The bundled fflate 0.8.3 is by Arjun Barrett (MIT).
+See spessasynth-LICENSE.txt, fflate-LICENSE.txt and spessasynth.mjs.LEGAL.txt.

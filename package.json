@@ -9,12 +9,22 @@
         "extract:tables": "python3 scripts/extract-part-tables.py",
         "format": "prettier --write src scripts test docs README.md package.json .prettierrc.json",
         "format:check": "prettier --check src scripts test docs README.md package.json .prettierrc.json",
-        "test:browser": "node --experimental-websocket scripts/check-browser.mjs"
+        "test:browser": "node --experimental-websocket scripts/check-browser.mjs",
+        "extract:interface": "python3 scripts/extract-interface.py",
+        "extract:behaviors": "python3 scripts/extract-behaviors.py",
+        "extract:goals": "python3 scripts/extract-goals.py",
+        "extract:audio": "python3 scripts/extract-audio.py",
+        "extract:startup": "python3 scripts/extract-startup.py",
+        "vendor:audio": "node scripts/vendor-audio.mjs"
     },
     "engines": {
         "node": ">=20"
     },
     "devDependencies": {
+        "esbuild": "0.28.2",
         "prettier": "3.10.2"
+    },
+    "dependencies": {
+        "spessasynth_core": "4.4.16"
     }
 }

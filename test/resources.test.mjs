@@ -1,3 +1,4 @@
+import { partDefinition } from '../src/game/parts.mjs';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import test from 'node:test';
@@ -111,7 +112,7 @@ test('all original layouts have native sprite commands and roundtrip through TIM
     }
 });
 
-test('all eight supplied machines retain their connections when imported and exported', async () => {
+test('all eight supplied machines preserve connections on import and export', async () => {
     const names = (await readdir(new URL('../win31/', import.meta.url))).filter((name) =>
         name.endsWith('.TIM'),
     );
@@ -132,4 +133,99 @@ test('malformed part references and extra puzzle data are rejected', () => {
     const firstPartOffset = 17 + puzzle.objective.length;
     new DataView(bytes.buffer).setUint16(firstPartOffset + 40, 900, true);
     assert.throws(() => decodePuzzle(bytes, { freeform: true }), /Invalid part reference/);
+});
+
+test('all puzzles and demonstration scenes simulate with valid animation frames', async () => {
+    const { Simulation } = await import('../src/game/simulation.mjs');
+    const inputs = [...resources.puzzles, resources.scene(200), resources.scene(201)];
+    for (const name of (await readdir(new URL('../win31/', import.meta.url))).filter((name) =>
+        name.endsWith('.TIM'),
+    ))
+        inputs.push(await resources.machine(name));
+    for (const puzzle of inputs) {
+        const world = new World(puzzle);
+        const design = world.snapshot();
+        const simulation = new Simulation(world, {
+            frameSize(type, state) {
+                const frame = resources.shape(type).frames[state];
+                return frame ? [frame.width, frame.height] : null;
+            },
+        });
+        for (let tick = 0; tick < 500; tick++) {
+            simulation.update();
+            for (const body of simulation.targets) {
+                if (
+                    body.part.appearance & 0x2000 ||
+                    [8, 10, 49].includes(body.part.type) ||
+                    body.part.width <= 0 ||
+                    body.part.height <= 0
+                )
+                    continue;
+                const definition = partDefinition(body.part.type);
+                assert.ok(
+                    definition.layers?.[body.part.state] ||
+                        resources.shape(body.part.type).frames[body.part.state],
+                    `Puzzle ${puzzle.id}: ${body.part.type}:${body.part.state}, tick ${tick}`,
+                );
+            }
+        }
+        simulation.stop();
+        assert.deepEqual(simulation.world.parts, design);
+    }
+});
+
+test('loading original machines binds endpoint ownership before simulation or editing', () => {
+    for (const puzzle of [...resources.puzzles, resources.scene(200), resources.scene(201)]) {
+        const world = new World(puzzle);
+        for (const owner of world.visibleParts) {
+            if (owner.type === 8 && owner.belt?.every((id) => world.part(id)))
+                for (const id of owner.belt) assert.deepEqual(world.part(id).belt, owner.belt);
+            if (owner.type !== 10) continue;
+            const connection = owner.ropes[0].connection;
+            if (!connection?.parts.every((id) => world.part(id))) continue;
+            for (let index = 0; index < 2; index++) {
+                const end = world.part(connection.parts[index]);
+                assert.equal(end.ropes[connection.slots[index]].connection, connection);
+            }
+        }
+    }
+});
+
+test('the original title and credit machines alternate after their exact step counts', async () => {
+    const { Demonstration } = await import('../src/game/scenes.mjs');
+    const demo = new Demonstration(resources, {
+        frameSize(type, state) {
+            const frame = resources.shape(type).frames[state];
+            return frame ? [frame.width, frame.height] : null;
+        },
+    });
+    const first = demo.world;
+    for (let tick = 0; tick < 272; tick++) assert.equal(demo.update(), false);
+    assert.equal(demo.world, first);
+    assert.equal(demo.update(), true);
+    assert.equal(demo.world.puzzle.id, 201);
+    assert.deepEqual(demo.definition.camera, { x: -16, y: 0 });
+    for (let tick = 0; tick < 338; tick++) assert.equal(demo.update(), false);
+    assert.equal(demo.update(), true);
+    assert.equal(demo.world.puzzle.id, 200);
+    assert.equal(demo.world.ticks, 0);
+});
+
+test('publisher animation retains original frame coordinates, cues and hold', async () => {
+    const { PublisherIntro } = await import('../src/game/scenes.mjs');
+    const effects = [];
+    const intro = new PublisherIntro({ stopMusic() {}, playEffect: (id) => effects.push(id) });
+    assert.deepEqual(intro.frame, [
+        [632, 14, 3],
+        [640, 40, 7],
+    ]);
+    for (let i = 0; i < 35; i++) assert.equal(intro.update(), false);
+    assert.deepEqual(intro.frame, [
+        [415, 10, 6],
+        [460, 40, 7],
+    ]);
+    assert.equal(effects.at(-1), 19);
+    assert.equal(effects.filter((id) => id === 20).length, 6);
+    assert.equal(intro.update(1554), false);
+    assert.equal(intro.update(1), true);
 });

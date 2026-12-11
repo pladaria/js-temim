@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { checkGraphics } from '../test/browser-graphics.mjs';
+import { checkAudio } from '../test/browser-audio.mjs';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
@@ -89,79 +91,250 @@ try {
         const deadline = Date.now() + 15000;
         const timer = setInterval(() => {
             if (globalThis.temim) { clearInterval(timer); resolve(true); }
-            else if (Date.now() > deadline) { clearInterval(timer); reject('App startup timed out'); }
+            else if (Date.now() > deadline) {
+                clearInterval(timer); reject('App startup timed out');
+            }
         }, 20);
     })`);
-    assert.equal(await evaluate('temim.screen'), 'title');
+    assert.equal(await evaluate('temim.screen'), 'startup');
     const screenshot = async (name) => {
         const url = await evaluate('document.querySelector("canvas").toDataURL("image/png")');
         const path = join(tmpdir(), `temim-${name}.png`);
         await writeFile(path, Buffer.from(url.split(',')[1], 'base64'));
         return path;
     };
+    const publisherImage = await screenshot('publisher');
+    await evaluate('temim.openDemonstration(); temim.draw()');
+    assert.equal(await evaluate('temim.screen'), 'title');
     const titleImage = await screenshot('title');
-    await evaluate('temim.command("puzzle:1"); temim.command("edit"); temim.draw()');
-    assert.equal(await evaluate('temim.screen'), 'machine');
-    const levelImage = await screenshot('puzzle-1');
-    const click = async (x, y) => {
+    const logicalCanvas = await evaluate('[temim.options.width, temim.options.height]');
+    const renderScale = await evaluate('temim.options.renderScale');
+    const backingCanvas = await evaluate('[temim.canvas.width, temim.canvas.height]');
+    assert.deepEqual(
+        backingCanvas,
+        logicalCanvas.map((size) => size * renderScale),
+    );
+    assert.equal(await evaluate('document.querySelector(".window, .titlebar, nav")'), null);
+    assert.equal(await evaluate('temim.ui.regions.length'), 0);
+    const click = async (x, y, button = 'left') => {
         const bounds = await evaluate(`(() => {
             const b = document.querySelector('canvas').getBoundingClientRect();
             return { x: b.left, y: b.top, width: b.width, height: b.height };
         })()`);
         const point = {
             x: bounds.x + (x * bounds.width) / 640,
-            y: bounds.y + (y * bounds.height) / 400,
+            y: bounds.y + (y * bounds.height) / 440,
         };
         await send('Input.dispatchMouseEvent', { type: 'mouseMoved', ...point });
-        await send('Input.dispatchMouseEvent', {
-            type: 'mousePressed',
-            ...point,
-            button: 'left',
-            clickCount: 1,
-        });
-        await send('Input.dispatchMouseEvent', {
-            type: 'mouseReleased',
-            ...point,
-            button: 'left',
-            clickCount: 1,
-        });
+        await evaluate('temim.draw()');
+        for (const type of ['mousePressed', 'mouseReleased']) {
+            await send('Input.dispatchMouseEvent', { type, ...point, button, clickCount: 1 });
+        }
+        await evaluate('temim.draw()');
     };
+    await click(320, 220);
+    assert.equal(await evaluate('temim.screen'), 'control-panel');
+    const panelImage = await screenshot('control-panel');
+    const graphics = await evaluate(`(${checkGraphics.toString()})(temim)`);
+    await click(400, 150);
+    assert.equal(await evaluate('temim.screen'), 'machine');
+    const levelImage = await screenshot('puzzle-1');
     await evaluate('temim.command("part:20")');
     await click(320, 224);
     assert.equal(await evaluate('temim.world.part(20).group'), 'placed');
     assert.deepEqual(
         await evaluate('[temim.world.part(20).x, temim.world.part(20).y]'),
-        [320, 224],
+        [312, 216],
     );
     await evaluate('temim.command("undo")');
     assert.equal(await evaluate('temim.world.part(20).group'), 'inventory');
+    await click(320, 220, 'right');
+    assert.equal(await evaluate('temim.screen'), 'control-panel');
+    await click(120, 148);
+    assert.equal(await evaluate('temim.screen'), 'puzzles');
+    assert.equal(
+        await evaluate(`temim.ui.regions.filter(r => r.action.startsWith('select:')).length`),
+        21,
+    );
+    const selectorImage = await screenshot('puzzle-selection');
+    await click(475, 280);
+    await click(120, 160);
+    assert.equal(await evaluate('temim.dialog.title'), 'NEED PASSWORD');
+    await evaluate(`temim.command('close'); temim.passwordText = temim.resources.passwords[28];
+        temim.command('accept-password'); temim.draw()`);
+    assert.equal(await evaluate('temim.selectionId'), 30);
+    await click(515, 315);
+    assert.equal(await evaluate('temim.world.puzzle.id'), 30);
+    assert.equal(await evaluate('temim.screen'), 'control-panel');
+    // The gear exposes the executable's menus without reproducing the Windows frame.
+    await evaluate(`document.querySelector('#settings').open = true;
+        new Promise(resolve => setTimeout(resolve, 30))`);
+    assert.deepEqual(
+        await evaluate(`[...document.querySelectorAll('.menu-heading')].map(e => e.textContent)`),
+        ['File', 'Sound', 'Speed', 'Help'],
+    );
+    assert.equal(
+        await evaluate(`getComputedStyle(document.querySelector('.settings-menu'))
+        .backgroundColor`),
+        'rgb(25, 25, 25)',
+    );
+    const menuCapture = await send('Page.captureScreenshot', { format: 'png' });
+    const menuImage = join(tmpdir(), 'temim-gear-menu.png');
+    await writeFile(menuImage, Buffer.from(menuCapture.data, 'base64'));
+    await evaluate(`document.querySelector('[data-command="sound"]').click()`);
+    assert.equal(await evaluate('temim.save.data.preferences.soundOn'), false);
+    await evaluate(`document.querySelector('[data-command="sound"]').click()`);
+    await evaluate(`document.querySelector('#settings').open = false;
+        new Promise(resolve => setTimeout(resolve, 30))`);
     const rendered = await evaluate(`(() => {
         let count = 0;
         for (let id = 1; id <= 160; id++) {
-            temim.openPuzzle(id); temim.command('edit'); temim.draw(); count++;
+            temim.openPuzzle(id); temim.draw();
+            temim.command('edit'); temim.draw(); count++;
         }
         temim.command('credits'); temim.draw();
         return count;
     })()`);
     assert.equal(rendered, 160);
-    await evaluate('temim.command("freeform"); temim.command("create:0")');
-    await click(80, 80);
-    await evaluate('temim.command("step"); temim.command("step"); temim.draw()');
+    const connectionImages = [];
+    for (const id of [3, 22, 60]) {
+        await evaluate(`temim.openPuzzle(${id}); temim.command('edit'); temim.draw()`);
+        connectionImages.push(await screenshot(`connections-${id}`));
+    }
+    const rasterProbe = await evaluate(`(async () => {
+        const { SpriteRenderer } = await import('/src/graphics/sprites.mjs');
+        const { World } = await import('/src/game/world.mjs');
+        const canvas = document.createElement('canvas');
+        canvas.width = canvas.height = 24;
+        const context = canvas.getContext('2d');
+        context.fillStyle = '#00a3a3';
+        context.fillRect(0, 0, 24, 24);
+        const renderer = new SpriteRenderer(context, temim.resources);
+        const world = new World(temim.resources.puzzle(3));
+        renderer.belt(world, world.part(6), {
+            offsetX: 290, offsetY: 50, projection: { x: 1, y: 1, scale: 512 },
+        });
+        const pixels = context.getImageData(0, 0, 24, 24).data;
+        const colors = new Set();
+        let black = 0;
+        for (let i = 0; i < pixels.length; i += 4) {
+            colors.add([...pixels.slice(i, i + 4)].join(','));
+            if (pixels[i] === 0 && pixels[i + 1] === 0 && pixels[i + 2] === 0) black++;
+        }
+        return { colors: [...colors].sort(), black };
+    })()`);
+    assert.deepEqual(rasterProbe, { colors: ['0,0,0,255', '0,163,163,255'], black: 38 });
+    await evaluate('temim.command("freeform"); temim.draw()');
+    assert.equal(await evaluate('temim.screen'), 'control-panel');
+    await click(600, 125);
+    assert.equal(await evaluate('temim.screen'), 'catalog');
+    const catalogImage = await screenshot('parts-catalog');
+    await click(96, 89);
+    assert.equal(await evaluate('temim.world.inventory.length'), 1);
+    await click(410, 305);
+    assert.equal(await evaluate('temim.screen'), 'machine');
+    await click(602, 125);
+    await click(88, 88);
+    assert.deepEqual(await evaluate('[temim.world.parts[0].x, temim.world.parts[0].y]'), [80, 80]);
+    // Hover handles must remain reachable after leaving the part's sprite.
+    await click(104, 104);
+    await evaluate('temim.draw()');
+    const handle = await evaluate('temim.ui.regions.find(r => r.action === "remove")');
+    assert.ok(handle);
+    await click(handle.x + 3, handle.y + 3);
+    assert.equal(await evaluate('temim.world.parts.length'), 0);
+    await evaluate('temim.command("undo"); temim.command("step"); temim.command("step")');
     assert.equal(await evaluate('temim.world.ticks'), 2);
     assert.equal(await evaluate('temim.world.parts[0].y'), 81);
     await evaluate('temim.command("stop"); temim.persistMachine()');
     assert.equal(await evaluate('temim.world.parts[0].y'), 80);
     assert.deepEqual(await evaluate('temim.save.data.completed'), []);
+    // Solve the original tutorial using three motors and their three belts. No goal flags
+    // or runtime coordinates are patched: completion must emerge from the machine's physics.
+    const completion = await evaluate(`(() => {
+        temim.openPuzzle(1); temim.command('edit');
+        for (const [id, x, y] of [[19, 8, 296], [18, 280, 184], [17, 168, 296]]) {
+            if (!temim.editor.place(id, x, y)) throw new Error('Tutorial motor placement failed');
+        }
+        for (const [id, first, last] of [[14, 19, 8], [15, 17, 9], [16, 18, 2]]) {
+            temim.editor.beginConnection(id);
+            for (const end of [first, last]) {
+                const part = temim.world.part(end);
+                if (!temim.editor.connection.attach(part, part.x))
+                    throw new Error('Tutorial belt failed');
+            }
+        }
+        temim.command('run');
+        for (let tick = 0; tick < 200 && !temim.victory; tick++) temim.advanceSimulation();
+        temim.draw();
+        return { won: !!temim.victory?.summary, ticks: temim.world.ticks,
+            completed: temim.save.data.completed, score: temim.save.data.score };
+    })()`);
+    assert.equal(completion.won, true);
+    assert.equal(completion.ticks, 69);
+    assert.deepEqual(completion.completed, [1]);
+    assert.ok(completion.score > 0);
+    const completionImage = await screenshot('completion');
+    await click(300, 180, 'right');
+    assert.equal(await evaluate('temim.victory.summary'), true);
+    await click(300, 180);
+    assert.equal(await evaluate('temim.dialog.buttons[0].action'), 'replay');
+    await evaluate(`temim.command('replay');
+        for (let tick = 0; tick < 200 && !temim.dialog; tick++) temim.advanceSimulation();
+        temim.draw()`);
+    assert.equal(await evaluate('temim.save.data.score'), completion.score);
+    assert.equal(await evaluate('temim.dialog.buttons[1].action'), 'advance');
+    await evaluate('temim.command("advance"); temim.draw()');
+    assert.equal(await evaluate('temim.world.puzzle.id'), 2);
+    const saved = await evaluate('JSON.parse(localStorage.getItem("js-temim:save:v1"))');
+    assert.deepEqual(saved.completed, [1]);
+    assert.ok(saved.highestUnlocked >= 2);
+    const audio = await evaluate(`(${checkAudio.toString()})(temim)`);
+    assert.ok(audio.effectRms > 0.001, JSON.stringify(audio));
+    assert.ok(audio.musicRms > 0.001, JSON.stringify(audio));
+    assert.ok(audio.fallbackRms > 0.001, JSON.stringify(audio));
+    await evaluate(`temim.command('help'); new Promise((resolve, reject) => {
+        const deadline = Date.now() + 5000;
+        const timer = setInterval(() => {
+            if (document.querySelector('.help-viewer')?.open) {
+                clearInterval(timer); resolve(true);
+            }
+            else if (Date.now() > deadline) { clearInterval(timer); reject('Help did not open'); }
+        }, 20);
+    })`);
+    assert.equal(await evaluate('document.querySelectorAll(".help-viewer article a").length'), 9);
+    await evaluate('document.querySelector(".help-viewer article a").click()');
+    assert.match(
+        await evaluate('document.querySelector(".help-viewer article").textContent'),
+        /takes you immediately/,
+    );
+    await evaluate('document.querySelector(".help-viewer").close()');
     assert.equal(exceptions.length, 0, JSON.stringify(exceptions));
     console.log(
         JSON.stringify(
             {
-                canvas: [640, 400],
+                logicalCanvas,
+                backingCanvas,
+                graphics,
                 puzzlesRendered: rendered,
-                input: 'place and undo',
-                simulation: 'fixed-point free flight and reset',
+                input: 'original panels, selector, bin, hover handles and gear menu',
+                simulation:
+                    'original tutorial solved in 69 ticks; replay, rewards and saved progression',
+                audio,
+                help: 'original topics, links and images',
+                rasterization: 'integer GDI line coverage; crisp sprites and grayscale text',
                 runtimeExceptions: exceptions.length,
-                screenshots: [titleImage, levelImage],
+                screenshots: [
+                    publisherImage,
+                    titleImage,
+                    panelImage,
+                    levelImage,
+                    selectorImage,
+                    catalogImage,
+                    menuImage,
+                    ...connectionImages,
+                    completionImage,
+                ],
             },
             null,
             4,

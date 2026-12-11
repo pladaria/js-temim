@@ -22,7 +22,7 @@ export function atmosphere(gravity, pressure, type) {
 }
 
 // 1090:01b0, 1090:012d and 1090:0240. Positions have nine fractional bits.
-export function integrateMotion(body, environment) {
+export function accelerate(body, environment) {
     body.velocityY = signedWord(body.velocityY + environment.acceleration);
     body.velocityX = Math.max(
         -environment.terminalVelocity,
@@ -33,10 +33,27 @@ export function integrateMotion(body, environment) {
         Math.min(environment.terminalVelocity, body.velocityY),
     );
     body.force = (Math.abs(body.velocityX) + Math.abs(body.velocityY)) * body.mass;
+}
+
+export function advanceMotion(body, environment) {
     body.positionX = (body.positionX + body.velocityX) | 0;
     body.positionY = (body.positionY + body.velocityY) | 0;
-    body.x = Math.max(-1000, Math.min(6000, body.positionX >> 9));
-    body.y = Math.max(-1000, Math.min(6000, body.positionY >> 9));
-    if (body.x === -1000 || body.x === 6000) body.positionX = body.x * POSITION_SCALE;
-    if (body.y === -1000 || body.y === 6000) body.positionY = body.y * POSITION_SCALE;
+    if (body.rolling) {
+        body.positionY += environment.acceleration <= 0 ? -2 * POSITION_SCALE : 2 * POSITION_SCALE;
+    }
+    body.x = signedWord(body.positionX >> 9);
+    body.y = signedWord(body.positionY >> 9);
+    if (body.x < -1000 || body.x > 6000) {
+        body.x = Math.max(-1000, Math.min(6000, body.x));
+        body.positionX = body.x * POSITION_SCALE;
+    }
+    if (body.y < -1000 || body.y > 6000) {
+        body.y = Math.max(-1000, Math.min(6000, body.y));
+        body.positionY = body.y * POSITION_SCALE;
+    }
+}
+
+export function integrateMotion(body, environment) {
+    accelerate(body, environment);
+    advanceMotion(body, environment);
 }

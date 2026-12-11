@@ -1,34 +1,69 @@
 # The Even More Incredible Machine
 
-A native JavaScript port of the Windows 1.02 edition, using ES modules and Canvas 2D with the
-original 256-color graphics and puzzles.
+A native JavaScript port of the Windows 1.02 edition, using ES modules, Canvas 2D and the original
+256-color graphics and puzzles.
 
-The port is in progress. Original scenes, all 160 puzzle layouts, machine editing and local saves
-are available. Collision response, part behaviors, puzzle completion, audio and opening animation
-are still incomplete. See [port status](docs/port-status.md).
+Includes the 160 puzzles, native part mechanics, original interface and animations, MIDI music, PCM
+effects, freeform editing and local saves. See
+[validation and fidelity limits](docs/port-status.md).
+
+## Improvements / Changes over the original Windows edition
+
+- High-resolution Canvas text
+- Enhanced MIDI playback with SpessaSynth and the GeneralUser GS instrument bank.
+- Automatic local saves for progress, designs and preferences.
+- Manual-based copy-protection check removed.
 
 ## Run
 
 Keep the original files in `win31/`, then run:
 
 ```sh
+npm install
 npm start
 ```
 
-Open <http://localhost:8000/>. Node.js 20 or later is required; no build step is needed.
+Open <http://localhost:8000/>. Requires Node.js 20 or later; no build step is needed.
 
 ## Controls
 
-- Click a bin part, then click the machine area to place it; drag placed parts to move them.
-- `H` / `V`: flip; `+` / `-`: resize; `Delete`: return to bin; `Ctrl+Z`: undo.
-- `Space`: run/stop; `P`: pause; `Escape`: back.
-- `Ctrl+S`: export a `.TIM` machine; `Ctrl+O`: import one. Designs also save to localStorage.
+- Click past the opening and title screens to open the control panel.
+- Click the control-panel preview to edit the machine.
+- Click a bin part, then the machine area to place it. Drag placed parts to move them; hover to
+  reveal the editing handles for resizing, flipping, removal and freeform locking.
+- Select a belt or rope from the bin, then its endpoints. Ropes can pass through pulleys; click a
+  connected shaft or rope end to reconnect it.
+- Click the runner above the bin to start the machine; click again to stop. Right-click the machine
+  area to return to the control panel.
+- The floating gear contains the original File, Sound, Speed and Help menu options. `F1` opens the
+  original help document.
+- Designs and preferences save to localStorage. Freeform machines can be imported/exported as `.TIM`
+  files from the control panel or gear menu.
 
-## References
+## References and acknowledgments
 
-- The supplied Windows executable, patch and game resources are the primary reference.
+- The supplied Windows 1.02 executable and resources are the primary reference, including the
+  [interface layout](docs/interface-reference.md).
 - [Ghidra](https://ghidra-sre.org/) provides disassembly and pseudocode.
 - [OpenTIM](https://github.com/mrfixit2001/OpenTIM) helped identify part names and data layouts,
-  checked against this edition's executable. No emulator or WebAssembly runtime is used.
+  checked against this edition's executable. Integer geometry code adapts its GPL-licensed
+  reconstruction; the interface is based on the Windows executable's routines and resources.
+- [Microsoft's GDI documentation](https://learn.microsoft.com/en-us/windows/win32/gdi/lines) and
+  [Wine's GDI driver](https://github.com/wine-mirror/wine/blob/master/dlls/win32u/dibdrv/objects.c)
+  were consulted for line coverage rules. Wine is not a runtime dependency.
+- Manfred Winterhoff's
+  [WinHelp format documentation](https://bitplane.net/dev/python/winhlp/helpfile) was used to read
+  the original help document and its images.
+- [SpessaSynth](https://github.com/spessasus/spessasynth_core) provides the JavaScript SoundFont
+  synthesizer under [Apache 2.0](src/vendor/spessasynth-LICENSE.txt).
+- [GeneralUser GS](https://github.com/mrbumpy409/GeneralUser-GS), by S. Christian Collins, supplies
+  the MIDI instruments under its [own license](src/assets/audio/GeneralUser-GS-LICENSE.txt). The
+  port retains the original MIDI events and PCM effects; instruments vary with the synthesizer, as
+  they did with the Windows MIDI device.
+- The gear is from Google's [Material Icons](https://github.com/google/material-design-icons), under
+  the [Apache 2.0 license](src/assets/material-icons-LICENSE).
 
-Original game assets belong to their respective owners and are not included in the repository.
+## License
+
+The JavaScript port is licensed under [GPL-3.0-or-later](LICENSE). Original game assets belong to
+their respective owners, are excluded from that license and are not included in the repository.

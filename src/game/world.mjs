@@ -1,9 +1,11 @@
-import { PartFlags, partDefinition } from './parts.mjs';
+import { bindConnections } from './connections.mjs';
+import { orderParts } from './ordering.mjs';
 
 export class World {
     constructor(puzzle) {
         this.puzzle = puzzle;
         this.parts = structuredClone(puzzle.parts);
+        bindConnections(this.parts);
         this.ticks = 0;
     }
 
@@ -20,33 +22,7 @@ export class World {
     }
 
     get orderedParts() {
-        // 10a8:1e46 builds separate lists. Moving parts are ordered by mass;
-        // equal-mass entries use descending design Y and then descending design X.
-        const fixed = [];
-        const moving = [];
-        for (const part of this.visibleParts) {
-            const list =
-                part.group === 'moving' ||
-                (part.group === 'placed' && !(part.flags & PartFlags.STATIC))
-                    ? moving
-                    : fixed;
-            const mass = partDefinition(part.type).mass;
-            let index = 0;
-            while (index < list.length) {
-                const next = list[index];
-                const nextMass = partDefinition(next.type).mass;
-                if (mass === nextMass) {
-                    const previousType = list[index - 1]?.type;
-                    if ([10, 49].includes(previousType) || [10, 49].includes(part.type)) break;
-                    if (next.y < part.y || (next.y === part.y && next.x < part.x)) break;
-                } else if (list === fixed || mass < nextMass) {
-                    break;
-                }
-                index++;
-            }
-            list.splice(index, 0, part);
-        }
-        return [...fixed, ...moving];
+        return this.runtimeOrder ?? orderParts(this.visibleParts);
     }
 
     snapshot() {
@@ -55,6 +31,8 @@ export class World {
 
     restore(parts) {
         this.parts = structuredClone(parts);
+        bindConnections(this.parts);
         this.ticks = 0;
+        this.runtimeOrder = null;
     }
 }

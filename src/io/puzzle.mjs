@@ -22,7 +22,7 @@ export function decodePuzzle(bytes, { freeform = false, id = null } = {}) {
     }
     const airPressure = reader.u16();
     const gravity = reader.u16();
-    const objectivePosition = freeform ? null : [reader.i16(), reader.i16()];
+    const scrollLimits = freeform ? null : [reader.i16(), reader.i16()];
     const musicId = reader.u16();
     const counts = [reader.u16(), reader.u16(), reader.u16()];
     if (counts.some((count) => count > MAX_PARTS)) throw new Error('Invalid puzzle part count');
@@ -63,7 +63,7 @@ export function decodePuzzle(bytes, { freeform = false, id = null } = {}) {
         bonus,
         airPressure,
         gravity,
-        objectivePosition,
+        scrollLimits,
         musicId,
         parts,
         inventoryCount: counts[2],
@@ -80,10 +80,10 @@ function readPart(reader, id, group) {
     const properties = reader.u16();
     const state = reader.i16();
     const secondaryState = reader.i16();
-    const width = reader.u16();
-    const height = reader.u16();
-    const designWidth = reader.u16();
-    const designHeight = reader.u16();
+    const width = reader.i16();
+    const height = reader.i16();
+    const designWidth = reader.i16();
+    const designHeight = reader.i16();
     const x = reader.i16();
     const y = reader.i16();
     const extra = reader.i16();

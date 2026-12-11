@@ -4,7 +4,7 @@ import { World } from '../src/game/world.mjs';
 import { Editor } from '../src/game/editor.mjs';
 import { PartType, createPart } from '../src/game/parts.mjs';
 import { atmosphere, integrateMotion } from '../src/game/atmosphere.mjs';
-import { Simulation, PendingMechanicError } from '../src/game/simulation.mjs';
+import { Simulation } from '../src/game/simulation.mjs';
 import { encodeMachine } from '../src/io/write-puzzle.mjs';
 import { decodePuzzle } from '../src/io/puzzle.mjs';
 import { SaveStore } from '../src/storage.mjs';
@@ -60,13 +60,13 @@ test('placing, moving, undoing and returning a bin part preserve the initial des
     const world = new World({ ...machine([part]), freeform: false, id: 1 });
     const editor = new Editor(world);
     assert.equal(editor.place(0, 30, 35).group, 'placed');
-    assert.deepEqual([world.part(0).x, world.part(0).y], [32, 32]);
+    assert.deepEqual([world.part(0).x, world.part(0).y], [24, 24]);
     editor.beginDrag(0, 36, 36);
     editor.move(85, 100);
-    assert.deepEqual([world.part(0).x, world.part(0).y], [80, 96]);
+    assert.deepEqual([world.part(0).x, world.part(0).y], [72, 88]);
     editor.drag = null;
     assert.ok(editor.undo());
-    assert.deepEqual([world.part(0).x, world.part(0).y], [32, 32]);
+    assert.deepEqual([world.part(0).x, world.part(0).y], [24, 24]);
     editor.selection = 0;
     editor.remove();
     assert.equal(world.part(0).group, 'inventory');
@@ -74,7 +74,7 @@ test('placing, moving, undoing and returning a bin part preserve the initial des
     assert.equal(world.part(0).group, 'placed');
 });
 
-test('freeform TIM export keeps placed balls in the moving list and walls in the fixed list', () => {
+test('TIM export places balls in the moving list and walls in the fixed list', () => {
     const world = new World(machine());
     const editor = new Editor(world);
     editor.add(PartType.BOWLING_BALL, 80, 80);
@@ -86,31 +86,33 @@ test('freeform TIM export keeps placed balls in the moving list and walls in the
     assert.equal(decoded.parts[1].group, 'moving');
 });
 
-test('unsupported behaviors and contact never silently produce invented physics', () => {
-    const cat = createPart(PartType.POKEY_THE_CAT, 0, 80, 80);
-    assert.throws(() => new Simulation(new World(machine([cat]))), PendingMechanicError);
-    const ball = createPart(PartType.BOWLING_BALL, 0, 80, 80);
-    const wall = createPart(PartType.BRICK_WALL, 1, 80, 120);
-    const world = new World(machine([ball, wall]));
-    const simulation = new Simulation(world);
-    let stopped = false;
-    for (let tick = 0; tick < 50; tick++) {
-        const before = world.snapshot();
-        try {
-            simulation.update();
-        } catch (error) {
-            assert.ok(error instanceof PendingMechanicError);
-            assert.deepEqual(world.snapshot(), before);
-            stopped = true;
-            break;
-        }
-    }
-    assert.ok(stopped);
-    simulation.stop();
-    assert.deepEqual(world.parts, machine([ball, wall]).parts);
+test('all original part types have a native behavior entry', async () => {
+    const { BEHAVIORS } = await import('../src/game/behaviors/index.mjs');
+    for (let type = 0; type < 66; type++) assert.ok(BEHAVIORS.has(type), `Missing type ${type}`);
 });
 
-test('local saves keep completed IDs distinct from merely visited puzzles and saved machines', () => {
+test('a ball bounces on a wall and stopping restores the complete design', () => {
+    const ball = createPart(PartType.BOWLING_BALL, 0, 80, 80);
+    const wall = createPart(PartType.BRICK_WALL, 1, 80, 280);
+    wall.width = wall.designWidth = 160;
+    const world = new World(machine([ball, wall]));
+    const design = world.snapshot();
+    const simulation = new Simulation(world);
+    let bounced = false;
+    for (let tick = 0; tick < 200; tick++) {
+        const previousVelocity = simulation.bodies[0].velocityY;
+        simulation.update();
+        if (previousVelocity > 0 && simulation.bodies[0].velocityY < 0) bounced = true;
+        assert.ok(world.part(0).y + world.part(0).height <= wall.y);
+    }
+    assert.ok(bounced);
+    assert.equal(world.part(0).y, 248);
+    simulation.stop();
+    assert.deepEqual(world.parts, design);
+    assert.equal(world.ticks, 0);
+});
+
+test('local saves distinguish completed puzzles, visited puzzles and designs', () => {
     const values = new Map();
     const storage = {
         getItem: (key) => values.get(key),
@@ -125,4 +127,86 @@ test('local saves keep completed IDs distinct from merely visited puzzles and sa
     store.complete(3);
     assert.deepEqual(new SaveStore(storage).data.completed, [3, 12]);
     assert.equal(store.complete(161), false);
+});
+
+test('runtime order stays stable and spawned pieces join the mass order', () => {
+    const world = new World(
+        machine([
+            createPart(PartType.BASEBALL, 0, 10, 0),
+            createPart(PartType.BASEBALL, 1, 10, 50),
+            createPart(PartType.BOWLING_BALL, 2, 90, 50),
+        ]),
+    );
+    const simulation = new Simulation(world);
+    const order = world.orderedParts.map((part) => part.id);
+    simulation.setPosition(simulation.body(0), 10, 500);
+    assert.deepEqual(
+        world.orderedParts.map((part) => part.id),
+        order,
+    );
+    const light = simulation.spawn(PartType.BALLOON, 100, 100);
+    assert.equal(world.orderedParts[0].id, light.part.id);
+    simulation.stop();
+    assert.deepEqual(
+        world.orderedParts.map((part) => part.id),
+        order,
+    );
+});
+
+test('moving-body separation compares actual centers, including unequal widths', async () => {
+    const { collideMovingBodies, bounceOffSurface } = await import('../src/game/response.mjs');
+    const world = new World(
+        machine([
+            createPart(PartType.BASKETBALL, 0, 0, 0),
+            createPart(PartType.BASKETBALL, 1, 20, 32),
+        ]),
+    );
+    const simulation = new Simulation(world);
+    const [first, second] = [simulation.body(0), simulation.body(1)];
+    first.part.width = 64;
+    first.velocityY = 0;
+    collideMovingBodies(first, second);
+    assert.equal(first.velocityX, -1024);
+    assert.equal(second.velocityX, 1024);
+    first.contact = { angle: 0, target: second };
+    first.contactLeft = first.contactRight = true;
+    first.velocityX = 0;
+    first.velocityY = -1024;
+    bounceOffSurface(first);
+    assert.equal(first.velocityY, 704); // -(-1024 * 192 >> 8) - 64.
+});
+
+test('freeform settings and locks survive storage alongside legacy designs', () => {
+    const values = new Map();
+    const storage = {
+        getItem: (key) => values.get(key),
+        setItem: (key, value) => values.set(key, value),
+    };
+    const world = new World(machine([createPart(PartType.BASKETBALL, 0, 80, 80)]));
+    const editor = new Editor(world);
+    editor.selection = 0;
+    assert.ok(editor.toggleLock());
+    assert.equal(editor.editable(world.part(0)), false);
+    assert.equal(editor.canInspect(world.part(0)), true);
+    const store = new SaveStore(storage);
+    const puzzle = {
+        ...world.puzzle,
+        gravity: 123,
+        airPressure: 87,
+        objective: 'A saved machine.',
+    };
+    store.saveMachine('freeform', world.snapshot(), puzzle);
+    const saved = new SaveStore(storage);
+    assert.ok(Array.isArray(saved.data.machines.freeform));
+    assert.deepEqual(saved.data.machineSettings.freeform, {
+        gravity: 123,
+        airPressure: 87,
+        objective: 'A saved machine.',
+        musicId: 1001,
+    });
+    const restored = new World({ ...puzzle, parts: saved.data.machines.freeform });
+    const restoredEditor = new Editor(restored);
+    restoredEditor.selection = 0;
+    assert.ok(restoredEditor.toggleLock());
+    assert.ok(restoredEditor.beginDrag(0, 80, 80));
 });
