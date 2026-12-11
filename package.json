@@ -1,0 +1,20 @@
+{
+    "name": "js-temim",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "start": "node scripts/serve.mjs",
+        "test": "node --test test/*.test.mjs",
+        "extract:tables": "python3 scripts/extract-part-tables.py",
+        "format": "prettier --write src scripts test docs README.md package.json .prettierrc.json",
+        "format:check": "prettier --check src scripts test docs README.md package.json .prettierrc.json",
+        "test:browser": "node --experimental-websocket scripts/check-browser.mjs"
+    },
+    "engines": {
+        "node": ">=20"
+    },
+    "devDependencies": {
+        "prettier": "3.10.2"
+    }
+}
