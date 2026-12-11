@@ -1,0 +1,173 @@
+* {
+    box-sizing: border-box;
+}
+:root {
+    color-scheme: dark;
+    background: #000;
+}
+html,
+body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+main {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+}
+canvas {
+    display: block;
+    width: min(100vw, calc(100dvh * 640 / 440));
+    height: auto;
+    max-height: 100dvh;
+    image-rendering: auto;
+    touch-action: none;
+    user-select: none;
+    outline: none;
+}
+.settings {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 10;
+    font:
+        14px system-ui,
+        sans-serif;
+}
+.settings > summary {
+    list-style: none;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid #444;
+    border-radius: 6px;
+    background: #202020;
+    opacity: 0.5;
+}
+.settings > summary::-webkit-details-marker {
+    display: none;
+}
+.settings > summary:hover,
+.settings[open] > summary,
+.settings > summary:focus-visible {
+    background: #353535;
+    opacity: 1;
+}
+.settings > summary:focus-visible {
+    outline: 2px solid #b5caff;
+    outline-offset: 3px;
+}
+.settings-icon {
+    width: 26px;
+    height: 26px;
+    background: #999;
+    mask: url('./assets/settings.svg') center / contain no-repeat;
+}
+.settings-menu {
+    margin-top: 6px;
+    width: 270px;
+    max-height: calc(100dvh - 64px);
+    overflow: auto;
+    background: #191919;
+    color: #eee;
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 8px;
+    box-shadow: 0 8px 24px #0009;
+}
+.menu-group {
+    margin: 0 0 6px;
+    padding: 0 0 6px;
+    border-bottom: 1px solid #383838;
+}
+.language-setting {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 5px 8px 12px;
+    font-size: 12px;
+    color: #aaa;
+}
+.language-setting select,
+.menu-item select {
+    width: 100%;
+    min-width: 0;
+    padding: 6px;
+    border: 1px solid #555;
+    border-radius: 4px;
+    background: #262626;
+    color: #eee;
+    font:
+        14px system-ui,
+        sans-serif;
+}
+.language-setting select:focus-visible,
+.menu-item select:focus-visible {
+    outline: 1px solid #aaa;
+    outline-offset: 2px;
+}
+.menu-group:last-child {
+    border-bottom: 0;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+.menu-heading {
+    color: #aaa;
+    font-size: 12px;
+    padding: 5px 8px;
+}
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    padding: 7px 8px;
+    text-align: left;
+}
+.menu-icon {
+    flex: 0 0 20px;
+    width: 20px;
+    height: 20px;
+    background: currentColor;
+    mask-position: center;
+    mask-size: contain;
+    mask-repeat: no-repeat;
+}
+.export-state-icon {
+    mask-image: url('./assets/download.svg');
+}
+.import-state-icon {
+    mask-image: url('./assets/publish.svg');
+}
+.menu-item:hover,
+.menu-item:focus-visible {
+    background: #333;
+}
+.menu-item:disabled {
+    color: #777;
+    cursor: default;
+}
+.menu-item select {
+    width: auto;
+    flex: 1;
+}
+.menu-item input {
+    margin: 0;
+    accent-color: #bcbcbc;
+}
+.project-link {
+    color: #8ab4f8;
+    text-decoration: underline;
+}

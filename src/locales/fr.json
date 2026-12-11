@@ -1,0 +1,719 @@
+{
+    "interface": {
+        "newPassword": "Nouveau mot de passe",
+        "clickToContinue": "(cliquez sur le bouton pour continuer)",
+        "replay": "REVOIR",
+        "advance": "SUIVANT",
+        "replayTitle": "REVOIR LA SOLUTION",
+        "advanceQuestion": "Voulez-vous passer au niveau suivant ou revoir votre solution à ce niveau?",
+        "solvedAllTitle": "TOUS LES NIVEAUX RÉSOLUS",
+        "solvedAllMessage": "Un travail INCROYABLE ! Vous avez résolu tous les niveaux ! Choisissez SUIVANT pour accéder au mode libre.",
+        "needPasswordTitle": "MOT DE PASSE REQUIS",
+        "needPassword": "Vous devez entrer le mot de passe correct pour essayer ce puzzle.",
+        "invalidScoreTitle": "CODE DE SCORE INVALIDE",
+        "invalidScore": "Ce code de score n'est pas valide. Votre score sera remis à zéro.",
+        "continue": "CONTINUER",
+        "yes": "OUI",
+        "no": "NON",
+        "quitTitle": "QUITTER LE JEU",
+        "quitQuestion": "Êtes-vous sûr de vouloir quitter le jeu ?",
+        "restartTitle": "NIVEAU DE REDÉMARRAGE",
+        "restartQuestion": "Êtes-vous sûr de vouloir effacer toutes les pièces et redémarrer ce niveau ?",
+        "freeform": "MODE LIBRE",
+        "freeformQuestion": "Êtes-vous sûr de vouloir passer en mode forme libre ?",
+        "leaveFreeform": "QUITTER LE MODE LIBRE",
+        "leaveFreeformQuestion": "Êtes-vous sûr de vouloir quitter le mode forme libre ?",
+        "gravityTitle": "GRAVITÉ VERROUILLÉE",
+        "gravityWarning": "Vous n'êtes autorisé à modifier la force gravitationnelle qu'en mode forme libre.",
+        "pressureTitle": "PRESSION VERROUILLÉE",
+        "pressureWarning": "Vous n'êtes autorisé à modifier la pression atmosphérique qu'en mode forme libre.",
+        "clearBinTitle": "VIDER LA RÉSERVE",
+        "clearBinQuestion": "Êtes-vous sûr de vouloir vider le bac de pièces ?",
+        "adjustBin": "MODIFIER LA RÉSERVE",
+        "selectPuzzle": "CHOISIR UN NIVEAU",
+        "password": "MOT DE PASSE",
+        "descriptionPlaceholder": "(Cliquez ici pour saisir la description)",
+        "badPasswordTitle": "MOT DE PASSE INVALIDE",
+        "badPassword": "Ce n'est pas un mot de passe valide.",
+        "about": "The Even More Incredible Machine\nVersion 1.02\n\nVersion Windows par Presage Dev.\nProgrammé par Bruce von Kugelgen",
+        "puzzleTitle": "NIVEAU {number}: {title}",
+        "puzzleCompleted": "NIVEAU {number} TERMINÉ !",
+        "totalBonus": "Total des points bonus: {points}",
+        "controlPanel": "Commandes",
+        "gravity": "Gravité",
+        "airPressure": "Pression de l’air"
+    },
+    "menus": {
+        "groups": {
+            "sound": "Son",
+            "speed": "Vitesse"
+        },
+        "commands": {
+            "soundOn": "Son activé",
+            "musicOn": "Musique activée"
+        }
+    },
+    "browser": {
+        "graphics": "Graphismes",
+        "gameState": "État du jeu",
+        "exportState": "Exporter l’état",
+        "importState": "Importer l’état",
+        "fullscreen": "Plein écran",
+        "ropeAntialiasing": "Lissage des cordes et courroies",
+        "upscaling": "Agrandissement",
+        "upscalingOriginal": "Pixels d’origine",
+        "upscalingXBRZ4x": "xBRZ 4×",
+        "title": "The Even More Incredible Machine",
+        "language": "Langue",
+        "gameMenu": "Menu du jeu",
+        "gameCanvas": "Jeu The Even More Incredible Machine",
+        "canvasUnsupported": "Ce jeu nécessite un navigateur prenant en charge Canvas 2D.",
+        "physicsMode": "Mode physique",
+        "physicsOriginal": "Original (18,18 Hz)",
+        "physicsEnhanced": "Amélioré (60 Hz, expérimental)",
+        "about": "À propos",
+        "viewProject": "Voir le projet sur GitHub"
+    },
+    "puzzles": {
+        "1": {
+            "title": "TUTORIEL: METTRE LE BALLON DANS LE PANIER",
+            "objective": "Faites passer le ballon de basket dans le panier."
+        },
+        "2": {
+            "title": "TUTORIEL: IMAGES MIROIR",
+            "objective": "Mettez les deux boules de bowling dans les paniers métalliques. Pour résoudre ce casse-tête, vous devez placer et retourner la cage pour souris, puis connecter la courroie d'entraînement au tapis roulant."
+        },
+        "3": {
+            "title": "TUTORIEL: SOUFFLETS ET BALLONS",
+            "objective": "Vous devez faire éclater tous les ballons."
+        },
+        "4": {
+            "title": "TUTORIEL : TOURNE, TOURNE, TOURNE",
+            "objective": "Faites tomber la boule de bowling hors de l’écran par le bas."
+        },
+        "5": {
+            "title": "TUTORIEL: PUNCH OUT",
+            "objective": "Utilisez les gants de boxe pour frapper la balle de baseball jusqu'aux tuyaux métalliques."
+        },
+        "6": {
+            "title": "TUTORIEL : UN REBOND VERS LA CAGE DE MORT",
+            "objective": "Faites courir Mort la souris dans sa cage en frappant la cage avec le ballon de basket."
+        },
+        "7": {
+            "title": "TUTORIEL: JACK DIT: \"SALUT BOB\"",
+            "objective": "Faites en sorte que le jack-in-the-box brise le bocal à poissons de Bob le poisson."
+        },
+        "8": {
+            "title": "TUTORIEL: INCLINAISON AUX MOULINS À VENT",
+            "objective": "Tout ce que vous avez à faire est de faire éclater le ballon. Notez que vous devez retourner le moulin à vent pour sélectionner la direction dans laquelle il tourne."
+        },
+        "9": {
+            "title": "TUTORIEL: BAISSER TOUS LES GODETS",
+            "objective": "Votre objectif est d'abaisser les trois seaux. Pour ce faire, vous devez couper les deux cordes avec les ciseaux."
+        },
+        "10": {
+            "title": "TUTORIEL: BANG, BANG, BANG",
+            "objective": "Vous devez tirer avec les trois armes."
+        },
+        "11": {
+            "title": "TUTORIEL: COMME UN OURAGAN",
+            "objective": "Votre objectif est d'allumer tous les ventilateurs électriques. Vous devez actionner l’interrupteur d’éclairage pour alimenter la prise électrique. L'état initial de toutes les fiches est éteint."
+        },
+        "12": {
+            "title": "TUTORIEL: GÉNÉRATEURS ET MOTEURS",
+            "objective": "Faites tomber la balle de tennis dans le trou du tuyau. Les générateurs tourneront et fourniront de l’électricité. Le moteur électrique doit être branché pour fonctionner."
+        },
+        "13": {
+            "title": "TUTORIEL: METTRE LES ENGRENAGES EN MOUVEMENT",
+            "objective": "Votre objectif est de faire tourner tous les engrenages à l'écran. Une lumière brillante sur le panneau solaire rendra la prise électrique active."
+        },
+        "14": {
+            "title": "TUTORIEL: ALLUMER UN FUSIBLE",
+            "objective": "Votre objectif est de tirer avec tous les canons. Vous devrez retourner l’une des loupes pour que la lumière soit correctement focalisée."
+        },
+        "15": {
+            "title": "TUTORIEL: BOUM, BOUM, BANG",
+            "objective": "Tout ce que vous avez à faire est de tirer avec le canon."
+        },
+        "16": {
+            "title": "TUTORIEL: DÉCOLLAGE",
+            "objective": "Vous devez allumer la bougie."
+        },
+        "17": {
+            "title": "TUTORIEL: FAIRE DU SABLAGE",
+            "objective": "Votre objectif est de pousser les deux détonateurs de dynamite vers le bas et de déclencher la dynamite. Assurez-vous de faire exploser toute la dynamite qui se trouve sur le terrain de jeu."
+        },
+        "18": {
+            "title": "TUTORIEL: ENVOI DE MORT LA SOURIS À LA MAISON",
+            "objective": "Amenez Mort la souris en toute sécurité jusqu'au terrier de la souris dans la partie inférieure droite de l'écran. Un bocal à poissons cassé attirera Pokey le chat."
+        },
+        "19": {
+            "title": "TUTORIEL: MONKEY BUSINESS",
+            "objective": "Votre objectif est de faire en sorte que les deux singes fassent du vélo."
+        },
+        "20": {
+            "title": "TUTORIEL: COMBLER L'ÉCART",
+            "objective": "Le basket doit franchir toutes les brèches. Pour résoudre ce casse-tête, vous devez relier deux des bascules avec une corde passant par les poulies. Vous devez également étirer une pente plus petite pour combler l’une des lacunes."
+        },
+        "21": {
+            "title": "TUTORIEL: ESCALADE D'UNE COLLINE",
+            "objective": "Faites grimper le ballon sur la colline et faites tomber Pokey le chat de la falaise. Pour résoudre ce casse-tête, vous devez placer les cages pour souris de manière à ce que la balle roule dessus."
+        },
+        "22": {
+            "title": "TOURNEZ, TOURNEZ, TOURNEZ... POP, POP, POP",
+            "objective": "Faites éclater trois des quatre ballons. Les engrenages qui tournent feront éclater tous les ballons qui entreront en contact avec eux."
+        },
+        "23": {
+            "title": "TIR TRUC",
+            "objective": "Votre objectif est de faire en sorte que les trois balles de baseball, mais aucune des balles de tennis, n'aillent dans le conteneur de droite."
+        },
+        "24": {
+            "title": "SAUVEZ LES BALLONS",
+            "objective": "Ne laissez aucun ballon éclater."
+        },
+        "25": {
+            "title": "POP DEUX BALLONS",
+            "objective": "Faites éclater les deux ballons les plus à droite."
+        },
+        "26": {
+            "title": "LAISSER LA BALLE",
+            "objective": "Vous devez faire tomber la boule de bowling dans la grotte."
+        },
+        "27": {
+            "title": "BALLONS ÉCLATANTS SUR LA LUNE",
+            "objective": "Explosez les trois ballons. Notez que vous êtes sur la lune."
+        },
+        "28": {
+            "title": "UN BASEBALL DANS CHAQUE POT",
+            "objective": "Votre objectif est de mettre une balle de baseball dans chacun des conteneurs de tuyaux métalliques."
+        },
+        "29": {
+            "title": "PESÉE DE LA SITUATION",
+            "objective": "Faites tomber la balle du bas de l'écran."
+        },
+        "30": {
+            "title": "POP TOUS LES BALLONS",
+            "objective": "Votre objectif est de faire éclater les deux ballons."
+        },
+        "31": {
+            "title": "RANGER LES BALLONS DE BASKET",
+            "objective": "Mettez tous les ballons de basket dans le conteneur en bois sur le côté droit de l'écran."
+        },
+        "32": {
+            "title": "CINQ GUN SALUTE",
+            "objective": "Votre objectif est de tirer avec les cinq armes."
+        },
+        "33": {
+            "title": "UN ADIEU AUX BALLONS",
+            "objective": "Explosez le ballon."
+        },
+        "34": {
+            "title": "POP VA LA BEILLE",
+            "objective": "Vous devez faire surgir le jack-in-the-box."
+        },
+        "35": {
+            "title": "WHEEEEEEE !",
+            "objective": "Mettez la boule de bowling dans le panier métallique."
+        },
+        "36": {
+            "title": "POKEY ET BOB LE TIRENT",
+            "objective": "Arrêtez la fusillade entre Pokey le chat et Bob le poisson. Vous devez laisser les deux armes tirer, mais vous ne pouvez pas laisser les balles toucher Bob ou Pokey."
+        },
+        "37": {
+            "title": "SOURIS DANS LA MAISON",
+            "objective": "Envoyez Mort chez lui dans la partie inférieure gauche de l'écran."
+        },
+        "38": {
+            "title": "À L'INTÉRIEUR DES MURS",
+            "objective": "Vous devez placer la boule de bowling à l'intérieur des murs de briques."
+        },
+        "39": {
+            "title": "PIÈGE POKEY LE CHAT",
+            "objective": "Vous devez piéger Pokey le chat dans la cage. Vous devez également faire passer le boulet de canon dans le seau."
+        },
+        "40": {
+            "title": "ALLER DANS LE TROU",
+            "objective": "Faites tomber les deux ballons de basket dans le trou de brique."
+        },
+        "41": {
+            "title": "AIDE POKEY À RENTRER À LA MAISON",
+            "objective": "Vous devez aider Pokey le chat à retrouver le chemin de la maison située dans le coin inférieur droit de l'écran."
+        },
+        "42": {
+            "title": "CERCLE DE FEU",
+            "objective": "Explosez toute la dynamite."
+        },
+        "43": {
+            "title": "ABAISSEZ LE GODET",
+            "objective": "Votre objectif est d'abaisser le seau pour qu'il repose sur le mur de briques."
+        },
+        "44": {
+            "title": "JOUER UN SET",
+            "objective": "Faites passer la balle de tennis au-dessus du filet."
+        },
+        "45": {
+            "title": "TU DEVAIS SOURIRE",
+            "objective": "Votre objectif est de faire éclater le ballon."
+        },
+        "46": {
+            "title": "SAUVEZ BOB LE POISSON",
+            "objective": "Sauvez Bob le poisson du boulet de canon qui brisera son bocal à poissons. Le boulet de canon doit tomber du bas de l'écran."
+        },
+        "47": {
+            "title": "RÉCUPÉRER UN SEAU",
+            "objective": "Déposez les deux seaux sur les tuyaux métalliques situés au bas du tamis. Vous devez livrer un seau de chaque côté de l’écran."
+        },
+        "48": {
+            "title": "EXERCICE KELLY LE SINGE",
+            "objective": "Kelly le singe ne fait pas assez d'exercice. Votre objectif est de lui faire faire du vélo."
+        },
+        "49": {
+            "title": "SE SENTIR UN PEU HALAIRE",
+            "objective": "Triez toutes les balles. Mettez les balles de baseball dans le conteneur de gauche et les balles de tennis dans le conteneur de droite."
+        },
+        "50": {
+            "title": "POP, POP, POP, POP ET... POP",
+            "objective": "Vous devez faire éclater les cinq ballons."
+        },
+        "51": {
+            "title": "REMPLACEMENT DU BOL DE BOB",
+            "objective": "Bob veut un nouveau bol. Cassez son bol pour qu'il puisse en obtenir un de remplacement."
+        },
+        "52": {
+            "title": "PIÈGE MORT LA SOURIS",
+            "objective": "Votre objectif est de déposer la cage sur Mort la souris."
+        },
+        "53": {
+            "title": "ALERTE ROUGE !",
+            "objective": "Vous devez lancer toutes les fusées avant que les méchants de l'espace n'attaquent la planète Terre !"
+        },
+        "54": {
+            "title": "DÉCLENCHEZ DES FEUX D'ARTIFICE",
+            "objective": "Lancez les quatre fusées. Toutes les fusées doivent voler du haut de l'écran."
+        },
+        "55": {
+            "title": "PERFONCER LE SEAU",
+            "objective": "Votre objectif est de faire en sorte que le gant de boxe frappe le seau."
+        },
+        "56": {
+            "title": "JOYEUX DEUXIÈME ANNIVERSAIRE",
+            "objective": "Vous devez allumer les deux bougies."
+        },
+        "57": {
+            "title": "LAISSEZ MORT SORTIR DE LA BOÎTE",
+            "objective": "Votre objectif est de libérer Mort des murs de briques. Mort doit tomber du bas de l'écran."
+        },
+        "58": {
+            "title": "EXERCICE DES QUATRE SOURIS",
+            "objective": "Votre objectif est de faire courir les quatre souris dans leur cage en même temps."
+        },
+        "59": {
+            "title": "ABAISSEZ LE... BOUM",
+            "objective": "Votre objectif est de mettre un boulet de canon dans le seau et le seau dans le trou du mur de briques."
+        },
+        "60": {
+            "title": "CHATAPULTE",
+            "objective": "Aidez Pokey à rejoindre ses amis aux antipodes."
+        },
+        "61": {
+            "title": "METTRE MORT EN PRISON",
+            "objective": "Déposez la cage sur Mort la souris."
+        },
+        "62": {
+            "title": "ÉLIMINER LES BALLONS",
+            "objective": "Vous devez faire éclater les trois ballons."
+        },
+        "63": {
+            "title": "LANCEZ TOUTES LES FUSÉES",
+            "objective": "Lancez les trois fusées pour qu'elles volent au-dessus du haut de l'écran."
+        },
+        "64": {
+            "title": "TIREZ LE CANON",
+            "objective": "Allumez et tirez avec le canon comme vous le pouvez."
+        },
+        "65": {
+            "title": "BREAK LE BOLC À POISSONS DE BOB",
+            "objective": "Faites briser le bocal à poissons de Bob de toutes les manières possibles."
+        },
+        "66": {
+            "title": "ARRÊTEZ-LE",
+            "objective": "Vous devez faire tomber la balle de baseball du petit mur en bois."
+        },
+        "67": {
+            "title": "DIX, NEUF, HUIT, DÉMARRAGE DE LA SÉQUENCE D'ALLUMAGE...",
+            "objective": "Votre objectif est de faire voler la fusée du haut de l'écran."
+        },
+        "68": {
+            "title": "MORT-PIÈGE",
+            "objective": "Piège Mort dans la cage."
+        },
+        "69": {
+            "title": "FAIRE UNE LUMIÈRE",
+            "objective": "Allumez toutes les lumières de la maison."
+        },
+        "70": {
+            "title": "SAUVEZ LE BOB SQUAD",
+            "objective": "Sauvez Bob le poisson et tous ses amis. Ne laissez aucun des bocaux à poissons être brisé."
+        },
+        "71": {
+            "title": "LE MANCHE EN BOIS",
+            "objective": "Votre objectif est de faire tomber toutes les balles de baseball dans le manche en bois."
+        },
+        "72": {
+            "title": "POSER UNE CARIE",
+            "objective": "Mettez la balle de baseball dans le seau."
+        },
+        "73": {
+            "title": "UNE VIE DE PIRATE POUR MOI",
+            "objective": "Tout ce que vous avez à faire est de tirer avec le canon."
+        },
+        "74": {
+            "title": "CHASSEZ LES SOURIS",
+            "objective": "Votre objectif est de faire disparaître toutes les souris du bas de l'écran. Ne laissez pas le chat manger les souris."
+        },
+        "75": {
+            "title": "EXPLOSION",
+            "objective": "Faites exploser toute la dynamite."
+        },
+        "76": {
+            "title": "BALLONS EN DANGER",
+            "objective": "Ne laissez aucune des bulles initialement affichées à l'écran éclater."
+        },
+        "77": {
+            "title": "RASSEMBLER LES BALLES",
+            "objective": "Votre objectif est de rassembler la boule de bowling, le ballon de basket et le boulet de canon là où le ballon se trouve dans la partie inférieure gauche de l'écran. Vous devrez peut-être retirer le ballon de cette zone pour permettre aux balles de rentrer."
+        },
+        "78": {
+            "title": "GRATUIT PAUVRE POKEY LE CHAT",
+            "objective": "Vous devez libérer Pokey le chat en soulevant la cage qui le piége. Les souris ont besoin d'exercice, vous devez donc également faire courir toutes les souris dans leurs cages."
+        },
+        "79": {
+            "title": "METTEZ LES BALLES DANS LES PANIERS",
+            "objective": "Mettez la boule de bowling dans le panier le plus haut et le ballon de basket dans le panier le plus court."
+        },
+        "80": {
+            "title": "BASKET-BALL SUR LA LUNE",
+            "objective": "Votre objectif est de faire passer le ballon de basket à travers le panier de basket."
+        },
+        "81": {
+            "title": "BRISER LE MUR",
+            "objective": "Votre objectif est de faire entrer le boulet de canon dans le seau."
+        },
+        "82": {
+            "title": "BOUNCE, BOUNCE, BOUNCE ALLEZ LES BALLES",
+            "objective": "Transférez le ballon de basket dans le panier métallique dans le coin supérieur gauche de l'écran."
+        },
+        "83": {
+            "title": "ALLUME MON FEU",
+            "objective": "Vous devez allumer toutes les bougies."
+        },
+        "84": {
+            "title": "SUPPRESSION DU MOTIF",
+            "objective": "Vous devez mettre les deux boulets de canon dans les seaux, et les deux seaux et TOUTES les cordes doivent tomber du bas de l'écran."
+        },
+        "85": {
+            "title": "METTRE LA CAGE DANS LE TROU",
+            "objective": "Vous devez transférer la cage dans le trou de brique en bas de l'écran."
+        },
+        "86": {
+            "title": "SAUVEZ LA MORT DES CHATS",
+            "objective": "Votre objectif est de guider Mort la souris en toute sécurité jusqu'à son terrier de souris dans la partie inférieure droite de l'écran."
+        },
+        "87": {
+            "title": "HAUT, HAUT ET LOIN",
+            "objective": "Votre objectif est de faire décoller la fusée."
+        },
+        "88": {
+            "title": "TUTORIEL: RETOURNER MEL À LA MAISON",
+            "objective": "Faites entrer l'un des quatre « Mels » dans la maison. (Notez que ce puzzle montre les actions de toutes les nouvelles pièces.)"
+        },
+        "89": {
+            "title": "FILM D'HORREUR",
+            "objective": "Nourrissez chacun des quatre alligators."
+        },
+        "90": {
+            "title": "BALLON REBONDISSANT",
+            "objective": "Popez le ballon entre les deux pare-chocs."
+        },
+        "91": {
+            "title": "NOUVEAU TENNIS",
+            "objective": "Mettez la balle de tennis dans le seau le plus à gauche."
+        },
+        "92": {
+            "title": "QUAND LA POUSSÉE VIENT À POUSSER",
+            "objective": "Faites tomber toutes les balles du bas de l'écran."
+        },
+        "93": {
+            "title": "CAT BOXE",
+            "objective": "Punch Pokey Chat."
+        },
+        "94": {
+            "title": "UN MEILLEUR PIÈGE À SOURIS",
+            "objective": "Nourrissez Pokey Cat en le laissant attraper Mort Mouse."
+        },
+        "95": {
+            "title": "SUR LE CHEMIN DE LA RETOUR",
+            "objective": "Livrez Mel et tous ses amis à la maison."
+        },
+        "96": {
+            "title": "CHAOS DE BOULET DE CANON",
+            "objective": "Faites tomber l'un des boulets de canon de l'écran."
+        },
+        "97": {
+            "title": "DANSE DE LA SOURIS",
+            "objective": "Gardez les souris en mouvement, mais ne les laissez pas tomber de l'écran."
+        },
+        "98": {
+            "title": "CASSAGE DU BALLON",
+            "objective": "Explosez le ballon."
+        },
+        "99": {
+            "title": "BOUGEMENT",
+            "objective": "Tirez le boulet de canon hors de la zone de canalisation."
+        },
+        "100": {
+            "title": "HUITBALLE DANS LE BOL",
+            "objective": "Casse le bocal à poissons de Bob."
+        },
+        "101": {
+            "title": "INFILTRATION",
+            "objective": "Aidez Pokey Cat à détruire le château."
+        },
+        "102": {
+            "title": "POUSSER",
+            "objective": "Amenez Mel chez lui."
+        },
+        "103": {
+            "title": "SACRIFICE",
+            "objective": "Sauvez au moins 6 souris en les amenant dans leur terrier de souris."
+        },
+        "104": {
+            "title": "BON TIR",
+            "objective": "Tirez le boulet de canon dans le seau."
+        },
+        "105": {
+            "title": "AÉROBIE DU MATIN",
+            "objective": "Exercez Mort Mouse sans déranger la « Fish Squad »."
+        },
+        "106": {
+            "title": "LAISSEZ LE SEAU",
+            "objective": "Lâchez le seau."
+        },
+        "107": {
+            "title": "ÉVASION DE PRISON",
+            "objective": "Libérez Pokey Cat en soulevant la cage."
+        },
+        "108": {
+            "title": "ATTAQUE DE BOB",
+            "objective": "Casse le bocal à poissons de Bob."
+        },
+        "109": {
+            "title": "FAIRE TOURNER UN MOULIN À VENT",
+            "objective": "Tournez les pales du moulin à vent."
+        },
+        "110": {
+            "title": "LIBÉREZ LES SOURIS",
+            "objective": "Libérez les souris de prison. Ils doivent tous tomber du bas de l'écran."
+        },
+        "111": {
+            "title": "REBONDIR, FEU, POP",
+            "objective": "Lancez la fusée et frappez Bob Fish."
+        },
+        "112": {
+            "title": "HUIT BALLES DANS LA POCHE LATÉRALE",
+            "objective": "Envoyez la balle huit dans la poche latérale gauche, puis scellez la poche pour que la balle ne puisse pas sortir."
+        },
+        "113": {
+            "title": "BONK LE SINGE",
+            "objective": "Bonk la tête du singe avec la boule de bowling."
+        },
+        "114": {
+            "title": "IL EST TEMPS DE NETTOYER",
+            "objective": "Aspirez toutes les balles de tennis."
+        },
+        "115": {
+            "title": "TROU DANS LE SOL",
+            "objective": "Faites tomber l'une des balles de baseball de l'écran."
+        },
+        "116": {
+            "title": "TIR À 3 POINTS",
+            "objective": "Mettez un ballon de basket dans le panier à tuyaux."
+        },
+        "117": {
+            "title": "CHAUFFEUR D'AMBULANCE",
+            "objective": "Amène Bob Fish à l'hôpital. Allumez les « phares » de la voiture (lampe de poche) et démarrez son « moteur » (tournez le pignon de la roue arrière)."
+        },
+        "118": {
+            "title": "TIR TRUC",
+            "objective": "Mettez le ballon de basket dans le seau."
+        },
+        "119": {
+            "title": "EXTERMINATEUR DE BALLONS",
+            "objective": "Retirez tous les ballons de la zone de raccordement."
+        },
+        "120": {
+            "title": "PAYS DES ALLIGATORS",
+            "objective": "Guidez Mel en toute sécurité jusqu'à son domicile."
+        },
+        "121": {
+            "title": "LE LANCEMENT",
+            "objective": "Tirez la fusée sur le côté droit de l'écran."
+        },
+        "122": {
+            "title": "BOWLING VERTICAL",
+            "objective": "Faites tomber la boule de bowling du bas de l'écran."
+        },
+        "123": {
+            "title": "AÉROBIE SINGE",
+            "objective": "Exercice Kelley Monkey."
+        },
+        "124": {
+            "title": "LANCE-FUSÉE",
+            "objective": "Lancez la fusée."
+        },
+        "125": {
+            "title": "ATTIRER LA MORT",
+            "objective": "Faire tomber Mort dans les tuyaux métalliques."
+        },
+        "126": {
+            "title": "TIRER",
+            "objective": "Tire avec le canon à droite de l'écran."
+        },
+        "127": {
+            "title": "ÇA SUCE",
+            "objective": "Aspirez Mort dans le vide."
+        },
+        "128": {
+            "title": "LANCEZ LES FUSÉES III",
+            "objective": "Envoyez la fusée."
+        },
+        "129": {
+            "title": "VENTILATEURS FANTAISIE",
+            "objective": "Libérez le ballon sans le faire éclater."
+        },
+        "130": {
+            "title": "MEL TIRE LE CANON",
+            "objective": "Tire avec le canon."
+        },
+        "131": {
+            "title": "TRAVAIL D'ÉQUIPE",
+            "objective": "Tir de la fusée. Il doit voler du haut de l'écran."
+        },
+        "132": {
+            "title": "COMPTE À REBOURS JUSQU'AU DÉCOLLAGE",
+            "objective": "Faites voler la fusée du haut de l'écran."
+        },
+        "133": {
+            "title": "TRANSPORT",
+            "objective": "Mettez le ballon de basket dans le récipient métallique."
+        },
+        "134": {
+            "title": "ROUND-POINT",
+            "objective": "Déposez la boule de bowling dans le bac en bois en bas à droite de l'écran."
+        },
+        "135": {
+            "title": "POKEY JOUE AU FLIPPER",
+            "objective": "Faites tomber la balle de baseball dans le seau."
+        },
+        "136": {
+            "title": "DÉMOLITION",
+            "objective": "Faites exploser le mur de briques."
+        },
+        "137": {
+            "title": "LE PIÈGE",
+            "objective": "Piègez la superballe dans la cage en fermant la cage après l'entrée de la balle."
+        },
+        "138": {
+            "title": "FRAPPER 2 PARE-CHOCS",
+            "objective": "Frappez les deux pare-chocs du flipper avec le boulet de canon."
+        },
+        "139": {
+            "title": "CASSAGE DU BOL",
+            "objective": "Casse le bocal à poissons de Bob."
+        },
+        "140": {
+            "title": "BALLES DANS DES POTS",
+            "objective": "Mettez une boule dans chacun des tuyaux."
+        },
+        "141": {
+            "title": "FRENZY ALIMENTAIRE",
+            "objective": "Donnez 1 souris à chaque Ernie Alligator."
+        },
+        "142": {
+            "title": "CLOUÉ",
+            "objective": "Empêchez les ballons d'éclater."
+        },
+        "143": {
+            "title": "LANCE-FUSÉE",
+            "objective": "Lancez la fusée."
+        },
+        "144": {
+            "title": "SOUFFLEMENT À LA MAISON",
+            "objective": "Aidez Mel à rentrer à la maison."
+        },
+        "145": {
+            "title": "EXTERMINATEUR DE BALLONS II",
+            "objective": "Retirez les deux ballons de l'écran."
+        },
+        "146": {
+            "title": "NE ME MANGE PAS",
+            "objective": "Amenez Mel en toute sécurité chez lui."
+        },
+        "147": {
+            "title": "COMME UN BON VOISIN",
+            "objective": "Faites exploser les murs de la maison en bois à droite."
+        },
+        "148": {
+            "title": "FORMATION GODET",
+            "objective": "Tir de la fusée."
+        },
+        "149": {
+            "title": "MEL À LA RESCOUSSE",
+            "objective": "Escortez Mel et son frère chez eux en toute sécurité."
+        },
+        "150": {
+            "title": "HEURE DU THÉ",
+            "objective": "C'est l'heure du thé. Faites bouillir l’eau dans la bouilloire."
+        },
+        "151": {
+            "title": "PANIER-BOL",
+            "objective": "Tirez le ballon de basket dans la boîte de briques."
+        },
+        "152": {
+            "title": "BALLONNEMENT AUTOUR",
+            "objective": "Placez le ballon dans le panier à tuyaux en bas à droite de l'écran."
+        },
+        "153": {
+            "title": "TRAVAIL AU GODET",
+            "objective": "Envoyez le ballon de basket hors de l'écran."
+        },
+        "154": {
+            "title": "REVIENS À LA MAISON, MEL",
+            "objective": "Aidez Mel à atteindre sa maison."
+        },
+        "155": {
+            "title": "FROMAGE",
+            "objective": "Guidez Mort et ses amis jusqu'à leur terrier de souris."
+        },
+        "156": {
+            "title": "EXPERT: OÙ EST MA MAISON?",
+            "objective": "Aidez Mel et ses amis à rentrer chez eux. Livrez un petit bonhomme dans chaque maison."
+        },
+        "157": {
+            "title": "EXPERT: DÉGAGER LE CHEMIN",
+            "objective": "Faites voler les deux fusées en haut de l'écran."
+        },
+        "158": {
+            "title": "EXPERT: 10-9-8...",
+            "objective": "Lancez la fusée."
+        },
+        "159": {
+            "title": "EXPERT: DÉGAGER LE CHEMIN II",
+            "objective": "Aidez la fusée à décoller du haut de l'écran."
+        },
+        "160": {
+            "title": "EXPERT: UNE LONGUE MARCHE",
+            "objective": "Escortez Mel et ses amis jusqu'à sa maison."
+        }
+    }
+}

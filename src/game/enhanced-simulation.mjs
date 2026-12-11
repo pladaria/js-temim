@@ -1,0 +1,225 @@
+import { Simulation } from './simulation.mjs';
+import { Appearance, PartType, partDefinition } from './parts.mjs';
+import { POSITION_SCALE } from './atmosphere.mjs';
+import { detectContacts } from './collisions.mjs';
+import { bounceOffSurface, rollOnSurface, collideMovingBodies } from './response.mjs';
+import { collectBucketContents, carryBucketContents } from './behaviors/containers.mjs';
+import { PuzzleGoal } from './goals/index.mjs';
+import {
+    PhysicsMode,
+    resolvePhysicsMode,
+    ORIGINAL_UPDATES_PER_SECOND,
+    ENHANCED_UPDATES_PER_SECOND,
+} from './physics-mode.mjs';
+
+// Goal counters and position history retain the original game clock in both modes.
+class TimedPuzzleGoal extends PuzzleGoal {
+    select(bodies, types) {
+        const selected = super.select(bodies, types);
+        if (this.runtime.mode === PhysicsMode.ORIGINAL) return selected;
+        return selected.map((body) => ({
+            ...body,
+            previousX: body.logicPreviousX ?? body.initialX,
+            previousY: body.logicPreviousY ?? body.initialY,
+        }));
+    }
+}
+
+// The original path delegates to Simulation unchanged. The experimental path integrates
+// motion and resolves contacts at 60 Hz, with device/animation updates on the original clock.
+export class EnhancedSimulation extends Simulation {
+    constructor(world, options = {}) {
+        super(world, options);
+        this.logicRate = options.updatesPerSecond ?? ORIGINAL_UPDATES_PER_SECOND;
+        this.physicsSteps = 0;
+        this.elapsedPhysicsSeconds = 0;
+        this.goal = new TimedPuzzleGoal(this);
+        this.setMode(options.physicsMode);
+    }
+
+    get updatesPerSecond() {
+        return this.mode === PhysicsMode.ENHANCED ? ENHANCED_UPDATES_PER_SECOND : this.logicRate;
+    }
+
+    setMode(value) {
+        this.mode = resolvePhysicsMode(value);
+        this.motionTimeScale =
+            this.mode === PhysicsMode.ENHANCED ? this.logicRate / ENHANCED_UPDATES_PER_SECOND : 1;
+        this.logicElapsed = 0;
+        this.contactEffects = new Map();
+        for (const body of this.targets) {
+            body.logicPreviousX = body.logicCompletedX = body.x;
+            body.logicPreviousY = body.logicCompletedY = body.y;
+        }
+    }
+
+    beginLogicStep() {
+        this.previousLoopSounds = this.loopSounds;
+        this.loopSounds = new Set();
+        for (const body of this.targets) {
+            body.olderX = body.logicPreviousX ?? body.initialX;
+            body.olderY = body.logicPreviousY ?? body.initialY;
+            body.logicPreviousX = body.logicCompletedX ?? body.initialX;
+            body.logicPreviousY = body.logicCompletedY ?? body.initialY;
+            body.olderState = body.previousState;
+            body.previousState = body.part.state;
+        }
+        for (const body of this.fixedParts()) body.part.appearance &= 0xf9bf;
+        const requests = this.pendingUpdates;
+        this.pendingUpdates = [];
+        for (const entry of requests) this.updateMechanism(entry.body);
+        for (const body of this.fixedParts())
+            if (body.part.appearance & Appearance.PRIORITY_UPDATE) this.updateMechanism(body);
+        for (const body of this.fixedParts())
+            if (body.part.type === PartType.GEAR) this.updateMechanism(body);
+        for (const body of this.fixedParts())
+            if (!(body.part.appearance & 0x2840)) this.updateMechanism(body);
+        for (const body of this.movingParts())
+            if (body.part.type === PartType.TEAPOT) body.behavior.update?.(this, body);
+    }
+
+    applyAcceleration(body, x, y) {
+        if (this.mode === PhysicsMode.ORIGINAL) return super.applyAcceleration(body, x, y);
+        // Clipping an earlier impulse is instantaneous, not part of this force's drift.
+        const terminal = body.environment.terminalVelocity;
+        const previousX = Math.max(-terminal, Math.min(terminal, body.velocityX));
+        const previousY = Math.max(-terminal, Math.min(terminal, body.velocityY));
+        body.velocityX += x * this.motionTimeScale;
+        body.velocityY += y * this.motionTimeScale;
+        this.clampVelocity(body);
+        body.accelerationDeltaX = (body.accelerationDeltaX ?? 0) + body.velocityX - previousX;
+        body.accelerationDeltaY = (body.accelerationDeltaY ?? 0) + body.velocityY - previousY;
+        body.accelerationVelocityX = body.velocityX;
+        body.accelerationVelocityY = body.velocityY;
+    }
+
+    move(body) {
+        if (this.mode === PhysicsMode.ORIGINAL) return super.move(body);
+        if (body.part.appearance & Appearance.HIDDEN) return;
+        if (body.part.type !== PartType.TEAPOT) {
+            if (this.logicStep) body.behavior.update?.(this, body);
+            // Continuous motor forces also act between mechanism/animation ticks.
+            else body.behavior.accelerate?.(this, body);
+        }
+        const scale = this.motionTimeScale;
+        // The original uses the updated velocity for a whole logical step. Its free-motion
+        // curve includes half a step of acceleration beyond ordinary continuous integration.
+        // Preserve that curve when subdividing, without pushing through existing contacts or
+        // treating an animation's instantaneous velocity assignment as a continuous force.
+        const correction = body.contact ? 0 : (1 - scale) / 2;
+        const deltaX = body.velocityX === body.accelerationVelocityX ? body.accelerationDeltaX : 0;
+        const deltaY = body.velocityY === body.accelerationVelocityY ? body.accelerationDeltaY : 0;
+        body.positionX += body.velocityX * scale + deltaX * correction;
+        body.positionY += body.velocityY * scale + deltaY * correction;
+        if (body.rolling) {
+            const direction = body.environment.acceleration <= 0 ? -1 : 1;
+            body.positionY += direction * 2 * POSITION_SCALE * scale;
+        }
+        body.x = Math.max(-1000, Math.min(6000, Math.floor(body.positionX / POSITION_SCALE)));
+        body.y = Math.max(-1000, Math.min(6000, Math.floor(body.positionY / POSITION_SCALE)));
+        if (body.x === -1000 || body.x === 6000) body.positionX = body.x * POSITION_SCALE;
+        if (body.y === -1000 || body.y === 6000) body.positionY = body.y * POSITION_SCALE;
+        this.refreshShape(body);
+        body.part.flags &= 0xfff0;
+        detectContacts(body, this.targets);
+        this.constrainRope(body);
+        body.part.x = body.x;
+        body.part.y = body.y;
+    }
+
+    respond(body) {
+        const contact = body.contact;
+        if (!contact) {
+            this.contactEffects.delete(body.part.id);
+            return;
+        }
+        if (body.responded || body.part.flags & 8 || body.part.appearance & Appearance.HIDDEN)
+            return;
+        const target = contact.target;
+        const previous = this.contactEffects.get(body.part.id);
+        let allowResponse = previous?.allowResponse ?? true;
+        if (
+            this.logicStep ||
+            previous?.target !== target ||
+            previous?.edge !== contact.borderIndex
+        ) {
+            if (body.part.type === PartType.MEL_SCHLEMMING)
+                body.behavior.contact(this, body, target);
+            allowResponse = target.behavior.contact?.(this, body, target) !== false;
+            this.contactEffects.set(body.part.id, {
+                target,
+                edge: contact.borderIndex,
+                allowResponse,
+            });
+        }
+        if (!allowResponse || !body.contact) return;
+        const movingContact =
+            target.part.type === PartType.EIGHT_BALL ||
+            (target.dynamic &&
+                !(body.part.appearance & 0x8000) &&
+                !(target.part.appearance & 0x8000));
+        if (
+            body.part.type === PartType.BOWLING_BALL &&
+            Math.abs(body.velocityX) + Math.abs(body.velocityY) > 4096
+        )
+            this.sound(20);
+        if (movingContact) collideMovingBodies(body, target);
+        else if (body.rolling && body.part.type !== PartType.MEL_SCHLEMMING)
+            rollOnSurface(body, this.motionTimeScale);
+        else bounceOffSurface(body);
+    }
+
+    update({ continueAfterCompletion = false } = {}) {
+        if (this.completed && !continueAfterCompletion) return;
+        this.physicsSteps++;
+        this.elapsedPhysicsSeconds += 1 / this.updatesPerSecond;
+        if (this.mode === PhysicsMode.ORIGINAL) return super.update({ continueAfterCompletion });
+        this.refreshOrder();
+        this.logicElapsed += this.motionTimeScale;
+        this.logicStep = this.logicElapsed + 1e-9 >= 1;
+        if (this.logicStep) this.logicElapsed = Math.max(0, this.logicElapsed - 1);
+        for (const body of this.targets) {
+            body.previousX = body.x;
+            body.previousY = body.y;
+            body.responded = false;
+        }
+        if (this.logicStep) this.beginLogicStep();
+        for (const body of this.movingParts()) {
+            body.accelerationDeltaX = body.accelerationDeltaY = 0;
+            if (!(body.part.appearance & Appearance.HIDDEN)) {
+                this.applyAcceleration(body, 0, body.environment.acceleration);
+                body.force = (Math.abs(body.velocityX) + Math.abs(body.velocityY)) * body.mass;
+            }
+            body.mass = partDefinition(body.part.type).mass;
+            body.part.properties &= 0xffef;
+        }
+        for (const body of this.movingParts())
+            if (body.part.type !== PartType.BUCKET) this.move(body);
+        const buckets = this.bodies.filter((body) => body.part.type === PartType.BUCKET);
+        for (const body of buckets)
+            for (const item of collectBucketContents(this, body))
+                body.mass = Math.min(32000, body.mass + item.mass);
+        for (const body of buckets) {
+            collectBucketContents(this, body);
+            this.move(body);
+        }
+        for (const body of buckets)
+            carryBucketContents(this, body, collectBucketContents(this, body));
+        for (const body of this.movingParts()) this.respond(body);
+        for (const body of this.targets) {
+            body.part.x = body.x;
+            body.part.y = body.y;
+        }
+        if (this.logicStep) {
+            for (const id of this.previousLoopSounds)
+                if (!this.loopSounds.has(id)) this.options.audio?.stopEffect?.(id);
+            this.world.ticks++;
+            if (!this.completed && !this.world.puzzle.freeform)
+                this.completed = this.goal.evaluate();
+            for (const body of this.targets) {
+                body.logicCompletedX = body.x;
+                body.logicCompletedY = body.y;
+            }
+        }
+    }
+}

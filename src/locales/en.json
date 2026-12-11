@@ -1,0 +1,719 @@
+{
+    "interface": {
+        "newPassword": "New Password",
+        "clickToContinue": "(click button to continue)",
+        "replay": "REPLAY",
+        "advance": "ADVANCE",
+        "replayTitle": "REPLAY SOLUTION",
+        "advanceQuestion": "Do you want to advance to the next puzzle or replay your solution to this puzzle?",
+        "solvedAllTitle": "SOLVED ALL PUZZLES",
+        "solvedAllMessage": "Wow!!  INCREDIBLE Job!!!  You have solved all of the puzzles!!  Advance will take you to freeform mode.",
+        "needPasswordTitle": "NEED PASSWORD",
+        "needPassword": "You need to enter the correct password in order to try this puzzle.",
+        "invalidScoreTitle": "SCORE CODE INVALID",
+        "invalidScore": "That score code is invalid. Your score will be set to zero.",
+        "continue": "CONTINUE",
+        "yes": "YES",
+        "no": "NO",
+        "quitTitle": "QUIT GAME",
+        "quitQuestion": "Are you sure you want to quit the game?",
+        "restartTitle": "RESTART LEVEL",
+        "restartQuestion": "Are you sure you want to clear all parts and restart this level?",
+        "freeform": "FREEFORM MODE",
+        "freeformQuestion": "Are you sure you want to enter freeform mode?",
+        "leaveFreeform": "LEAVE FREEFORM MODE",
+        "leaveFreeformQuestion": "Are you sure you want to leave freeform mode?",
+        "gravityTitle": "CAN'T CHANGE GRAVITY",
+        "gravityWarning": "You are only allowed to change the gravitational force in freeform mode.",
+        "pressureTitle": "CAN'T CHANGE AIR PRESSURE",
+        "pressureWarning": "You are only allowed to change the air pressure in freeform mode.",
+        "clearBinTitle": "CLEAR PARTS BIN",
+        "clearBinQuestion": "Are you sure you want to clear the parts bin?",
+        "adjustBin": "ADJUST PARTS BIN",
+        "selectPuzzle": "SELECT PUZZLE",
+        "password": "PASSWORD",
+        "descriptionPlaceholder": "(Click here to enter description)",
+        "badPasswordTitle": "BAD PASSWORD",
+        "badPassword": "That is not a valid password.",
+        "about": "The even more Incredible Machine\nVersion 1.02\n\nWindows version by Presage Dev.\nProgrammed by Bruce von Kugelgen",
+        "puzzleTitle": "PUZZLE {number}: {title}",
+        "puzzleCompleted": "PUZZLE {number} COMPLETED!",
+        "totalBonus": "Total bonus points: {points}",
+        "controlPanel": "Control Panel",
+        "gravity": "Gravity",
+        "airPressure": "Air Pressure"
+    },
+    "menus": {
+        "groups": {
+            "sound": "Sound",
+            "speed": "Speed"
+        },
+        "commands": {
+            "soundOn": "Sound On",
+            "musicOn": "Music On"
+        }
+    },
+    "browser": {
+        "graphics": "Graphics",
+        "gameState": "Game state",
+        "exportState": "Export state",
+        "importState": "Import state",
+        "fullscreen": "Full screen",
+        "ropeAntialiasing": "Antialias ropes and belts",
+        "upscaling": "Upscaling",
+        "upscalingOriginal": "Original pixels",
+        "upscalingXBRZ4x": "xBRZ 4×",
+        "title": "The Even More Incredible Machine",
+        "language": "Language",
+        "gameMenu": "Game menu",
+        "gameCanvas": "The Even More Incredible Machine game",
+        "canvasUnsupported": "This game requires a browser with Canvas 2D support.",
+        "physicsMode": "Physics mode",
+        "physicsOriginal": "Original (18.18 Hz)",
+        "physicsEnhanced": "Enhanced (60 Hz, experimental)",
+        "about": "About",
+        "viewProject": "View project on GitHub"
+    },
+    "puzzles": {
+        "1": {
+            "title": "TUTORIAL: PUT THE BALL IN THE HOOP",
+            "objective": "Make the basketball go through the hoop."
+        },
+        "2": {
+            "title": "TUTORIAL: MIRROR IMAGES",
+            "objective": "Put both bowling balls into the metal baskets. To solve this puzzle you must place and flip the mouse cage and then hook up the pulley belt to the conveyor belt."
+        },
+        "3": {
+            "title": "TUTORIAL: BELLOWS AND BALLOONS",
+            "objective": "You must pop all the balloons."
+        },
+        "4": {
+            "title": "TUTORIAL: FLIP, FLIP, FLIP",
+            "objective": "Your goal is to make the bowling ball fall off the bottom of the screen."
+        },
+        "5": {
+            "title": "TUTORIAL: PUNCH OUT",
+            "objective": "Use the boxing gloves to punch the baseball up to the metal pipes."
+        },
+        "6": {
+            "title": "TUTORIAL: BOUNCING OVER TO MORT",
+            "objective": "Make Mort the Mouse run in his cage by hitting the cage with the basketball."
+        },
+        "7": {
+            "title": "TUTORIAL: JACK SAYS, \"HI BOB\"",
+            "objective": "Make the jack-in-the-box break the fishbowl of Bob the Fish."
+        },
+        "8": {
+            "title": "TUTORIAL: TILTING AT WINDMILLS",
+            "objective": "All you need to do is pop the balloon. Note that you must flip the windmill to select which direction it turns."
+        },
+        "9": {
+            "title": "TUTORIAL: LOWER ALL THE BUCKETS",
+            "objective": "Your goal is to lower all three buckets. To do this you must cut both ropes with the scissors."
+        },
+        "10": {
+            "title": "TUTORIAL: BANG, BANG, BANG",
+            "objective": "You must shoot all three guns."
+        },
+        "11": {
+            "title": "TUTORIAL: LIKE A HURRICANE",
+            "objective": "Your goal is to turn on all the fans. You must flip the light switch to provide power to the electric plug. The initial state of all plugs is off."
+        },
+        "12": {
+            "title": "TUTORIAL: GENERATORS AND MOTORS",
+            "objective": "Make the tennis ball fall down into the pipe hole. Generators will take turning motion and provide electricity. The electric motor must be plugged in to run."
+        },
+        "13": {
+            "title": "TUTORIAL: PUTTING THE GEARS IN MOTION",
+            "objective": "Your goal is to make all the gears on screen turn. Shining light on the solar panel will make the electric plug active."
+        },
+        "14": {
+            "title": "TUTORIAL: LIGHTING A FUSE",
+            "objective": "Your goal is to fire all of the cannons. You will need to flip one of the magnifying glasses so the light is focused correctly."
+        },
+        "15": {
+            "title": "TUTORIAL: BOOM, BOOM, BANG",
+            "objective": "All you need to do is fire the cannon."
+        },
+        "16": {
+            "title": "TUTORIAL: BLASTOFF",
+            "objective": "You must light the candle."
+        },
+        "17": {
+            "title": "TUTORIAL: DOING SOME BLASTING",
+            "objective": "Your goal is to push both plungers down and set off the dynamite. Make sure you explode all dynamite that is on the playfield."
+        },
+        "18": {
+            "title": "TUTORIAL: SENDING MORT THE MOUSE HOME",
+            "objective": "Get Mort the Mouse safely to the mouse hole in the bottom right part of the screen. A broken fishbowl will attract Pokey the Cat."
+        },
+        "19": {
+            "title": "TUTORIAL: MONKEY BUSINESS",
+            "objective": "Your goal is to make both monkeys ride their bicycles."
+        },
+        "20": {
+            "title": "TUTORIAL: BRIDGING THE GAP",
+            "objective": "The basketball must cross all the gaps. To solve this puzzle you must connect two of the teeter-totters with a rope passing through the pulleys. You must also stretch an incline smaller to fill in one of the gaps."
+        },
+        "21": {
+            "title": "TUTORIAL: CLIMBING A HILL",
+            "objective": "Make the ball climb the hill and knock Pokey the Cat off the cliff. To solve this puzzle you need to place the mouse cages so that the ball rolls over them."
+        },
+        "22": {
+            "title": "TURN, TURN, TURN... POP, POP, POP",
+            "objective": "Pop any three of the four balloons. Gears that are turning will pop any balloons that come into contact with them."
+        },
+        "23": {
+            "title": "TRICK SHOOTING",
+            "objective": "Your goal is to make the three baseballs, but none of the tennis balls, go into the container on the right."
+        },
+        "24": {
+            "title": "SAVE THE BALLOONS",
+            "objective": "Don't let any of the balloons pop."
+        },
+        "25": {
+            "title": "POP TWO BALLOONS",
+            "objective": "Pop the two rightmost balloons."
+        },
+        "26": {
+            "title": "DROPPING THE BALL",
+            "objective": "You need to make the bowling ball drop down into the cave."
+        },
+        "27": {
+            "title": "POPPING BALLOONS ON THE MOON",
+            "objective": "Pop all three balloons. Note that you are on the moon."
+        },
+        "28": {
+            "title": "A BASEBALL IN EVERY POT",
+            "objective": "Your goal is to put one baseball in each of the metal pipe containers."
+        },
+        "29": {
+            "title": "WEIGHING THE SITUATION",
+            "objective": "Make the baseball fall off the bottom of the screen."
+        },
+        "30": {
+            "title": "POP ALL THE BALLOONS",
+            "objective": "Your goal is to pop both balloons."
+        },
+        "31": {
+            "title": "PUT AWAY THE BASKETBALLS",
+            "objective": "Put all the basketballs into the wooden container on the right side of the screen."
+        },
+        "32": {
+            "title": "FIVE GUN SALUTE",
+            "objective": "Your goal is to shoot all five guns."
+        },
+        "33": {
+            "title": "A FAREWELL TO BALLOONS",
+            "objective": "Pop the balloon."
+        },
+        "34": {
+            "title": "POP GOES THE WEASEL",
+            "objective": "You must get the jack-in-the-box to spring up."
+        },
+        "35": {
+            "title": "WHEEEEEEE!",
+            "objective": "Put the bowling ball into the metal basket."
+        },
+        "36": {
+            "title": "POKEY AND BOB SHOOT IT OUT",
+            "objective": "Stop the shootout between Pokey the Cat and Bob the Fish. You must let both guns fire, but you can't let the bullets hit Bob or Pokey."
+        },
+        "37": {
+            "title": "MOUSE IN THE HOUSE",
+            "objective": "Send Mort to his house on the bottom left part of the screen."
+        },
+        "38": {
+            "title": "INSIDE THE WALLS",
+            "objective": "You must put the bowling ball inside the brick walls."
+        },
+        "39": {
+            "title": "TRAP POKEY THE CAT",
+            "objective": "You must trap Pokey the Cat in the cage. You must also make the cannon ball go into the bucket."
+        },
+        "40": {
+            "title": "GOING IN THE HOLE",
+            "objective": "Make both basketballs fall into the brick hole."
+        },
+        "41": {
+            "title": "HELP POKEY GET HOME",
+            "objective": "You must help Pokey the Cat find his way home to the house in the lower right corner of the screen."
+        },
+        "42": {
+            "title": "RING OF FIRE",
+            "objective": "Explode all the dynamite."
+        },
+        "43": {
+            "title": "LOWER THE BUCKET",
+            "objective": "Your goal is to lower the bucket so that it is resting on the brick wall."
+        },
+        "44": {
+            "title": "PLAY A SET",
+            "objective": "Make the tennis ball go over the net."
+        },
+        "45": {
+            "title": "YOU GOTTA SMILE",
+            "objective": "Your goal is to pop the balloon."
+        },
+        "46": {
+            "title": "SAVE BOB THE FISH",
+            "objective": "Save Bob the Fish from the cannon ball that will smash his fishbowl. The cannon ball must fall off the bottom of the screen."
+        },
+        "47": {
+            "title": "FETCH A PAIL",
+            "objective": "Deliver the two pails down onto the metal pipes on the bottom of the screen. You must deliver one pail to each side of the screen."
+        },
+        "48": {
+            "title": "EXERCISE KELLY THE MONKEY",
+            "objective": "Kelly the Monkey is not getting enough exercise. Your goal is to make her ride her bicycle."
+        },
+        "49": {
+            "title": "FEELING A LITTLE OUT OF SORTS",
+            "objective": "Sort all the balls. Put the baseballs in the left container and the tennis balls in the right container."
+        },
+        "50": {
+            "title": "POP, POP, POP, POP, AND... POP",
+            "objective": "You must pop all five balloons."
+        },
+        "51": {
+            "title": "REPLACING BOB'S BOWL",
+            "objective": "Bob wants a new bowl. Break his bowl so he can get a replacement."
+        },
+        "52": {
+            "title": "TRAP MORT THE MOUSE",
+            "objective": "Your goal is to drop the cage onto Mort the Mouse."
+        },
+        "53": {
+            "title": "RED ALERT!",
+            "objective": "You must launch all the rockets before the outer-space villians attack planet Earth!"
+        },
+        "54": {
+            "title": "SET OFF FIREWORKS",
+            "objective": "Launch all four rockets. All of the rockets must fly off the top of the screen."
+        },
+        "55": {
+            "title": "PUNCH THE BUCKET",
+            "objective": "Your goal is to make the boxing glove punch the bucket."
+        },
+        "56": {
+            "title": "HAPPY SECOND BIRTHDAY",
+            "objective": "You must light both candles."
+        },
+        "57": {
+            "title": "LET MORT OUT OF THE BOX",
+            "objective": "Your goal is to release Mort from the brick walls. Mort must fall off the bottom of the screen."
+        },
+        "58": {
+            "title": "EXERCISE ALL FOUR MICE",
+            "objective": "Your goal is to make all four mice run in their cages at the same time."
+        },
+        "59": {
+            "title": "LOWER THE... BOOM",
+            "objective": "Your goal is to put a cannonball in the bucket, and the bucket in the hole in the brick wall."
+        },
+        "60": {
+            "title": "CAT-A-PULTING",
+            "objective": "Help Pokey join his friends down under."
+        },
+        "61": {
+            "title": "PUT MORT IN PRISON",
+            "objective": "Drop the cage onto Mort the Mouse."
+        },
+        "62": {
+            "title": "ELIMINATE THE BALLOONS",
+            "objective": "You must make all three balloons pop."
+        },
+        "63": {
+            "title": "LAUNCH ALL THE ROCKETS",
+            "objective": "Launch all three rockets so that they fly above the top of the screen."
+        },
+        "64": {
+            "title": "FIRE THE CANNON",
+            "objective": "Light and fire the cannon any way you can."
+        },
+        "65": {
+            "title": "BREAK BOB'S FISHBOWL",
+            "objective": "Make Bob's fishbowl break any way you can."
+        },
+        "66": {
+            "title": "KNOCK IT OFF",
+            "objective": "You must knock the baseball off of the small wooden wall."
+        },
+        "67": {
+            "title": "TEN, NINE, EIGHT, IGNITION SEQUENCE START...",
+            "objective": "Your goal is to make the rocket fly off the top of the screen."
+        },
+        "68": {
+            "title": "MORT-TRAP",
+            "objective": "Trap Mort in the cage."
+        },
+        "69": {
+            "title": "SHEDDING SOME LIGHT",
+            "objective": "Turn on all the lights in the house."
+        },
+        "70": {
+            "title": "SAVE THE BOB SQUAD",
+            "objective": "Save Bob the Fish and all his friends. Do not allow any of the fishbowls to be smashed."
+        },
+        "71": {
+            "title": "THE WOODEN SHAFT",
+            "objective": "Your goal is to make all the baseballs fall into the wooden shaft."
+        },
+        "72": {
+            "title": "LAYING DOWN A BUNT",
+            "objective": "Put the baseball in the bucket."
+        },
+        "73": {
+            "title": "A PIRATE'S LIFE FOR ME",
+            "objective": "All you need to do is fire the cannon."
+        },
+        "74": {
+            "title": "CHASE AWAY THE MICE",
+            "objective": "Your goal is to make all of the mice go off the bottom of the screen. Don't let the cat eat any of the mice."
+        },
+        "75": {
+            "title": "BLOW UP",
+            "objective": "Make all the dynamite blow up."
+        },
+        "76": {
+            "title": "BALLOONS IN DANGER",
+            "objective": "Do not let any of the balloons initially on the screen pop."
+        },
+        "77": {
+            "title": "GETTING THE BALLS TOGETHER",
+            "objective": "Your goal is to get the bowling ball, the basketball, and the cannonball together where the balloon is in the lower left part of the screen. You may need to clear the balloon out of this area to let the balls fit."
+        },
+        "78": {
+            "title": "FREE POOR POKEY THE CAT",
+            "objective": "You must free Pokey the Cat by lifting the cage that is trapping him. The mice need exercise, so you must also make all the mice run in their cages."
+        },
+        "79": {
+            "title": "PUT THE BALLS INTO THE BASKETS",
+            "objective": "Put the bowling ball into the taller basket and the basketball into the shorter basket."
+        },
+        "80": {
+            "title": "BASKETBALL ON THE MOON",
+            "objective": "Your goal is to make the basketball go through the hoop."
+        },
+        "81": {
+            "title": "BREAKING DOWN THE WALL",
+            "objective": "Your goal is to make the cannonball go into the bucket."
+        },
+        "82": {
+            "title": "BOUNCE, BOUNCE, BOUNCE GO THE BALLS",
+            "objective": "Transfer the basketball into the metal basket in the upper left corner of the screen."
+        },
+        "83": {
+            "title": "LIGHT MY FIRE",
+            "objective": "You must light all the candles."
+        },
+        "84": {
+            "title": "REMOVING THE PATTERN",
+            "objective": "You must put both cannonballs in the buckets, and both buckets and ALL of the rope must fall off the bottom of the screen."
+        },
+        "85": {
+            "title": "PUT THE CAGE IN THE HOLE",
+            "objective": "You must transfer the cage into the brick hole at the bottom of the screen."
+        },
+        "86": {
+            "title": "SAVE MORT FROM THE CATS",
+            "objective": "Your goal is to guide Mort the Mouse safely to his mouse hole in the lower right part of the screen."
+        },
+        "87": {
+            "title": "UP, UP, AND AWAY",
+            "objective": "Your goal is to make the rocket blast off."
+        },
+        "88": {
+            "title": "TUTORIAL: GET MEL HOME",
+            "objective": "Show one of the four 'Mels' into the house. (Note that this puzzle shows the actions of all the new parts.)"
+        },
+        "89": {
+            "title": "HORROR FLICK",
+            "objective": "Feed each of the four alligators."
+        },
+        "90": {
+            "title": "BOUNCING BALLOON",
+            "objective": "Pop the balloon between the two bumpers."
+        },
+        "91": {
+            "title": "NEW TENNIS",
+            "objective": "Put the tennis ball in the far left bucket."
+        },
+        "92": {
+            "title": "WHEN PUSH COMES TO SHOVE",
+            "objective": "Make all of the balls fall off the bottom of the screen."
+        },
+        "93": {
+            "title": "CAT BOXING",
+            "objective": "Punch Pokey Cat."
+        },
+        "94": {
+            "title": "A BETTER MOUSE TRAP",
+            "objective": "Feed Pokey Cat by letting him catch Mort Mouse."
+        },
+        "95": {
+            "title": "ON THE WAY HOME",
+            "objective": "Deliver Mel and all his friends to the house."
+        },
+        "96": {
+            "title": "CANNONBALL CHAOS",
+            "objective": "Get one of the cannonballs to fall off the screen."
+        },
+        "97": {
+            "title": "MOUSE DANCE",
+            "objective": "Keep the mice moving, but don't let them fall off the screen."
+        },
+        "98": {
+            "title": "BALLOON BREAKING",
+            "objective": "Pop the balloon."
+        },
+        "99": {
+            "title": "BUMPING UP",
+            "objective": "Shoot the cannonball out of the piped-in area."
+        },
+        "100": {
+            "title": "EIGHTBALL IN THE BOWL",
+            "objective": "Break Bob's fishbowl."
+        },
+        "101": {
+            "title": "INFILTRATION",
+            "objective": "Help Pokey Cat destroy the castle."
+        },
+        "102": {
+            "title": "PUSH",
+            "objective": "Get Mel to his home."
+        },
+        "103": {
+            "title": "SACRIFICE",
+            "objective": "Save at least 6 of the mice by getting them to their mouse hole."
+        },
+        "104": {
+            "title": "GOOD SHOT",
+            "objective": "Shoot the cannonball into the bucket."
+        },
+        "105": {
+            "title": "MORNING AEROBICS",
+            "objective": "Exercise Mort Mouse without disturbing the 'Fish Squad.'"
+        },
+        "106": {
+            "title": "DROP THE BUCKET",
+            "objective": "Drop the bucket."
+        },
+        "107": {
+            "title": "PRISON BREAK",
+            "objective": "Free Pokey Cat by lifting the cage."
+        },
+        "108": {
+            "title": "ATTACKING BOB",
+            "objective": "Break Bob's fishbowl."
+        },
+        "109": {
+            "title": "MAKING A WINDMILL TURN",
+            "objective": "Turn the windmill blades."
+        },
+        "110": {
+            "title": "FREE THE MICE",
+            "objective": "Free the mice from prison. They must all fall off the bottom of the screen."
+        },
+        "111": {
+            "title": "BOUNCE, FIRE, POP",
+            "objective": "Launch the rocket and punch Bob Fish."
+        },
+        "112": {
+            "title": "EIGHT BALL IN THE SIDE POCKET",
+            "objective": "Knock the eight ball into the left, side pocket, then seal the pocket so the ball can't get out."
+        },
+        "113": {
+            "title": "BONK THE MONKEY",
+            "objective": "Bonk the monkey's head with the bowling ball."
+        },
+        "114": {
+            "title": "TIME TO CLEAN UP",
+            "objective": "Vacuum up all of the tennis balls."
+        },
+        "115": {
+            "title": "HOLE IN THE FLOOR",
+            "objective": "Make one of the baseballs fall off the screen."
+        },
+        "116": {
+            "title": "3 POINT SHOT",
+            "objective": "Put a basketball into the pipe basket."
+        },
+        "117": {
+            "title": "AMBULANCE DRIVER",
+            "objective": "Rush Bob Fish to the hospital. Switch on the car's 'headlights' (flashlight) and start its 'motor' (turn the gear in the rear wheel)."
+        },
+        "118": {
+            "title": "TRICK SHOT",
+            "objective": "Get the basketball in the bucket."
+        },
+        "119": {
+            "title": "BALLOON EXTERMINATOR",
+            "objective": "Remove all balloons from the piped-in area."
+        },
+        "120": {
+            "title": "ALLIGATOR COUNTRY",
+            "objective": "Guide Mel safely to his home."
+        },
+        "121": {
+            "title": "THE LAUNCHING",
+            "objective": "Fire off the rocket on the right side of the screen."
+        },
+        "122": {
+            "title": "VERTICAL BOWLING",
+            "objective": "Get the bowling ball to fall off the bottom of the screen."
+        },
+        "123": {
+            "title": "MONKEY AEROBICS",
+            "objective": "Exercise Kelley Monkey."
+        },
+        "124": {
+            "title": "ROCKET LAUNCHER",
+            "objective": "Launch the rocket."
+        },
+        "125": {
+            "title": "ATTRACTING MORT",
+            "objective": "Make Mort fall into the metal pipes."
+        },
+        "126": {
+            "title": "SHOOT",
+            "objective": "Fire the cannon at the right of the screen."
+        },
+        "127": {
+            "title": "THIS SUCKS",
+            "objective": "Suck Mort into the vacuum."
+        },
+        "128": {
+            "title": "LAUNCH THE ROCKETS III",
+            "objective": "Send up the rocket."
+        },
+        "129": {
+            "title": "FANSY",
+            "objective": "Free the balloon without popping it."
+        },
+        "130": {
+            "title": "MEL FIRES THE CANNON",
+            "objective": "Fire the cannon."
+        },
+        "131": {
+            "title": "TEAM WORK",
+            "objective": "Fire off the rocket. It must fly off the top of the screen."
+        },
+        "132": {
+            "title": "COUNTDOWN TO LIFTOFF",
+            "objective": "Make the rocket fly off the top of the screen."
+        },
+        "133": {
+            "title": "TRANSPORTATION",
+            "objective": "Put the basketball into the metal container."
+        },
+        "134": {
+            "title": "ROUNDABOUT",
+            "objective": "Drop the bowling ball into the wooden bin at the bottom right of the screen."
+        },
+        "135": {
+            "title": "POKEY PLAYS PINBALL",
+            "objective": "Make the baseball fall into the bucket."
+        },
+        "136": {
+            "title": "DEMOLITION",
+            "objective": "Blow up the brick wall."
+        },
+        "137": {
+            "title": "THE TRAP",
+            "objective": "Trap the superball in the pipe cage by closing the cage after the ball enters."
+        },
+        "138": {
+            "title": "HIT 2 BUMPERS",
+            "objective": "Hit the two pinball bumpers with the cannonball."
+        },
+        "139": {
+            "title": "BOWL BREAKING",
+            "objective": "Break Bob's fishbowl."
+        },
+        "140": {
+            "title": "BALLS INTO POTS",
+            "objective": "Put one ball into each of the pipes."
+        },
+        "141": {
+            "title": "FEEDING FRENZY",
+            "objective": "Feed 1 mouse to each Ernie Alligator."
+        },
+        "142": {
+            "title": "NAILED",
+            "objective": "Prevent the balloons from popping."
+        },
+        "143": {
+            "title": "ROCKET LAUNCHER",
+            "objective": "Launch the rocket."
+        },
+        "144": {
+            "title": "BLOWING HOME",
+            "objective": "Help Mel get home."
+        },
+        "145": {
+            "title": "BALLOON EXTERMINATOR II",
+            "objective": "Get both balloons off the screen."
+        },
+        "146": {
+            "title": "DON'T EAT ME",
+            "objective": "Show Mel safely to his house."
+        },
+        "147": {
+            "title": "LIKE A GOOD NEIGHBOR",
+            "objective": "Blow up the walls of the wooden house at the right."
+        },
+        "148": {
+            "title": "BUCKET TRAINING",
+            "objective": "Fire off the rocket."
+        },
+        "149": {
+            "title": "MEL TO THE RESCUE",
+            "objective": "Escort Mel and his brother safely home."
+        },
+        "150": {
+            "title": "TEA TIME",
+            "objective": "It's tea time. Boil the water in the tea kettle."
+        },
+        "151": {
+            "title": "BASKET-BOWL",
+            "objective": "Shoot the basketball into the brick box."
+        },
+        "152": {
+            "title": "BALLOONING AROUND",
+            "objective": "Put the balloon into the pipe basket at the bottom right of the screen."
+        },
+        "153": {
+            "title": "BUCKET WORK",
+            "objective": "Send the basketball off the screen."
+        },
+        "154": {
+            "title": "COME HOME MEL",
+            "objective": "Help Mel reach his house."
+        },
+        "155": {
+            "title": "CHEESE",
+            "objective": "Guide Mort and his friends to their mouse hole."
+        },
+        "156": {
+            "title": "EXPERT: WHERE IS MY HOME?",
+            "objective": "Help Mel and his friends get home. Deliver one little guy to each house."
+        },
+        "157": {
+            "title": "EXPERT: CLEAR THE PATH",
+            "objective": "Fly both rockets off the top of the screen."
+        },
+        "158": {
+            "title": "EXPERT: 10-9-8...",
+            "objective": "Launch the rocket."
+        },
+        "159": {
+            "title": "EXPERT: CLEAR THE PATH II",
+            "objective": "Help the rocket blast off the top of the screen."
+        },
+        "160": {
+            "title": "EXPERT: A LONG WALK",
+            "objective": "Escort Mel and his friends to his house."
+        }
+    }
+}

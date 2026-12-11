@@ -1,0 +1,20 @@
+xBRZ 4x pixel-art scaling
+
+Copyright (C) Zenju (zenju AT gmx DOT de) - All Rights Reserved
+Distributed under GNU GPL version 3; see xbrz-LICENSE.txt.
+The original source's linking exception is retained in xbrz4x.mjs.
+
+Original algorithm: xBRZ 1.9, https://sourceforge.net/projects/xbrz/
+JavaScript adaptation: https://github.com/Jimbly/xbrz-js
+Revision: 2a1a3480417aa4b1d21967b99432424a8d1617ac
+C++ reference: src/xBRZ_1.9/ in the same pinned revision.
+
+Changes in this port:
+- Retain the 4x scaler, unbuffered ARGB distance function and original default thresholds.
+- Expose a pure ES module over RGBA pixel buffers; remove CommonJS and Node assertions.
+- Pack channels explicitly in ARGB order, independent of host byte order.
+- Canonicalize fully transparent pixels so hidden palette RGB does not affect edge decisions.
+- Clamp sampling at each frame's borders to keep opaque interface tiles seamless.
+  The C++ reference tests use duplicate border padding to reproduce this sampling policy.
+- Remove unused scales, RGB modes, buffered lookup tables and generic resizing utilities.
+- Apply the project's source formatting.

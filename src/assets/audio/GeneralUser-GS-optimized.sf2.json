@@ -1,0 +1,831 @@
+{
+    "mode": "notes",
+    "source": {
+        "filename": "src/assets/audio/GeneralUser-GS.sf2",
+        "bytes": 32319396,
+        "sha256": "9575028c7a1f589f5770fccc8cff2734566af40cd26ed836944e9a5152688cfe",
+        "presets": 287,
+        "instruments": 324,
+        "samples": 920
+    },
+    "subset": {
+        "filename": "src/assets/audio/GeneralUser-GS-optimized.sf2",
+        "bytes": 9522740,
+        "sha256": "50bd39b0f911bdd864104b75576a4568be0762b45db666c8dedc9fc94b2d4e47",
+        "presets": 40,
+        "instruments": 71,
+        "samples": 255
+    },
+    "reductionPercent": 70.53552609708424,
+    "melodicInstruments": 38,
+    "drumKits": 2,
+    "fallback": [],
+    "validation": {
+        "passed": true,
+        "keyVelocityCombinations": 110617
+    },
+    "presets": [
+        {
+            "patch": "melodic:0:0:0",
+            "name": "Grand Piano",
+            "program": 0,
+            "gmProgram": 1,
+            "drums": false,
+            "keys": [
+                0, 29, 31, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50,
+                51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71,
+                72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 91, 92, 93,
+                94, 98
+            ],
+            "noteVelocityCombinations": 1103
+        },
+        {
+            "patch": "melodic:0:0:45",
+            "name": "Pizzicato Strings",
+            "program": 45,
+            "gmProgram": 46,
+            "drums": false,
+            "keys": [
+                43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 56, 57, 58, 59, 60, 61, 63, 64, 66,
+                67, 68, 70
+            ],
+            "noteVelocityCombinations": 123
+        },
+        {
+            "patch": "melodic:0:0:71",
+            "name": "Clarinet",
+            "program": 71,
+            "gmProgram": 72,
+            "drums": false,
+            "keys": [
+                28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 45, 46, 47, 48, 49,
+                50, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73,
+                74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94,
+                96, 101, 103, 104
+            ],
+            "noteVelocityCombinations": 1145
+        },
+        {
+            "patch": "melodic:0:0:32",
+            "name": "Acoustic Bass",
+            "program": 32,
+            "gmProgram": 33,
+            "drums": false,
+            "keys": [
+                28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48,
+                49, 50
+            ],
+            "noteVelocityCombinations": 171
+        },
+        {
+            "patch": "melodic:0:0:113",
+            "name": "Agogo",
+            "program": 113,
+            "gmProgram": 114,
+            "drums": false,
+            "keys": [24, 29, 48, 53, 58, 62],
+            "noteVelocityCombinations": 14
+        },
+        {
+            "patch": "drum:0:0:0",
+            "name": "Standard 1",
+            "program": 0,
+            "gmProgram": 1,
+            "drums": true,
+            "keys": [
+                0, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 49, 51, 54, 55, 56, 57, 60, 61,
+                62, 63, 64, 65, 66, 67, 69, 70, 74, 75, 77, 82
+            ],
+            "noteVelocityCombinations": 631
+        },
+        {
+            "patch": "melodic:0:0:105",
+            "name": "Banjo",
+            "program": 105,
+            "gmProgram": 106,
+            "drums": false,
+            "keys": [
+                26, 27, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46
+            ],
+            "noteVelocityCombinations": 20
+        },
+        {
+            "patch": "melodic:0:0:80",
+            "name": "Square Lead",
+            "program": 80,
+            "gmProgram": 81,
+            "drums": false,
+            "keys": [
+                53, 54, 55, 56, 57, 58, 60, 61, 62, 63, 65, 66, 67, 68, 69, 70, 72, 73, 74, 75, 76,
+                77, 78, 79, 80, 81, 82, 84
+            ],
+            "noteVelocityCombinations": 161
+        },
+        {
+            "patch": "melodic:0:0:2",
+            "name": "Electric Grand Piano",
+            "program": 2,
+            "gmProgram": 3,
+            "drums": false,
+            "keys": [51, 54, 56, 58, 59, 60, 61, 63, 64, 65, 66, 68, 69, 71],
+            "noteVelocityCombinations": 410
+        },
+        {
+            "patch": "melodic:0:0:39",
+            "name": "Synth Bass 2",
+            "program": 39,
+            "gmProgram": 40,
+            "drums": false,
+            "keys": [22, 25, 27, 28, 30, 32, 33, 34, 35, 36, 37, 39, 40, 42],
+            "noteVelocityCombinations": 66
+        },
+        {
+            "patch": "melodic:0:0:34",
+            "name": "Pick Bass",
+            "program": 34,
+            "gmProgram": 35,
+            "drums": false,
+            "keys": [22, 25, 27, 28, 30, 32, 33, 34, 35, 36, 37, 39, 40, 42],
+            "noteVelocityCombinations": 14
+        },
+        {
+            "patch": "melodic:0:0:28",
+            "name": "Muted Guitar",
+            "program": 28,
+            "gmProgram": 29,
+            "drums": false,
+            "keys": [
+                43, 46, 49, 51, 52, 53, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 68, 69
+            ],
+            "noteVelocityCombinations": 226
+        },
+        {
+            "patch": "melodic:0:0:17",
+            "name": "Percussive Organ",
+            "program": 17,
+            "gmProgram": 18,
+            "drums": false,
+            "keys": [
+                56, 58, 61, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 80, 81,
+                83, 85, 87, 88, 89, 90, 92, 93, 95, 97
+            ],
+            "noteVelocityCombinations": 267
+        },
+        {
+            "patch": "melodic:0:0:66",
+            "name": "Tenor Sax",
+            "program": 66,
+            "gmProgram": 67,
+            "drums": false,
+            "keys": [53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 65, 66, 67, 68, 69, 70, 74],
+            "noteVelocityCombinations": 208
+        },
+        {
+            "patch": "melodic:0:0:21",
+            "name": "Accordion",
+            "program": 21,
+            "gmProgram": 22,
+            "drums": false,
+            "keys": [53, 55, 57, 58, 61, 62, 65, 66],
+            "noteVelocityCombinations": 102
+        },
+        {
+            "patch": "melodic:0:0:33",
+            "name": "Finger Bass",
+            "program": 33,
+            "gmProgram": 34,
+            "drums": false,
+            "keys": [
+                22, 24, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44,
+                45, 46, 48, 49, 50, 53
+            ],
+            "noteVelocityCombinations": 324
+        },
+        {
+            "patch": "melodic:0:0:30",
+            "name": "Distortion Guitar",
+            "program": 30,
+            "gmProgram": 31,
+            "drums": false,
+            "keys": [
+                44, 46, 48, 50, 51, 53, 55, 57, 58, 60, 65, 67, 68, 70, 72, 74, 75, 77, 80, 82, 84,
+                87, 89, 92, 94
+            ],
+            "noteVelocityCombinations": 74
+        },
+        {
+            "patch": "melodic:0:0:24",
+            "name": "Nylon Guitar",
+            "program": 24,
+            "gmProgram": 25,
+            "drums": false,
+            "keys": [
+                44, 45, 46, 48, 50, 51, 52, 53, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 67, 68,
+                69, 70, 71
+            ],
+            "noteVelocityCombinations": 227
+        },
+        {
+            "patch": "melodic:0:0:22",
+            "name": "Harmonica",
+            "program": 22,
+            "gmProgram": 23,
+            "drums": false,
+            "keys": [
+                62, 63, 64, 66, 67, 68, 69, 70, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84,
+                85, 86, 88, 90
+            ],
+            "noteVelocityCombinations": 84
+        },
+        {
+            "patch": "melodic:0:0:115",
+            "name": "Wood Block",
+            "program": 115,
+            "gmProgram": 116,
+            "drums": false,
+            "keys": [30, 31, 32, 33, 35, 37, 40, 46, 51, 75, 80],
+            "noteVelocityCombinations": 127
+        },
+        {
+            "patch": "melodic:0:0:25",
+            "name": "Steel Guitar",
+            "program": 25,
+            "gmProgram": 26,
+            "drums": false,
+            "keys": [56, 57, 58, 60, 63, 65, 67, 68, 70, 72, 73, 74, 75, 80, 81, 82],
+            "noteVelocityCombinations": 94
+        },
+        {
+            "patch": "melodic:0:0:1",
+            "name": "Bright Grand Piano",
+            "program": 1,
+            "gmProgram": 2,
+            "drums": false,
+            "keys": [
+                36, 38, 42, 44, 46, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63,
+                64, 65, 66, 67, 68, 69, 70, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 86,
+                87, 88, 93
+            ],
+            "noteVelocityCombinations": 250
+        },
+        {
+            "patch": "melodic:0:0:41",
+            "name": "Viola",
+            "program": 41,
+            "gmProgram": 42,
+            "drums": false,
+            "keys": [48, 50, 52, 53, 55, 59, 60, 62, 63, 64, 65, 67],
+            "noteVelocityCombinations": 38
+        },
+        {
+            "patch": "melodic:0:0:62",
+            "name": "Synth Brass 1",
+            "program": 62,
+            "gmProgram": 63,
+            "drums": false,
+            "keys": [
+                61, 62, 63, 64, 65, 67, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83,
+                84, 86, 87, 88, 89, 90, 91, 93
+            ],
+            "noteVelocityCombinations": 58
+        },
+        {
+            "patch": "melodic:0:0:57",
+            "name": "Trombone",
+            "program": 57,
+            "gmProgram": 58,
+            "drums": false,
+            "keys": [
+                40, 41, 46, 50, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69,
+                70, 71, 72, 73, 74, 75, 76, 77, 79, 80, 81, 82, 83, 84
+            ],
+            "noteVelocityCombinations": 411
+        },
+        {
+            "patch": "melodic:0:0:58",
+            "name": "Tuba",
+            "program": 58,
+            "gmProgram": 59,
+            "drums": false,
+            "keys": [29, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47],
+            "noteVelocityCombinations": 77
+        },
+        {
+            "patch": "melodic:0:0:70",
+            "name": "Bassoon",
+            "program": 70,
+            "gmProgram": 71,
+            "drums": false,
+            "keys": [
+                42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 60, 65, 67, 68
+            ],
+            "noteVelocityCombinations": 181
+        },
+        {
+            "patch": "melodic:0:0:5",
+            "name": "FM Electric Piano",
+            "program": 5,
+            "gmProgram": 6,
+            "drums": false,
+            "keys": [53, 55, 56, 57, 58, 59, 60, 61, 62, 63, 65, 67, 69],
+            "noteVelocityCombinations": 160
+        },
+        {
+            "patch": "melodic:0:0:4",
+            "name": "Tine Electric Piano",
+            "program": 4,
+            "gmProgram": 5,
+            "drums": false,
+            "keys": [69, 70, 72, 73, 74, 75, 76, 77, 79, 80, 81, 82, 83, 84, 86, 87, 88, 89],
+            "noteVelocityCombinations": 126
+        },
+        {
+            "patch": "melodic:0:0:27",
+            "name": "Clean Guitar",
+            "program": 27,
+            "gmProgram": 28,
+            "drums": false,
+            "keys": [57, 58, 60, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 74, 75, 77],
+            "noteVelocityCombinations": 171
+        },
+        {
+            "patch": "drum:0:0:1",
+            "name": "Standard 2",
+            "program": 1,
+            "gmProgram": 2,
+            "drums": true,
+            "keys": [36, 38, 42, 44, 46],
+            "noteVelocityCombinations": 13
+        },
+        {
+            "patch": "melodic:0:0:29",
+            "name": "Overdrive Guitar",
+            "program": 29,
+            "gmProgram": 30,
+            "drums": false,
+            "keys": [39, 40, 41, 48, 49, 50, 51, 53, 54, 55, 56, 58, 59],
+            "noteVelocityCombinations": 13
+        },
+        {
+            "patch": "melodic:0:0:114",
+            "name": "Steel Drums",
+            "program": 114,
+            "gmProgram": 115,
+            "drums": false,
+            "keys": [
+                41, 45, 46, 48, 50, 51, 53, 55, 57, 58, 60, 61, 62, 63, 65, 67, 68, 69, 70, 72, 74
+            ],
+            "noteVelocityCombinations": 138
+        },
+        {
+            "patch": "melodic:0:0:116",
+            "name": "Taiko Drum",
+            "program": 116,
+            "gmProgram": 117,
+            "drums": false,
+            "keys": [36, 41],
+            "noteVelocityCombinations": 11
+        },
+        {
+            "patch": "melodic:0:0:26",
+            "name": "Jazz Guitar",
+            "program": 26,
+            "gmProgram": 27,
+            "drums": false,
+            "keys": [
+                55, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76,
+                77, 79
+            ],
+            "noteVelocityCombinations": 343
+        },
+        {
+            "patch": "melodic:0:0:65",
+            "name": "Alto Sax",
+            "program": 65,
+            "gmProgram": 66,
+            "drums": false,
+            "keys": [
+                53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74,
+                75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88
+            ],
+            "noteVelocityCombinations": 162
+        },
+        {
+            "patch": "melodic:0:0:59",
+            "name": "Muted Trumpet",
+            "program": 59,
+            "gmProgram": 60,
+            "drums": false,
+            "keys": [63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 79, 80],
+            "noteVelocityCombinations": 124
+        },
+        {
+            "patch": "melodic:0:0:56",
+            "name": "Trumpet",
+            "program": 56,
+            "gmProgram": 57,
+            "drums": false,
+            "keys": [
+                63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82
+            ],
+            "noteVelocityCombinations": 96
+        },
+        {
+            "patch": "melodic:0:0:112",
+            "name": "Tinker Bell",
+            "program": 112,
+            "gmProgram": 113,
+            "drums": false,
+            "keys": [67],
+            "noteVelocityCombinations": 8
+        },
+        {
+            "patch": "melodic:0:0:104",
+            "name": "Sitar",
+            "program": 104,
+            "gmProgram": 105,
+            "drums": false,
+            "keys": [62, 63, 65, 66, 67, 68, 71, 72, 74, 75, 77, 78, 79],
+            "noteVelocityCombinations": 294
+        }
+    ],
+    "songs": [
+        {
+            "filename": "TIM.MID",
+            "sha256": "68e459bbc1136301efb8e6f2e7a81268127c028bdd5e8491ce52f9038e4abaa2",
+            "durationSeconds": 19.199999999999964,
+            "noteOns": 730,
+            "controllers": [7, 10],
+            "presets": [
+                "melodic:0:0:0",
+                "melodic:0:0:45",
+                "melodic:0:0:71",
+                "melodic:0:0:32",
+                "melodic:0:0:113"
+            ],
+            "instruments": [
+                "Grand Piano",
+                "Pizzicato Strings",
+                "Clarinet",
+                "Acoustic Bass",
+                "Agogo"
+            ]
+        },
+        {
+            "filename": "TIM_EURO.MID",
+            "sha256": "3ca40af89468c86a14acac3334ec3f2e7f002c942a34fed202f30468018d44a7",
+            "durationSeconds": 76.79999999999984,
+            "noteOns": 4110,
+            "controllers": [7, 10],
+            "presets": ["melodic:0:0:0", "drum:0:0:0", "melodic:0:0:105", "melodic:0:0:80"],
+            "instruments": ["Grand Piano", "Standard 1", "Banjo", "Square Lead"]
+        },
+        {
+            "filename": "TIM_FUNK.MID",
+            "sha256": "017af81038eb5905cb96ead0ed111d1c612a7e227c7b32db20cb090bda067ec4",
+            "durationSeconds": 38.40000000000011,
+            "noteOns": 2852,
+            "controllers": [7, 10],
+            "presets": [
+                "drum:0:0:0",
+                "melodic:0:0:0",
+                "melodic:0:0:2",
+                "melodic:0:0:39",
+                "melodic:0:0:34"
+            ],
+            "instruments": [
+                "Standard 1",
+                "Grand Piano",
+                "Electric Grand Piano",
+                "Synth Bass 2",
+                "Pick Bass"
+            ]
+        },
+        {
+            "filename": "TIM_REGG.MID",
+            "sha256": "781512886defe82da770c7cc96826db8cb4b0d1df0fdd7ab23feb89df412ab87",
+            "durationSeconds": 64.00000000000003,
+            "noteOns": 2109,
+            "controllers": [7, 10],
+            "presets": ["drum:0:0:0", "melodic:0:0:28", "melodic:0:0:34", "melodic:0:0:17"],
+            "instruments": ["Standard 1", "Muted Guitar", "Pick Bass", "Percussive Organ"]
+        },
+        {
+            "filename": "TIM_ZYDI.MID",
+            "sha256": "629860c3024f83249fc8f9a539c4c12a24bb58dbe4b165033545b666dfe994c6",
+            "durationSeconds": 37.37805258958315,
+            "noteOns": 2022,
+            "controllers": [7, 10],
+            "presets": [
+                "melodic:0:0:66",
+                "drum:0:0:0",
+                "melodic:0:0:0",
+                "melodic:0:0:21",
+                "melodic:0:0:33"
+            ],
+            "instruments": ["Tenor Sax", "Standard 1", "Grand Piano", "Accordion", "Finger Bass"]
+        },
+        {
+            "filename": "TIM_ROCK.MID",
+            "sha256": "d3c2fa8c460e462f12eaf6e23ee55d8d470a1475ca6b423b5f3f80542150dcca",
+            "durationSeconds": 59.9999999999993,
+            "noteOns": 2904,
+            "controllers": [7, 10, 64],
+            "presets": [
+                "melodic:0:0:0",
+                "melodic:0:0:30",
+                "drum:0:0:0",
+                "melodic:0:0:33",
+                "melodic:0:0:80"
+            ],
+            "instruments": [
+                "Grand Piano",
+                "Distortion Guitar",
+                "Standard 1",
+                "Finger Bass",
+                "Square Lead"
+            ]
+        },
+        {
+            "filename": "TIM_WEST.MID",
+            "sha256": "04a71b7270db1dccd8796bb997d06d4b271009220467cdd2b05947723159afb3",
+            "durationSeconds": 34.00000000000006,
+            "noteOns": 592,
+            "controllers": [7, 10],
+            "presets": [
+                "melodic:0:0:33",
+                "melodic:0:0:24",
+                "melodic:0:0:22",
+                "melodic:0:0:115",
+                "melodic:0:0:0",
+                "melodic:0:0:25"
+            ],
+            "instruments": [
+                "Finger Bass",
+                "Nylon Guitar",
+                "Harmonica",
+                "Wood Block",
+                "Grand Piano",
+                "Steel Guitar"
+            ]
+        },
+        {
+            "filename": "TIM_BLUZ.MID",
+            "sha256": "d47d383458cdf1899211de18545357a99d76af283bbfaa9e1377bdcc7126cc8d",
+            "durationSeconds": 82.28563199999941,
+            "noteOns": 2495,
+            "controllers": [1, 7, 10, 64],
+            "presets": [
+                "melodic:0:0:0",
+                "melodic:0:0:33",
+                "drum:0:0:0",
+                "melodic:0:0:1",
+                "melodic:0:0:22"
+            ],
+            "instruments": [
+                "Grand Piano",
+                "Finger Bass",
+                "Standard 1",
+                "Bright Grand Piano",
+                "Harmonica"
+            ]
+        },
+        {
+            "filename": "TIM_CLAS.MID",
+            "sha256": "33953fd368a39e8e9a880d0644669d43c3fe3aba6fe19a09a98c82b36e18012b",
+            "durationSeconds": 43.99999999999995,
+            "noteOns": 1076,
+            "controllers": [1, 7, 10],
+            "presets": ["melodic:0:0:0", "melodic:0:0:41"],
+            "instruments": ["Grand Piano", "Viola"]
+        },
+        {
+            "filename": "TIM_SLSA.MID",
+            "sha256": "7a8991cd0f0a9c6877c1c397be41ff2c42504346866a342fb0a6cd38057e957f",
+            "durationSeconds": 45.65839199999999,
+            "noteOns": 2093,
+            "controllers": [7, 10],
+            "presets": [
+                "melodic:0:0:0",
+                "drum:0:0:0",
+                "melodic:0:0:62",
+                "melodic:0:0:57",
+                "melodic:0:0:33",
+                "melodic:0:0:1"
+            ],
+            "instruments": [
+                "Grand Piano",
+                "Standard 1",
+                "Synth Brass 1",
+                "Trombone",
+                "Finger Bass",
+                "Bright Grand Piano"
+            ]
+        },
+        {
+            "filename": "TIM_PLKA.MID",
+            "sha256": "95b82948ee37c1c5bbafb4a5585325051fec0186df260a122936a1cd98fbfad8",
+            "durationSeconds": 47.766967999999835,
+            "noteOns": 3088,
+            "controllers": [7, 10],
+            "presets": [
+                "melodic:0:0:0",
+                "drum:0:0:0",
+                "melodic:0:0:58",
+                "melodic:0:0:70",
+                "melodic:0:0:71",
+                "melodic:0:0:24"
+            ],
+            "instruments": [
+                "Grand Piano",
+                "Standard 1",
+                "Tuba",
+                "Bassoon",
+                "Clarinet",
+                "Nylon Guitar"
+            ]
+        },
+        {
+            "filename": "TIM_CRUZ.MID",
+            "sha256": "f009a080b5aa5e780784ea2152dfc02262552632a2cb60f81c45b545cab7ef51",
+            "durationSeconds": 63.83102978541647,
+            "noteOns": 2746,
+            "controllers": [7, 10],
+            "presets": [
+                "melodic:0:0:5",
+                "drum:0:0:0",
+                "melodic:0:0:0",
+                "melodic:0:0:33",
+                "melodic:0:0:28"
+            ],
+            "instruments": [
+                "FM Electric Piano",
+                "Standard 1",
+                "Grand Piano",
+                "Finger Bass",
+                "Muted Guitar"
+            ]
+        },
+        {
+            "filename": "TIM_ROK2.MID",
+            "sha256": "02590cc533737389972ba3bd931ca0674e77463a8c22c66f4345e76947927983",
+            "durationSeconds": 34.285696000000144,
+            "noteOns": 1718,
+            "controllers": [7, 10],
+            "presets": [
+                "melodic:0:0:0",
+                "drum:0:0:0",
+                "melodic:0:0:33",
+                "melodic:0:0:28",
+                "melodic:0:0:17"
+            ],
+            "instruments": [
+                "Grand Piano",
+                "Standard 1",
+                "Finger Bass",
+                "Muted Guitar",
+                "Percussive Organ"
+            ]
+        },
+        {
+            "filename": "TIM_RMNT.MID",
+            "sha256": "e2fe00935668edf3b35ef699622f1f958d4ebd4a923c9ac40dc85afae1a6a2cf",
+            "durationSeconds": 51.81517487083347,
+            "noteOns": 636,
+            "controllers": [7, 10],
+            "presets": ["melodic:0:0:0", "melodic:0:0:71"],
+            "instruments": ["Grand Piano", "Clarinet"]
+        },
+        {
+            "filename": "TIM_FUSN.MID",
+            "sha256": "6ebc2671cef7669a502309433917421701205da5eb43aebbfda0420b5f48c501",
+            "durationSeconds": 58.317687999999734,
+            "noteOns": 3132,
+            "controllers": [7, 10],
+            "presets": [
+                "melodic:0:0:0",
+                "drum:0:0:0",
+                "melodic:0:0:4",
+                "melodic:0:0:33",
+                "melodic:0:0:27"
+            ],
+            "instruments": [
+                "Grand Piano",
+                "Standard 1",
+                "Tine Electric Piano",
+                "Finger Bass",
+                "Clean Guitar"
+            ]
+        },
+        {
+            "filename": "TIM_METL.MID",
+            "sha256": "376d0ef0fba3eca32c57ab70b11aff76bf1f435176f2afad3943b64a1fff50df",
+            "durationSeconds": 25.9459199999999,
+            "noteOns": 1690,
+            "controllers": [7, 10],
+            "presets": [
+                "melodic:0:0:0",
+                "drum:0:0:0",
+                "melodic:0:0:30",
+                "drum:0:0:1",
+                "melodic:0:0:1",
+                "melodic:0:0:29",
+                "melodic:0:0:33"
+            ],
+            "instruments": [
+                "Grand Piano",
+                "Standard 1",
+                "Distortion Guitar",
+                "Standard 2",
+                "Bright Grand Piano",
+                "Overdrive Guitar",
+                "Finger Bass"
+            ]
+        },
+        {
+            "filename": "TIM_CRBN.MID",
+            "sha256": "eb3a6bb694dc2e78af6d903d2d152e4e71393911565acfd80b0a1150ef0568e3",
+            "durationSeconds": 50.52623999999981,
+            "noteOns": 1925,
+            "controllers": [7],
+            "presets": [
+                "melodic:0:0:0",
+                "melodic:0:0:114",
+                "melodic:0:0:113",
+                "melodic:0:0:116",
+                "drum:0:0:0"
+            ],
+            "instruments": ["Grand Piano", "Steel Drums", "Agogo", "Taiko Drum", "Standard 1"]
+        },
+        {
+            "filename": "TIM_SPLN.MID",
+            "sha256": "29124d3b3bdc39d016340c967ae7b79bdd5b816be28b1b72840b79dc9dc404b8",
+            "durationSeconds": 63.999936000000055,
+            "noteOns": 2323,
+            "controllers": [7],
+            "presets": [
+                "melodic:0:0:0",
+                "drum:0:0:0",
+                "melodic:0:0:32",
+                "melodic:0:0:26",
+                "melodic:0:0:65",
+                "melodic:0:0:66",
+                "melodic:0:0:59",
+                "melodic:0:0:71"
+            ],
+            "instruments": [
+                "Grand Piano",
+                "Standard 1",
+                "Acoustic Bass",
+                "Jazz Guitar",
+                "Alto Sax",
+                "Tenor Sax",
+                "Muted Trumpet",
+                "Clarinet"
+            ]
+        },
+        {
+            "filename": "TIM_MILR.MID",
+            "sha256": "a89aca29a9dc098157bec822bccc4f62cc83817990e7fa3e919b68670f38829d",
+            "durationSeconds": 82.10579789375085,
+            "noteOns": 3626,
+            "controllers": [7, 10],
+            "presets": [
+                "melodic:0:0:57",
+                "drum:0:0:0",
+                "melodic:0:0:0",
+                "melodic:0:0:71",
+                "melodic:0:0:32",
+                "melodic:0:0:56",
+                "melodic:0:0:59"
+            ],
+            "instruments": [
+                "Trombone",
+                "Standard 1",
+                "Grand Piano",
+                "Clarinet",
+                "Acoustic Bass",
+                "Trumpet",
+                "Muted Trumpet"
+            ]
+        },
+        {
+            "filename": "TIM_JNGL.MID",
+            "sha256": "2873e129a2ca56039fed6cd6c46f989d3f384aa0c89a5d5268e94da972aee658",
+            "durationSeconds": 68.00000000000016,
+            "noteOns": 2108,
+            "controllers": [7],
+            "presets": ["melodic:0:0:0", "drum:0:0:0", "melodic:0:0:115", "melodic:0:0:112"],
+            "instruments": ["Grand Piano", "Standard 1", "Wood Block", "Tinker Bell"]
+        },
+        {
+            "filename": "TIM_EAST.MID",
+            "sha256": "825c2ed26c2e1ae99019e0eda2ae4ecb158d86941bbf22167206325584151e79",
+            "durationSeconds": 38.400000000000006,
+            "noteOns": 1536,
+            "controllers": [7, 10],
+            "presets": ["melodic:0:0:0", "drum:0:0:0", "melodic:0:0:104"],
+            "instruments": ["Grand Piano", "Standard 1", "Sitar"]
+        }
+    ]
+}

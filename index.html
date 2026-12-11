@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="color-scheme" content="dark" />
+        <title>The Even More Incredible Machine</title>
+        <link rel="icon" href="data:," />
+        <link rel="stylesheet" href="./src/style.css" />
+        <script type="module" src="./src/main.mjs"></script>
+    </head>
+    <body>
+        <details id="settings" class="settings">
+            <summary aria-label="Game menu" title="Game menu">
+                <span class="settings-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="settings-menu" role="group" aria-label="Game menu"></div>
+        </details>
+        <main>
+            <canvas
+                id="game"
+                width="640"
+                height="440"
+                tabindex="0"
+                aria-label="The Even More Incredible Machine game"
+            >
+                This game requires a browser with Canvas 2D support.
+            </canvas>
+        </main>
+    </body>
+</html>
