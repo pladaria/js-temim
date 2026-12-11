@@ -2,6 +2,7 @@ import { Demonstration, PublisherIntro } from './game/scenes.mjs';
 import { Score } from './game/score.mjs';
 import { decodePassword, encodePassword } from './game/password.mjs';
 import { configuration } from './configuration.mjs';
+import { PuzzleList } from './input/puzzle-list.mjs';
 import { Resources } from './resources.mjs';
 import { World } from './game/world.mjs';
 import { Editor, PLAYFIELD } from './game/editor.mjs';
@@ -73,7 +74,8 @@ export class TemimApp {
         this.world = null;
         this.editor = null;
         this.dialog = null;
-        this.page = 0;
+        this.puzzleList = new PuzzleList();
+        this.puzzleListTouch = null;
         this.selectionId = this.save.data.currentPuzzle;
         this.inventoryPage = 0;
         this.catalogPage = 0;
@@ -104,6 +106,7 @@ export class TemimApp {
         this.draw();
         try {
             await this.resources.load();
+            this.puzzleList = new PuzzleList(this.resources.puzzles.length);
             this.publisherIntro = new PublisherIntro(this.audio);
             this.sceneAccumulator = 0;
             this.screen = Screen.STARTUP;
@@ -122,6 +125,10 @@ export class TemimApp {
         this.canvas.addEventListener(
             'pointermove',
             (event) => {
+                if (this.puzzleListTouch) {
+                    this.movePuzzleListTouch(event);
+                    return;
+                }
                 Object.assign(this.pointer, this.coordinates(event), { inside: true });
                 if (this.slider) this.updateSlider(this.slider);
                 if (this.editor?.resizing)
@@ -145,6 +152,10 @@ export class TemimApp {
             options,
         );
         const release = (event) => {
+            if (this.puzzleListTouch) {
+                this.endPuzzleListTouch(event);
+                return;
+            }
             const button = this.heldButton;
             this.heldButton = null;
             this.pressedAction = null;
@@ -171,10 +182,19 @@ export class TemimApp {
             this.canvas.addEventListener(name, release, options);
         }
         this.canvas.addEventListener('contextmenu', (event) => event.preventDefault(), options);
+        this.canvas.addEventListener('dblclick', (event) => this.doubleClick(event), options);
         this.canvas.addEventListener(
             'wheel',
             (event) => {
-                if (!this.world || this.screen !== Screen.MACHINE || this.pointer.x < 568) return;
+                const point = this.coordinates(event);
+                if (this.screen === Screen.PUZZLES && !this.dialog && !this.suspended) {
+                    if (!this.puzzleList.contains(point.x, point.y) || event.ctrlKey) return;
+                    event.preventDefault();
+                    const scale = this.canvas.getBoundingClientRect().height / this.options.height;
+                    this.puzzleList.wheel(event.deltaY, event.deltaMode, scale);
+                    return;
+                }
+                if (!this.world || this.screen !== Screen.MACHINE || point.x < 568) return;
                 event.preventDefault();
                 this.changeInventory(Math.sign(event.deltaY));
             },
@@ -210,6 +230,7 @@ export class TemimApp {
     }
 
     pointerDown(event) {
+        if (this.puzzleListTouch) return;
         this.audio.unlock();
         Object.assign(this.pointer, this.coordinates(event), { inside: true });
         this.canvas.focus();
@@ -242,6 +263,29 @@ export class TemimApp {
             return;
         }
         const { x, y } = this.pointer;
+        if (
+            event.pointerType === 'touch' &&
+            this.screen === Screen.PUZZLES &&
+            this.puzzleList.contains(x, y)
+        ) {
+            event.preventDefault();
+            this.puzzleListTouch = {
+                pointerId: event.pointerId,
+                startClientX: event.clientX,
+                startClientY: event.clientY,
+                startY: y,
+                offset: this.puzzleList.offset,
+                id: this.puzzleList.idAt(x, y),
+                moved: false,
+            };
+            this.canvas.setPointerCapture(event.pointerId);
+            return;
+        }
+        if (this.screen === Screen.PUZZLES && this.puzzleList.contains(x, y)) {
+            const id = this.puzzleList.idAt(x, y);
+            if (id !== null) this.command(`select:${id}`);
+            return;
+        }
         const region = this.ui.hit(x, y);
         if (region) {
             if (
@@ -319,6 +363,48 @@ export class TemimApp {
         if (part && this.editor.beginDrag(part.id, worldX, worldY)) {
             this.canvas.setPointerCapture(event.pointerId);
         } else if (!part) this.editor.selection = null;
+    }
+
+    doubleClick(event) {
+        if (event.button !== 0 || this.screen !== Screen.PUZZLES || this.dialog || this.suspended)
+            return;
+        const { x, y } = this.coordinates(event);
+        const id = this.puzzleList.idAt(x, y);
+        if (id === null || id > this.save.data.highestUnlocked) return;
+        event.preventDefault();
+        this.command(`select:${id}`);
+        this.command('choose-puzzle');
+    }
+
+    movePuzzleListTouch(event) {
+        const touch = this.puzzleListTouch;
+        if (event.pointerId !== touch.pointerId) return;
+        if (this.screen !== Screen.PUZZLES || this.dialog) {
+            this.puzzleListTouch = null;
+            return;
+        }
+        const point = this.coordinates(event);
+        Object.assign(this.pointer, point, { inside: true });
+        if (Math.hypot(event.clientX - touch.startClientX, event.clientY - touch.startClientY) >= 6)
+            touch.moved = true;
+        if (touch.moved) this.puzzleList.scrollTo(touch.offset + touch.startY - point.y);
+    }
+
+    endPuzzleListTouch(event) {
+        const touch = this.puzzleListTouch;
+        if (event && event.pointerId !== touch.pointerId) return;
+        if (event?.type === 'pointerup') this.movePuzzleListTouch(event);
+        this.puzzleListTouch = null;
+        if (
+            event?.type === 'pointerup' &&
+            this.screen === Screen.PUZZLES &&
+            !this.dialog &&
+            !touch.moved &&
+            touch.id !== null
+        ) {
+            const { x, y } = this.coordinates(event);
+            if (this.puzzleList.idAt(x, y) === touch.id) this.command(`select:${touch.id}`);
+        }
     }
 
     pressButton(action, event) {
@@ -580,7 +666,7 @@ export class TemimApp {
             case 'puzzles':
                 this.stop();
                 this.selectionId = this.world?.puzzle.id ?? this.save.data.currentPuzzle;
-                this.page = Math.trunc((this.selectionId - 1) / 21);
+                this.puzzleList.show(this.selectionId);
                 this.passwordFocus = false;
                 this.passwordText = '';
                 this.screen = Screen.PUZZLES;
@@ -588,10 +674,10 @@ export class TemimApp {
                 this.pendingPart = null;
                 break;
             case 'previous':
-                this.page = Math.max(0, this.page - 1);
+                this.puzzleList.scrollPage(-1);
                 break;
             case 'next':
-                this.page = Math.min(7, this.page + 1);
+                this.puzzleList.scrollPage(1);
                 break;
             case 'choose-puzzle':
                 this.openPuzzle(this.selectionId);
@@ -773,7 +859,7 @@ export class TemimApp {
         if (!decoded) this.showDialog(TEXT.badPasswordTitle, TEXT.badPassword);
         else {
             this.selectionId = decoded.id;
-            this.page = Math.trunc((decoded.id - 1) / 21);
+            this.puzzleList.show(decoded.id);
             this.passwordFocus = false;
             this.save.data.highestUnlocked = Math.max(this.save.data.highestUnlocked, decoded.id);
             this.save.data.score = decoded.score;

@@ -73,20 +73,20 @@ export async function checkButtons({ evaluate, send }) {
         // Advance the hold clock explicitly so tests do not depend on host rendering speed.
         await evaluate('temim.suspended = true');
         await command('puzzles');
-        await evaluate('temim.page = 1; temim.draw()');
+        await evaluate('temim.puzzleList.scrollTo(210); temim.draw()');
         let button = await press('previous');
         await sprite(38, 468, 70);
-        assert.equal(await evaluate('temim.page'), 0);
+        assert.equal(await evaluate('temim.puzzleList.offset'), 0);
         await release(button);
-        assert.equal(await evaluate('temim.page'), 0);
+        assert.equal(await evaluate('temim.puzzleList.offset'), 0);
         button = await press('next');
         await sprite(40, 468, 272);
         await evaluate('temim.updateButtonRepeat(219)');
-        assert.equal(await evaluate('temim.page'), 1);
+        assert.equal(await evaluate('temim.puzzleList.offset'), 210);
         await evaluate('temim.updateButtonRepeat(1)');
-        assert.equal(await evaluate('temim.page'), 2);
+        assert.equal(await evaluate('temim.puzzleList.offset'), 420);
         await release(button);
-        assert.equal(await evaluate('temim.page'), 2, 'Release must not page twice');
+        assert.equal(await evaluate('temim.puzzleList.offset'), 420, 'Release must not page twice');
         button = await press('choose-puzzle');
         await sprite(17, 512, 302);
         await mouse('mouseMoved', 450, 310);

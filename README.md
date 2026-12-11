@@ -11,10 +11,12 @@ effects, freeform editing and local saves. See
 
 - High-resolution font rendering
 - Game text translated into multiple languages.
+- Puzzle list scrolling with the mouse wheel or one finger, and double-click to open unlocked
+  levels.
 - Enhanced MIDI playback with [SpessaSynth](https://github.com/spessasus/spessasynth_core) and the
   [GeneralUser GS instrument bank](https://github.com/mrbumpy409/GeneralUser-GS).
 - Automatic local saves for progress, designs and preferences.
-- Manual-based copy-protection check removed.
+- Copy-protection check removed.
 
 ## Run
 

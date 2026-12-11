@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { checkGraphics } from '../test/browser-graphics.mjs';
 import { checkButtons } from '../test/browser-buttons.mjs';
+import { checkPuzzleList } from '../test/browser-puzzle-list.mjs';
 import { checkAudio } from '../test/browser-audio.mjs';
 import { checkLocalization } from '../test/browser-localization.mjs';
 import { checkLanguages } from '../test/browser-languages.mjs';
@@ -140,6 +141,7 @@ try {
     const panelImage = await screenshot('control-panel');
     const graphics = await evaluate(`(${checkGraphics.toString()})(temim)`);
     const buttons = await checkButtons({ evaluate, send });
+    const puzzleList = await checkPuzzleList({ evaluate, send });
     const localization = await evaluate(`(${checkLocalization.toString()})(temim)`);
     await click(400, 150);
     assert.equal(await evaluate('temim.screen'), 'machine');
@@ -375,6 +377,7 @@ try {
                 backingCanvas,
                 graphics,
                 buttons,
+                puzzleList,
                 localization,
                 languages,
                 puzzlesRendered: rendered,

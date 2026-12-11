@@ -114,7 +114,7 @@ export async function checkGraphics(app) {
     };
     const puzzle = app.world.puzzle;
     two.ui.plaque(`PUZZLE ${puzzle.id}: ${puzzle.title}`, 60, 39, 444);
-    check(labels[0].y === 45 && labels[1].y === 44, 'Plaque coordinates must match 1060:025a');
+    check(labels[0].y === 45.5 && labels[1].y === 44.5, 'Preserve half-pixel plaque alignment');
     check(labels[1].x === labels[0].x + 1, 'Preserve the original one-pixel highlight');
     labels.length = 0;
     two.ui.paragraph(puzzle.objective, 276, 260, 248, 68);

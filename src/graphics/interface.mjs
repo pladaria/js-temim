@@ -1,4 +1,5 @@
 import { ORIGINAL_INTERFACE } from '../data/interface.mjs';
+import { PUZZLE_LIST } from '../input/puzzle-list.mjs';
 import {
     texts as TEXT,
     formatText,
@@ -21,6 +22,7 @@ const ASSET = Object.freeze({
     HANDLES: 80,
 });
 const COLOR = ORIGINAL_INTERFACE.palette;
+const PLAQUE_TEXT_OFFSET_Y = 0.5;
 const PANEL_LABEL_BASELINE = 14;
 // Glyph rectangles inside the three original, prelettered control-panel plaques.
 const PANEL_LABEL_GLYPHS = Object.freeze({
@@ -65,7 +67,9 @@ export class InterfaceRenderer {
         this.context.textBaseline = 'top';
         // 1040:0b3c removes GDI's internal leading to address the character box.
         // Canvas 'top' already addresses the em box: do not subtract a GDI offset.
-        this.context.fillText(text, Math.round(x), Math.round(y), maxWidth);
+        // Snap to backing pixels so high-resolution text can use fractional game coordinates.
+        const pixelY = Math.round(y * this.renderScale) / this.renderScale;
+        this.context.fillText(text, Math.round(x), pixelY, maxWidth);
     }
 
     clip(x, y, width, height, draw) {
@@ -211,8 +215,8 @@ export class InterfaceRenderer {
         const maxWidth = width - 32;
         const extent = Math.min(maxWidth, this.context.measureText(text).width);
         const left = x + ((width - extent) >> 1);
-        this.text(text, left - 1, y + 6, { color: COLOR[15], maxWidth });
-        this.text(text, left, y + 5, { color: COLOR[5], maxWidth });
+        this.text(text, left - 1, y + 6 + PLAQUE_TEXT_OFFSET_Y, { color: COLOR[15], maxWidth });
+        this.text(text, left, y + 5 + PLAQUE_TEXT_OFFSET_Y, { color: COLOR[5], maxWidth });
     }
 
     panelLabel(frameIndex, text, x, y) {
@@ -516,22 +520,28 @@ export class InterfaceRenderer {
         this.image(37 + pressed('previous'), 468, 70);
         this.image(39 + pressed('next'), 468, 272);
         this.image(16 + pressed('choose-puzzle'), 512, 302);
-        this.inset(48, 72, 400, 216, COLOR[0]);
-        const start = app.page * 21 + 1;
+        const list = PUZZLE_LIST;
+        this.inset(list.left, list.top, list.width, list.height, COLOR[0]);
         const current = app.selectionId ?? app.world?.puzzle.id ?? 1;
-        for (let index = 0; index < 21; index++) {
-            const puzzle = app.resources.puzzles[start + index - 1];
-            if (!puzzle) break;
+        const bottom = list.textTop + app.puzzleList.pageHeight;
+        for (const { id, y } of app.puzzleList.visibleRows) {
+            const puzzle = app.resources.puzzles[id - 1];
             const color =
-                puzzle.id === current
+                id === current
                     ? COLOR[15]
-                    : puzzle.id < app.save.data.highestUnlocked
+                    : id <= app.save.data.highestUnlocked
                       ? COLOR[10]
                       : COLOR[12];
-            this.clip(48, 72, 400, 216, () => {
-                this.text(puzzleHeading(puzzle), 52, 76 + index * 10, { color });
+            this.clip(list.left, list.textTop, list.width, app.puzzleList.pageHeight, () => {
+                this.text(puzzleHeading(puzzle), list.textLeft, y, { color });
             });
-            this.region(48, 76 + index * 10, 448, 85 + index * 10, `select:${puzzle.id}`);
+            this.region(
+                list.left,
+                Math.max(list.textTop, y),
+                list.left + list.width - 1,
+                Math.min(bottom, y + list.rowHeight) - 1,
+                `select:${id}`,
+            );
         }
         this.inset(144, 316, 304, 16, COLOR[0]);
         const caret =
@@ -588,8 +598,16 @@ export class InterfaceRenderer {
             this.plaque(TEXT.newPassword, 184, 196, 208);
             this.plaque(app.victory.password, 184, 216, 208);
         }
-        this.text(TEXT.clickToContinue, 211, 238, { color: COLOR[0] });
-        this.text(TEXT.clickToContinue, 212, 237, { color: COLOR[15] });
+        this.text(TEXT.clickToContinue, 287, 238, {
+            color: COLOR[0],
+            align: 'center',
+            maxWidth: 208,
+        });
+        this.text(TEXT.clickToContinue, 288, 237, {
+            color: COLOR[15],
+            align: 'center',
+            maxWidth: 208,
+        });
     }
 
     // 1060:0991. Original timber/paper message box, without Windows title chrome.
