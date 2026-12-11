@@ -70,11 +70,21 @@ export function rollOnSurface(body, timeScale = 1) {
         Math.abs(Math.imul(c, signed(Math.imul(normal, friction) >>> 8)) >> 14) +
         (body.part.flags & 0x20 ? 32 : 2);
     const downhill = Math.imul(signed(Math.imul(s, Math.abs(acceleration)) >> 14), Math.abs(c));
+    // Rolling resistance contains a velocity-proportional term on uphill surfaces.
+    // Fractional powers of the original affine update preserve its decay per 55 ms;
+    // multiplying that term directly by dt weakens resistance at higher update rates.
+    const decay = aligned ? (Math.abs(c * s) / (16384 * 16384)) * (friction / 256) : 0;
+    const responseTime =
+        timeScale === 1
+            ? 1
+            : decay > 0
+              ? -Math.expm1(Math.log1p(-decay) * timeScale) / decay
+              : timeScale;
     const horizontal =
         timeScale === 1
             ? signed(body.velocityX + signed(downhill >> 14))
-            : body.velocityX + signed(downhill >> 14) * timeScale;
-    const scaledResistance = resistance * timeScale;
+            : body.velocityX + signed(downhill >> 14) * responseTime;
+    const scaledResistance = resistance * responseTime;
     body.velocityX =
         horizontal < 0
             ? Math.min(0, horizontal + scaledResistance)

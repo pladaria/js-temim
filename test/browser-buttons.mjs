@@ -153,6 +153,16 @@ export async function checkButtons({ evaluate, send }) {
             temim.suspended = false;
             const key = value => temim.keyDown(new KeyboardEvent('keydown',
                 { key: value, cancelable: true }));
+            const preferences = JSON.stringify(temim.save.data.preferences);
+            for (const modifier of ['ctrlKey', 'metaKey']) {
+                for (const value of ['s', 'm', 'S', 'M']) {
+                    const event = new KeyboardEvent('keydown',
+                        { key: value, [modifier]: true, cancelable: true });
+                    temim.keyDown(event);
+                    if (event.defaultPrevented ||
+                        JSON.stringify(temim.save.data.preferences) !== preferences) return false;
+                }
+            }
             for (const [label, shortcut] of [['Continue', 'c'], ['Replay', 'r'], ['Advance', 'a']]) {
                 temim.showDialog('Shortcut', 'Shortcut');
                 temim.dialog.buttons = [{ label, action: 'close' }];

@@ -5,6 +5,7 @@
     "type": "module",
     "scripts": {
         "start": "node scripts/serve.mjs",
+        "publish": "node scripts/publish.mjs",
         "test": "node --test test/*.test.mjs",
         "extract:tables": "python3 scripts/extract-part-tables.py",
         "format": "prettier --write src scripts test docs README.md package.json .prettierrc.json",
@@ -23,6 +24,7 @@
     },
     "devDependencies": {
         "esbuild": "0.28.2",
+        "gh-pages": "6.3.0",
         "prettier": "3.10.2"
     },
     "dependencies": {

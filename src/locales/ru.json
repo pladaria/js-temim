@@ -55,6 +55,11 @@
     },
     "browser": {
         "graphics": "Графика",
+        "gameState": "Состояние игры",
+        "exportState": "Экспортировать состояние",
+        "importState": "Импортировать состояние",
+        "fullscreen": "Полный экран",
+        "ropeAntialiasing": "Сглаживание верёвок и ремней",
         "upscaling": "Масштабирование",
         "upscalingOriginal": "Исходные пиксели",
         "upscalingXBRZ4x": "xBRZ 4×",

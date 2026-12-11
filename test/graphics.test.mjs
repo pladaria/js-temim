@@ -3,6 +3,8 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { Resources } from '../src/resources.mjs';
 import { World } from '../src/game/world.mjs';
+import { EnhancedSimulation } from '../src/game/enhanced-simulation.mjs';
+import { PhysicsMode } from '../src/game/physics-mode.mjs';
 import { Appearance, PartType, createPart } from '../src/game/parts.mjs';
 import { ORIGINAL_INTERFACE } from '../src/data/interface.mjs';
 import { SpriteRenderer } from '../src/graphics/sprites.mjs';
@@ -192,6 +194,53 @@ test('animated connection origins use original offsets and flipped frame dimensi
         x: 100 + part.width + 6 - 39,
         y: 200 + part.height + 60 - 91,
     });
+});
+
+test('credits belts remain on the crank throughout the jack animation in both physics modes', () => {
+    for (const physicsMode of Object.values(PhysicsMode)) {
+        const world = new World(resources.scene(201));
+        const simulation = new EnhancedSimulation(world, {
+            physicsMode,
+            frameSize(type, state) {
+                const frame = resources.shape(type).frames[state];
+                return frame ? [frame.width, frame.height] : null;
+            },
+        });
+        const jack = world.part(20);
+        assert.equal(jack.type, PartType.JACK_IN_THE_BOX);
+        const belt = world.visibleParts.find(
+            (part) => part.type === PartType.BELT && part.belt.includes(jack.id),
+        );
+        const { renderer, pixels } = recordingRenderer();
+        const view = { projection: { x: 272, y: 72, scale: 474 } };
+        renderer.belt(world, belt);
+        const originalPixels = structuredClone(pixels);
+        pixels.length = 0;
+        renderer.belt(world, belt, view);
+        const originalPreview = structuredClone(pixels);
+        const segments = beltSegments(world, belt);
+        const states = new Set();
+        for (let step = 0; step < simulation.updatesPerSecond * 14; step++) {
+            simulation.update();
+            if (states.has(jack.state)) continue;
+            states.add(jack.state);
+            assert.deepEqual(beltSegments(world, belt), segments);
+            pixels.length = 0;
+            renderer.belt(world, belt);
+            assert.deepEqual(pixels, originalPixels, `${physicsMode}, jack frame ${jack.state}`);
+            pixels.length = 0;
+            renderer.belt(world, belt, view);
+            assert.deepEqual(pixels, originalPreview);
+        }
+        for (let state = 8; state <= 18; state++) assert.ok(states.has(state));
+        assert.notEqual(renderer.attachmentOrigin(jack).y, jack.y);
+        simulation.stop();
+        assert.equal(world.beltAnchors, null);
+        const restoredJack = world.part(jack.id);
+        const restoredBelt = world.part(belt.id);
+        restoredJack.x += 16;
+        assert.notDeepEqual(beltSegments(world, restoredBelt), segments);
+    }
 });
 
 test('preview projects endpoints before stepping and omits the original knot bitmaps', () => {

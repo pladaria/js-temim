@@ -1,4 +1,11 @@
-# The Even More Incredible Machine
+# The Even More! Incredible Machine
+
+<table>
+    <tr>
+        <td><img src="docs/puzzle-13-description.png" alt="Puzzle description"></td>
+        <td><img src="docs/puzzle-13.png" alt="Gameplay"></td>
+    </tr>
+</table>
 
 A native JavaScript port of the Windows 1.02 edition, using ES modules, Canvas 2D and the original
 256-color graphics and puzzles.
@@ -7,12 +14,13 @@ Includes the 160 puzzles, native part mechanics, original interface and animatio
 effects, freeform editing and local saves. See
 [validation and fidelity limits](docs/port-status.md).
 
-## Improvements / Changes over the original Windows edition
+## Improvements or changes over the original Windows edition
 
-- Experimental 60 Hz physics enabled by default; original physics is available under Speed.
+- 60 Hz physics (instead of 18 Hz).
 - Enhanced MIDI playback with [SpessaSynth](https://github.com/spessasus/spessasynth_core) and the
   [GeneralUser GS instrument bank](https://github.com/mrbumpy409/GeneralUser-GS).
-- xBRZ 4× graphics upscaling, enabled by default under Graphics.
+- xBRZ 4× graphics upscaling
+- Antialiased rope rendering
 - High-resolution font rendering
 - Game text translated into multiple languages.
 - Puzzle list scrolling with the mouse wheel or one finger, and double-click to open unlocked
@@ -30,27 +38,17 @@ npm start
 
 Open <http://localhost:8000/>. Requires Node.js 20.10 or later; no build step is needed.
 
-## Controls
+## Publish
 
-- Click past the opening and title screens to open the control panel.
-- Click the control-panel preview to edit the machine.
-- Click a bin part, then the machine area to place it. Drag placed parts to move them; hover to
-  reveal the editing handles for resizing, flipping, removal and freeform locking.
-- Select a belt or rope from the bin, then its endpoints. Ropes can pass through pulleys; click a
-  connected shaft or rope end to reconnect it.
-- Click the runner above the bin to start the machine; click again to stop. Right-click the machine
-  area to return to the control panel.
-- The floating gear contains language, graphics, sound and speed settings, plus About and the GitHub
-  project link.
-- Designs and preferences save to localStorage. Freeform machines can be imported/exported as `.TIM`
-  files from the control panel.
+With the original files in `win31/`, run:
 
-## Localization
+```sh
+npm run publish
+```
 
-Choose a language in the gear menu; your choice is saved locally. On first use, the game matches
-your browser's preferred languages, falling back to English.
-
-Interface and puzzle translations are in [src/locales](src/locales/README.md).
+This publishes the game and required assets to the `gh-pages` branch. In GitHub, set **Settings →
+Pages → Deploy from a branch → gh-pages → / (root)** once. The game will be available at
+<https://pladaria.github.io/js-temim/>. Publishing requires Git push access to `origin`.
 
 ## References and acknowledgments
 
@@ -72,8 +70,9 @@ Interface and puzzle translations are in [src/locales](src/locales/README.md).
 - [xBRZ](https://sourceforge.net/projects/xbrz/), by Zenju, with the
   [JavaScript adaptation by Jimbly](https://github.com/Jimbly/xbrz-js), supplies the 4× scaler under
   [GPL 3.0](src/vendor/xbrz-LICENSE.txt); see the [adaptation notes](src/vendor/xbrz-NOTICE.txt).
-- The gear is from Google's [Material Icons](https://github.com/google/material-design-icons), under
-  the [Apache 2.0 license](src/assets/material-icons-LICENSE).
+- The gear and state-transfer icons are from Google's
+  [Material Icons and Symbols](https://github.com/google/material-design-icons), under the
+  [Apache 2.0 license](src/assets/material-icons-LICENSE).
 
 ## License
 

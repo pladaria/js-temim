@@ -6,6 +6,7 @@ import {
     PART_NAMES,
     createPart,
     partDefinition,
+    partOrigin,
     updatePartSize,
 } from './parts.mjs';
 import { POSITION_SCALE, accelerate, advanceMotion, atmosphere } from './atmosphere.mjs';
@@ -51,6 +52,23 @@ export class Simulation {
             body.part.baseWidth = body.part.width;
             body.part.baseHeight = body.part.height;
         }
+        // 10a8:4913..491a: resolve belt geometry once, after resetting the machine.
+        // Unlike ropes, belts retain these anchors while the connected sprites animate.
+        world.beltAnchors = new Map(
+            this.targets
+                .filter(({ part }) => part.beltWidth > 0)
+                .map(({ part }) => {
+                    const origin = partOrigin(part);
+                    return [
+                        part.id,
+                        {
+                            x: origin.x + part.beltPosition[0],
+                            y: origin.y + part.beltPosition[1],
+                            width: part.beltWidth,
+                        },
+                    ];
+                }),
+        );
         this.partOrder = this.targets.map((body) => body.part.id);
         this.refreshOrder();
         this.ropes = new Ropes(this);
@@ -176,6 +194,12 @@ export class Simulation {
         const terminal = body.environment.terminalVelocity;
         body.velocityX = Math.max(-terminal, Math.min(terminal, body.velocityX));
         body.velocityY = Math.max(-terminal, Math.min(terminal, body.velocityY));
+    }
+
+    applyAcceleration(body, x, y) {
+        if (x) body.velocityX = signed(body.velocityX + x);
+        if (y) body.velocityY = signed(body.velocityY + y);
+        this.clampVelocity(body);
     }
 
     launch(body, angle, speed) {

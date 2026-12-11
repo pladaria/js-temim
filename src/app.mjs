@@ -77,6 +77,7 @@ export class TemimApp {
         this.save = new SaveStore();
         this.sprites = new SpriteRenderer(this.context, this.resources, {
             scalingAlgorithm: this.scalingAlgorithm,
+            ropeAntialiasing: this.ropeAntialiasing,
         });
         this.ui = new InterfaceRenderer(this.context, this.sprites, this.options);
         this.audio = new AudioBackend(this.resources, this.save.data.preferences);
@@ -118,6 +119,7 @@ export class TemimApp {
         this.draw();
         try {
             await this.resources.load();
+            this.save.setOriginalPuzzles(this.resources.puzzles);
             this.puzzleList = new PuzzleList(this.resources.puzzles.length);
             this.publisherIntro = new PublisherIntro(this.audio);
             this.sceneAccumulator = 0;
@@ -494,9 +496,9 @@ export class TemimApp {
             }
             return;
         }
-        if ((event.ctrlKey || event.metaKey) && ['s', 'm', 'x'].includes(key)) {
+        if ((event.ctrlKey || event.metaKey) && key === 'x') {
             event.preventDefault();
-            this.command(key === 's' ? 'sound' : key === 'm' ? 'music' : 'quit');
+            this.command('quit');
             return;
         }
         if (this.screen === Screen.PUZZLES) {
@@ -944,6 +946,19 @@ export class TemimApp {
         this.draw();
     }
 
+    get ropeAntialiasing() {
+        const saved = this.save.data.preferences.ropeAntialiasing;
+        return typeof saved === 'boolean' ? saved : this.options.ropeAntialiasing === true;
+    }
+
+    setRopeAntialiasing(value) {
+        const enabled = value === true;
+        this.save.data.preferences.ropeAntialiasing = enabled;
+        this.sprites.ropeAntialiasing = enabled;
+        this.save.write();
+        this.draw();
+    }
+
     get physicsMode() {
         return resolvePhysicsMode(
             this.save.data.preferences.physicsMode ?? this.options.physicsMode,
@@ -954,7 +969,9 @@ export class TemimApp {
         const mode = resolvePhysicsMode(value);
         this.save.data.preferences.physicsMode = mode;
         this.simulation?.setMode(mode);
+        this.demonstration?.setMode(mode);
         this.accumulator = 0;
+        this.sceneAccumulator = 0;
         this.lastFrame = null;
         this.save.write();
     }
@@ -1072,9 +1089,9 @@ export class TemimApp {
     }
 
     restoreMachine(key) {
-        const saved = this.save.data.machines[key];
-        if (!Array.isArray(saved)) return;
         try {
+            const saved = this.save.loadMachine(key);
+            if (!Array.isArray(saved)) return;
             const settings = this.world.puzzle.freeform
                 ? this.save.data.machineSettings[key]
                 : null;
@@ -1182,6 +1199,8 @@ export class TemimApp {
             this.resources,
             {
                 audio: this.audio,
+                physicsMode: this.physicsMode,
+                updatesPerSecond: this.options.updatesPerSecond,
                 frameSize: (type, state) => {
                     const frame = this.resources.shape(type).frames[state];
                     return frame ? [frame.width, frame.height] : null;
@@ -1223,7 +1242,7 @@ export class TemimApp {
             !document.hidden
         ) {
             this.sceneAccumulator += Math.min(250, timestamp - this.lastFrame);
-            const interval = 1000 / this.options.updatesPerSecond;
+            const interval = 1000 / this.demonstration.updatesPerSecond;
             while (this.sceneAccumulator >= interval) {
                 this.demonstration.update();
                 this.sceneWorld = this.demonstration.world;
@@ -1320,25 +1339,6 @@ export class TemimApp {
             offsetX: this.camera.x,
             offsetY: this.camera.y,
         });
-        if (connection?.last && this.pointer.inside) {
-            const slot = connection.last.type === PartType.PULLEY ? 1 : connection.firstSlot;
-            const point =
-                connection.kind === PartType.BELT
-                    ? connection.last.beltPosition
-                    : connection.last.ropes[slot].position;
-            this.context.fillStyle = '#000000';
-            this.context.save();
-            this.context.beginPath();
-            this.context.rect(8, 8, 560, 352);
-            this.context.clip();
-            this.sprites.pixelLine(
-                connection.last.x + point[0] - this.camera.x,
-                connection.last.y + point[1] - this.camera.y,
-                Math.round(this.pointer.x),
-                Math.round(this.pointer.y),
-            );
-            this.context.restore();
-        }
         const part = this.editor.drag
             ? this.world.part(this.editor.drag.id)
             : this.sprites.hit(
@@ -1347,6 +1347,31 @@ export class TemimApp {
                   this.pointer.y + this.camera.y,
                   { connections: !this.editor.connection },
               );
+        if (connection?.last && this.pointer.inside) {
+            const slot = connection.last.type === PartType.PULLEY ? 1 : connection.firstSlot;
+            const point =
+                connection.kind === PartType.BELT
+                    ? connection.last.beltPosition
+                    : connection.last.ropes[slot].position;
+            // 1068:0b0c/0d9f and 04d8: green for an accepted target, red otherwise.
+            const validTarget =
+                this.pointer.x >= PLAYFIELD.left &&
+                this.pointer.x < PLAYFIELD.right &&
+                this.pointer.y >= PLAYFIELD.top &&
+                this.pointer.y < PLAYFIELD.bottom &&
+                connection.accepts(part, this.pointer.x + this.camera.x);
+            this.context.fillStyle = ORIGINAL_INTERFACE.palette[validTarget ? 10 : 12];
+            this.context.save();
+            this.context.beginPath();
+            this.context.rect(8, 8, 560, 352);
+            this.context.clip();
+            const startX = connection.last.x + point[0] - this.camera.x;
+            const startY = connection.last.y + point[1] - this.camera.y;
+            const endX = Math.round(this.pointer.x);
+            const endY = Math.round(this.pointer.y);
+            this.sprites.connectionLine(startX, startY, endX, endY);
+            this.context.restore();
+        }
         if (!this.pointer.inside && !this.editor.drag) this.hoveredPart = null;
         if (part && this.editor.canInspect(part)) this.hoveredPart = part.id;
         const hovered = this.world.part(this.hoveredPart);
@@ -1395,6 +1420,7 @@ export class TemimApp {
                 });
             }
         }
+        this.ui.connectionTool(connection, this.pointer);
     }
 
     dispose() {

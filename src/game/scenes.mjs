@@ -1,6 +1,7 @@
 import { STARTUP_FRAMES } from '../data/startup.mjs';
 import { World } from './world.mjs';
-import { Simulation } from './simulation.mjs';
+import { EnhancedSimulation } from './enhanced-simulation.mjs';
+import { resolvePhysicsMode } from './physics-mode.mjs';
 
 // 10c0:0000 alternates two ordinary machines. Their machinery provides the animation;
 // there is no replacement motion script. The loop ends after ticks 0x110 and 0x152.
@@ -12,7 +13,7 @@ const DEMONSTRATIONS = Object.freeze([
 export class Demonstration {
     constructor(resources, options = {}, index = 0) {
         this.resources = resources;
-        this.options = options;
+        this.options = { ...options };
         this.index = index;
         this.open();
     }
@@ -20,8 +21,17 @@ export class Demonstration {
     open() {
         this.definition = DEMONSTRATIONS[this.index];
         this.world = new World(this.resources.scene(this.definition.id));
-        this.simulation = new Simulation(this.world, this.options);
+        this.simulation = new EnhancedSimulation(this.world, this.options);
         this.options.audio?.playMusic(this.world.puzzle.musicId);
+    }
+
+    get updatesPerSecond() {
+        return this.simulation.updatesPerSecond;
+    }
+
+    setMode(value) {
+        this.options.physicsMode = resolvePhysicsMode(value);
+        this.simulation.setMode(this.options.physicsMode);
     }
 
     update() {

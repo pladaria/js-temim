@@ -8,7 +8,10 @@ since the decompiler loses several arguments and aliases temporary variables acr
   is included; the final point is excluded. It clips pixels without restarting the line.
 - `10a8:166a` selects opposite wheel-box edges using the dominant displacement axis. Equal
   displacements use the horizontal case. `1060:2052` draws the two black segments; it does not
-  calculate circle tangents.
+  calculate circle tangents. `10a8:4913..491a` resolves the belt endpoints when resetting the
+  machine. `10a8:222d..225c` refreshes them during editing, but not during simulation. Belt anchors
+  therefore stay on the jack-in-the-box crank when its sprite expands upward; rope endpoints
+  continue to follow their animated attachment coordinates.
 - `10a8:176f`, `1060:2ba1` follow the first endpoint's selected link, pulley link 0 and the final
   endpoint. Pulley slot 0 receives the rope and slot 1 leaves it. Normal endpoints use rendered
   attachment coordinates. Rope lines use DS palette entry 6 with no surrounding black stroke.
@@ -19,15 +22,27 @@ since the decompiler loses several arguments and aliases temporary variables acr
 - `1060:2443/2215` uses a quadratic curve only when slack exceeds four. Its control point is the
   signed midpoint plus slack in Y. Forward differences use eight fractional bits and 16
   subdivisions, drawing each distinct sample pair as a separate line.
+- `1068:0b0c/0b1b` and `0d9f/0dae` select palette entry 10 (green) for a valid connection target, or
+  12 (red) otherwise. `1068:04d8..0503` draws the temporary cursor-to-anchor line with that color.
+  Attached rope spans remain yellow; completed belts remain black. Before the first attachment, the
+  port carries the original drawer icon beside the cursor.
 - Both connection renderers project endpoint coordinates before drawing in previews, using a signed
   product shifted right by ten. The original slack value remains unscaled.
 
 The port always uses the curved path when slack is positive, including slack of one to four pixels.
 Only taut segments are drawn straight. The original fast-rope menu option is omitted.
 
-`src/graphics/raster.mjs` emits opaque integer pixels with GDI's top/left midpoint tie rule. Canvas
-fills individual pixels and copies the original knot bitmap. It does not choose line coverage,
-thickness, joins or curve tessellation. Existing sprite images still use `drawImage`.
+With connection antialiasing disabled, `src/graphics/raster.mjs` emits opaque integer pixels with
+GDI's top/left midpoint tie rule. Canvas fills individual pixels and copies the original knot
+bitmap. Existing sprite images still use `drawImage`.
+
+The Graphics menu offers optional rope and belt antialiasing, saved as
+`preferences.ropeAntialiasing`. `configuration.ropeAntialiasing` sets its initial value, which
+defaults to true. This mode traces the same endpoints and fixed-point curve samples as a continuous
+Canvas path, centered on the original pixels with a one-game-pixel stroke. Canvas smooths its edges
+at the backing resolution. It also applies to previews and pending connection lines while editing.
+The stored preference key stays unchanged. Knot sprites, connection lengths and physics retain their
+existing behavior.
 
 The Windows executable delegates final pixel selection to GDI and its display driver. Reference
 material: [GDI lines](https://learn.microsoft.com/en-us/windows/win32/gdi/lines), the

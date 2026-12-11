@@ -69,7 +69,7 @@ test('missing translation strings fall back independently without changing the s
     assert.equal(english.interface.continue, 'CONTINUE');
 });
 
-test('localized menu wording keeps the original accelerators and command IDs', () => {
+test('localized menus retain command IDs without keyboard hints', () => {
     for (const [index, original] of ORIGINAL_INTERFACE.menus.entries()) {
         assert.equal(menus[index].label, original.label);
         const supported = original.items.filter(
@@ -80,7 +80,7 @@ test('localized menu wording keeps the original accelerators and command IDs', (
             const localized = menus[index].items[itemIndex];
             assert.equal(localized.id, item.id);
             assert.equal(localized.label, item.label.split(/[\t\b]/)[0]);
-            assert.equal(localized.shortcut, item.label.split(/[\t\b]/)[1] ?? '');
+            assert.equal(Object.hasOwn(localized, 'shortcut'), false);
         }
     }
 });

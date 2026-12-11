@@ -55,6 +55,11 @@
     },
     "browser": {
         "graphics": "Graphics",
+        "gameState": "Game state",
+        "exportState": "Export state",
+        "importState": "Import state",
+        "fullscreen": "Full screen",
+        "ropeAntialiasing": "Antialias ropes and belts",
         "upscaling": "Upscaling",
         "upscalingOriginal": "Original pixels",
         "upscalingXBRZ4x": "xBRZ 4×",

@@ -118,6 +118,27 @@ export function updatePartSize(part, frameSize) {
     if (size) [part.width, part.height] = size;
 }
 
+// 10a8:252b: sprite offsets and flips resolve the rendered attachment origin.
+export function partOrigin(part, frameSize = null) {
+    const definition = partDefinition(part.type);
+    const offset = definition.offsets?.[part.state];
+    if (!offset) return { x: part.x, y: part.y };
+    const [width, height] = definition.sizes?.[part.state] ??
+        frameSize?.(part.type, part.state) ?? [part.width, part.height];
+    return {
+        x:
+            part.x +
+            (part.appearance & Appearance.FLIP_X
+                ? (part.baseWidth ?? part.width) - width - offset[0]
+                : offset[0]),
+        y:
+            part.y +
+            (part.appearance & Appearance.FLIP_Y
+                ? (part.baseHeight ?? part.height) - height - offset[1]
+                : offset[1]),
+    };
+}
+
 export function createPart(type, id, x, y) {
     const definition = partDefinition(type);
     const creation = PART_CREATION[type] ?? {};

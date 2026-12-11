@@ -1,13 +1,13 @@
 # Graphics scaling
 
-The gear menu's Graphics section selects an algorithm from
+The gear menu's Graphics section toggles xBRZ 4× on or off. Algorithms are registered in
 [src/graphics/scaling/algorithms.mjs](../src/graphics/scaling/algorithms.mjs). xBRZ 4× is the
 default; `configuration.scalingAlgorithm` sets the initial choice, and a saved preference takes
 precedence.
 
 Each algorithm accepts an immutable `{ width, height, rgba }` image and returns the same structure
-at its output resolution. Adding an algorithm and its translated label to the registry exposes it in
-the existing selector. Rendering uses the returned dimensions; it does not assume a scale of four.
+at its output resolution. Rendering uses the returned dimensions; it does not assume a scale of
+four.
 
 `RasterCache` crops each atlas frame before filtering, then builds its Canvas surface on first use.
 Repeated draws, mirrored sprites and resource aliases reuse that surface. Switching algorithms keeps

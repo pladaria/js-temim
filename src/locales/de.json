@@ -55,6 +55,11 @@
     },
     "browser": {
         "graphics": "Grafik",
+        "gameState": "Spielstand",
+        "exportState": "Spielstand exportieren",
+        "importState": "Spielstand importieren",
+        "fullscreen": "Vollbild",
+        "ropeAntialiasing": "Kantenglättung für Seile und Riemen",
         "upscaling": "Skalierung",
         "upscalingOriginal": "Originalpixel",
         "upscalingXBRZ4x": "xBRZ 4×",

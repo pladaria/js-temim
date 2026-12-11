@@ -10,13 +10,13 @@ export function bordersIntersect(first, second) {
     const secondBorder = second.border ?? collisionBorder(second.part);
     for (let i = 0; i < firstBorder.length; i++) {
         const start = firstBorder[i];
-        const end = firstBorder[(i + 1) % firstBorder.length];
+        const end = start.end ?? firstBorder[(i + 1) % firstBorder.length];
         const x = first.x + start.x;
         const y = first.y + start.y;
         const a = extendEndpoint({ x1: 0, y1: 0, x2: end.x - start.x, y2: end.y - start.y });
         for (let j = 0; j < secondBorder.length; j++) {
             const otherStart = secondBorder[j];
-            const otherEnd = secondBorder[(j + 1) % secondBorder.length];
+            const otherEnd = otherStart.end ?? secondBorder[(j + 1) % secondBorder.length];
             const b = extendEndpoint({
                 x1: second.x + otherStart.x - x,
                 y1: second.y + otherStart.y - y,

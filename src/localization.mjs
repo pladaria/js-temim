@@ -93,8 +93,6 @@ function localizedMenus() {
             .map((item) => ({
                 ...item,
                 label: item.id ? catalog.menus.commands[MENU_COMMAND_KEYS[item.id]] : '',
-                // Accelerators remain original command metadata.
-                shortcut: item.label.split(/[\t\b]/)[1] ?? '',
             })),
     }));
 }

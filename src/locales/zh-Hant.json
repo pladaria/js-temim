@@ -55,6 +55,11 @@
     },
     "browser": {
         "graphics": "圖形",
+        "gameState": "遊戲狀態",
+        "exportState": "匯出狀態",
+        "importState": "匯入狀態",
+        "fullscreen": "全螢幕",
+        "ropeAntialiasing": "繩索與皮帶反鋸齒",
         "upscaling": "放大演算法",
         "upscalingOriginal": "原始像素",
         "upscalingXBRZ4x": "xBRZ 4×",

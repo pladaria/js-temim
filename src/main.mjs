@@ -1,5 +1,4 @@
 import { TemimApp } from './app.mjs';
-import { SCALING_ALGORITHMS } from './graphics/scaling/algorithms.mjs';
 import { PhysicsMode } from './game/physics-mode.mjs';
 import {
     catalog,
@@ -41,8 +40,8 @@ function renderPhysicsModes(section) {
     group.setAttribute('role', 'radiogroup');
     group.setAttribute('aria-label', catalog.browser.physicsMode);
     for (const [mode, text] of [
-        [PhysicsMode.ORIGINAL, catalog.browser.physicsOriginal],
         [PhysicsMode.ENHANCED, catalog.browser.physicsEnhanced],
+        [PhysicsMode.ORIGINAL, catalog.browser.physicsOriginal],
     ]) {
         const label = document.createElement('label');
         label.className = 'menu-item';
@@ -62,26 +61,138 @@ function renderPhysicsModes(section) {
     section.append(group);
 }
 
+function syncFullscreen(input = document.querySelector('#fullscreen')) {
+    if (!input) return;
+    input.checked = !!document.fullscreenElement;
+    input.disabled = !document.fullscreenEnabled || !document.documentElement.requestFullscreen;
+}
+
+document.addEventListener('fullscreenchange', () => syncFullscreen());
+
+function renderFullscreen(section) {
+    const label = document.createElement('label');
+    label.className = 'menu-item';
+    const input = document.createElement('input');
+    input.id = 'fullscreen';
+    input.type = 'checkbox';
+    input.addEventListener('change', async () => {
+        input.disabled = true;
+        try {
+            if (input.checked) await document.documentElement.requestFullscreen();
+            else if (document.fullscreenElement) await document.exitFullscreen();
+        } catch (error) {
+            console.warn('Could not change fullscreen mode:', error);
+        } finally {
+            syncFullscreen();
+        }
+    });
+    const caption = document.createElement('span');
+    caption.textContent = catalog.browser.fullscreen;
+    label.append(input, caption);
+    syncFullscreen(input);
+    section.append(label);
+}
+
+function renderRopeAntialiasing(section) {
+    const label = document.createElement('label');
+    label.className = 'menu-item';
+    const input = document.createElement('input');
+    input.id = 'rope-antialiasing';
+    input.type = 'checkbox';
+    input.checked = app.ropeAntialiasing;
+    input.addEventListener('change', () => app.setRopeAntialiasing(input.checked));
+    const caption = document.createElement('span');
+    caption.textContent = catalog.browser.ropeAntialiasing;
+    label.append(input, caption);
+    section.append(label);
+}
+
 function renderGraphics(section) {
     const heading = document.createElement('div');
     heading.className = 'menu-heading';
     heading.textContent = catalog.browser.graphics;
+    section.append(heading);
+    renderFullscreen(section);
     const label = document.createElement('label');
     label.className = 'menu-item';
+    const input = document.createElement('input');
+    input.id = 'upscaling';
+    input.type = 'checkbox';
+    input.checked = app.scalingAlgorithm === 'xbrz4x';
+    input.addEventListener('change', () => {
+        app.setScalingAlgorithm(input.checked ? 'xbrz4x' : 'original');
+    });
     const caption = document.createElement('span');
-    caption.textContent = catalog.browser.upscaling;
-    const select = document.createElement('select');
-    select.id = 'upscaling';
-    for (const algorithm of SCALING_ALGORITHMS) {
-        const option = document.createElement('option');
-        option.value = algorithm.id;
-        option.textContent = catalog.browser[algorithm.labelKey];
-        select.append(option);
-    }
-    select.value = app.scalingAlgorithm;
-    select.addEventListener('change', () => app.setScalingAlgorithm(select.value));
-    label.append(caption, select);
-    section.append(heading, label);
+    caption.textContent = `${catalog.browser.upscaling} (${catalog.browser.upscalingXBRZ4x})`;
+    label.append(input, caption);
+    section.append(label);
+    renderRopeAntialiasing(section);
+}
+
+function renderStateTransfer() {
+    const section = document.createElement('section');
+    section.className = 'menu-group';
+    const heading = document.createElement('div');
+    heading.className = 'menu-heading';
+    heading.textContent = catalog.browser.gameState;
+    const exportButton = document.createElement('button');
+    exportButton.id = 'export-state';
+    exportButton.type = 'button';
+    exportButton.className = 'menu-item';
+    const exportIcon = document.createElement('span');
+    exportIcon.className = 'menu-icon export-state-icon';
+    exportIcon.setAttribute('aria-hidden', 'true');
+    const exportLabel = document.createElement('span');
+    exportLabel.textContent = catalog.browser.exportState;
+    exportButton.append(exportIcon, exportLabel);
+    exportButton.addEventListener('click', () => {
+        try {
+            app.persistMachine();
+            const blob = new Blob([app.save.exportState()], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'js-temim-state.json';
+            document.body.append(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        } catch (error) {
+            console.error('Could not export the game state:', error);
+        }
+    });
+    const importButton = document.createElement('button');
+    importButton.id = 'import-state';
+    importButton.type = 'button';
+    importButton.className = 'menu-item';
+    const importIcon = document.createElement('span');
+    importIcon.className = 'menu-icon import-state-icon';
+    importIcon.setAttribute('aria-hidden', 'true');
+    const importLabel = document.createElement('span');
+    importLabel.textContent = catalog.browser.importState;
+    importButton.append(importIcon, importLabel);
+    const input = document.createElement('input');
+    input.id = 'import-state-file';
+    input.type = 'file';
+    input.accept = '.json,application/json';
+    input.hidden = true;
+    importButton.addEventListener('click', () => input.click());
+    input.addEventListener('change', async () => {
+        const file = input.files[0];
+        if (!file) return;
+        importButton.disabled = true;
+        try {
+            app.save.importState(await file.text());
+            window.location.reload();
+        } catch (error) {
+            console.error('Could not import the game state:', error);
+        } finally {
+            input.value = '';
+            importButton.disabled = false;
+        }
+    });
+    section.append(heading, exportButton, importButton, input);
+    container.append(section);
 }
 
 function renderAbout() {
@@ -148,7 +259,7 @@ function renderMenu() {
         if (group.key === 'speed') renderPhysicsModes(section);
         for (const item of group.items) {
             if (!item.id) continue;
-            const { label, shortcut } = item;
+            const { label } = item;
             const button = document.createElement('button');
             button.type = 'button';
             button.className = 'menu-item';
@@ -167,11 +278,6 @@ function renderMenu() {
             const text = document.createElement('span');
             text.textContent = label;
             button.append(text);
-            if (shortcut) {
-                const keyboard = document.createElement('kbd');
-                keyboard.textContent = shortcut;
-                button.append(keyboard);
-            }
             button.addEventListener('click', () => {
                 app.command(commands.get(item.id));
                 renderMenu();
@@ -180,6 +286,7 @@ function renderMenu() {
         }
         container.append(section);
     }
+    renderStateTransfer();
     renderAbout();
 }
 

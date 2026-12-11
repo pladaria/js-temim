@@ -281,7 +281,9 @@ export function collisionBorder(part) {
         const edge = extendEndpoint({ x1: x, y1: y, x2: nextX, y2: nextY });
         return { x, y, angle: word(0xc000 - direction(edge.x2 - x, edge.y2 - y)) };
     });
-    return part.type === PartType.LIGHT_SWITCH ? border.slice(0, 1) : border;
+    // 1070:008c exposes one edge after calculating all four normals. Both sweeps still
+    // read its second endpoint (1050:05a1 / 09a8); it must not close onto itself.
+    return part.type === PartType.LIGHT_SWITCH ? [{ ...border[0], end: border[1] }] : border;
 }
 
 // 10a8:03ac. These interactions use callbacks rather than physical collisions.
@@ -374,9 +376,9 @@ function sweepVertices(context, target, reverse) {
     let found = false;
     for (let edgeIndex = 0; edgeIndex < edges.length; edgeIndex++) {
         const edge = edges[edgeIndex];
-        const nextEdge = edges[(edgeIndex + 1) % edges.length];
-        const endX = edgeIndex === edges.length - 1 ? firstX : owner.x + nextEdge.x;
-        const endY = edgeIndex === edges.length - 1 ? firstY : owner.y + nextEdge.y;
+        const nextEdge = edge.end ?? edges[(edgeIndex + 1) % edges.length];
+        const endX = owner.x + nextEdge.x;
+        const endY = owner.y + nextEdge.y;
         const approach = word(context.movement - edge.angle);
         const visible = reverse
             ? approach !== 0x4000 && signed(approach + 0xc000) >= 0
@@ -384,8 +386,8 @@ function sweepVertices(context, target, reverse) {
         if (visible) {
             for (let step = 1; step <= vertices.length; step++) {
                 const vertexIndex = step % vertices.length;
-                const vertex = vertices[vertexIndex];
                 const previous = vertices[(vertexIndex + vertices.length - 1) % vertices.length];
+                const vertex = previous.end ?? vertices[vertexIndex];
                 const approachPrevious = word(previous.angle - edge.angle + 0x8000);
                 const approachNext = word(vertex.angle - edge.angle);
                 if (

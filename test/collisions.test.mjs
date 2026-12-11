@@ -31,7 +31,7 @@ test('original quantized directions, trigonometry and parallel-line quirks are p
 });
 
 test(
-    'native polygon sweeps match the secondary C reconstruction over 3000 cases',
+    'sweeps match C over 3000 polygons and 1200 open switch segments',
     { skip: !available },
     () => {
         const directory = mkdtempSync(join(tmpdir(), 'temim-reference-'));
@@ -56,19 +56,28 @@ test(
             const cases = [];
             const inputs = [];
             const angles = [0, 0x1000, 0x2000, 0x4000, 0x8000, 0xa000, 0xc000, 0xf000];
-            for (let index = 0; index < 3000; index++) {
+            let switchContacts = 0;
+            for (let index = 0; index < 4200; index++) {
+                const switchCase = index >= 3000;
                 const ballType = [PartType.BOWLING_BALL, PartType.BASEBALL, PartType.SUPER_BALL][
                     random(3)
                 ];
                 const part = createPart(ballType, 0, 80 + random(100), 80 + random(100));
                 const targetPart = createPart(
-                    random(2) ? PartType.INCLINE : PartType.BRICK_WALL,
+                    switchCase
+                        ? PartType.LIGHT_SWITCH
+                        : random(2)
+                          ? PartType.INCLINE
+                          : PartType.BRICK_WALL,
                     1,
                     100,
                     160,
                 );
-                targetPart.width = 16 * (1 + random(6));
-                targetPart.height = targetPart.type === PartType.INCLINE ? 32 : 16;
+                if (switchCase) targetPart.state = random(8);
+                else {
+                    targetPart.width = 16 * (1 + random(6));
+                    targetPart.height = targetPart.type === PartType.INCLINE ? 32 : 16;
+                }
                 targetPart.appearance = random(2) ? 0x10 : 0;
                 const target = {
                     part: targetPart,
@@ -88,6 +97,22 @@ test(
                 const prior = random(2);
                 const angle = angles[random(angles.length)];
                 if (prior) body.contact = { target, angle };
+                // Original DS:0cce / 0cd6: retain all four points for normal calculation.
+                const targetPoints = !switchCase
+                    ? target.border.map(({ x, y }) => [x, y])
+                    : targetPart.state < 4
+                      ? [
+                            [8, 8],
+                            [15, 8],
+                            [15, 9],
+                            [8, 9],
+                        ]
+                      : [
+                            [15, 24],
+                            [8, 24],
+                            [8, 23],
+                            [15, 23],
+                        ];
                 const input = [
                     body.x,
                     body.y,
@@ -102,12 +127,13 @@ test(
                     prior,
                     angle,
                     body.border.length,
-                    target.border.length,
+                    switchCase ? -4 : target.border.length,
                     ...body.border.flatMap(({ x, y }) => [x, y]),
-                    ...target.border.flatMap(({ x, y }) => [x, y]),
+                    ...targetPoints.flat(),
                 ];
                 inputs.push(input.join(' '));
                 detectContacts(body, [target, body]);
+                if (switchCase && body.contact) switchContacts++;
                 cases.push([
                     body.x,
                     body.y,
@@ -117,6 +143,7 @@ test(
                     Number(body.contactRight),
                 ]);
             }
+            assert.ok(switchContacts > 10, 'Exercise actual switch contacts');
             const process = spawnSync(binary, [], {
                 input: inputs.join('\n') + '\n',
                 encoding: 'utf8',

@@ -55,6 +55,11 @@
     },
     "browser": {
         "graphics": "Grafica",
+        "gameState": "Stato del gioco",
+        "exportState": "Esporta stato",
+        "importState": "Importa stato",
+        "fullscreen": "Schermo intero",
+        "ropeAntialiasing": "Antialiasing di corde e cinghie",
         "upscaling": "Ingrandimento",
         "upscalingOriginal": "Pixel originali",
         "upscalingXBRZ4x": "xBRZ 4×",

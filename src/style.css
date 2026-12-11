@@ -136,6 +136,21 @@ canvas {
     padding: 7px 8px;
     text-align: left;
 }
+.menu-icon {
+    flex: 0 0 20px;
+    width: 20px;
+    height: 20px;
+    background: currentColor;
+    mask-position: center;
+    mask-size: contain;
+    mask-repeat: no-repeat;
+}
+.export-state-icon {
+    mask-image: url('./assets/download.svg');
+}
+.import-state-icon {
+    mask-image: url('./assets/publish.svg');
+}
 .menu-item:hover,
 .menu-item:focus-visible {
     background: #333;
@@ -151,13 +166,6 @@ canvas {
 .menu-item input {
     margin: 0;
     accent-color: #bcbcbc;
-}
-.menu-item kbd {
-    font:
-        11px system-ui,
-        sans-serif;
-    color: #aaa;
-    margin-left: auto;
 }
 .project-link {
     color: #8ab4f8;

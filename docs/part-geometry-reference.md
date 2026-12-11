@@ -44,6 +44,24 @@ The original electric-motor polygons are included in `collision-borders.mjs`; bo
 participate in physical collisions. The extracted `collisionVertexCount` makes absence of geometry
 explicit, rather than inferring it from an image's dimensions.
 
+## Switch lever contacts
+
+`1070:008c` retains a four-point buffer even after setting the active edge count to one. The forward
+sweep reads point 1 at `1050:05a1`, and the reverse sweep advances to it at `1050:09a8`, before
+checking that count. This represents an open segment, not a closed one-point polygon. Point 1 also
+retains its own normal from the four-point calculation. The placement intersection routine reads the
+same endpoint at `10a8:05c0` and `10a8:0644`.
+
+The port stores that endpoint explicitly on the single active edge. Both sweep passes and other
+edge-intersection consumers preserve it. Previously the first point connected to itself, producing a
+degenerate contact that could trap a ball without moving the lever or miss the lever entirely.
+
+The contact callback remains faithful to `1070:0000`: it changes the lever only for the matching
+impact direction, suppresses the ordinary bounce, and supplies power while displaced from its
+initial state. Both sockets receive that power through `1070:0103`. In level 11 the baseball must
+pass the initially raised lever on its way down and strike it on the rebound from the trampoline;
+the cannonball depresses the initially lowered lever on its descent.
+
 ## Rope support and bucket friction
 
 `1080:17de..1828` rechecks collisions after a rope constraint. If the rope did not reposition the
@@ -72,8 +90,13 @@ switch exception; zero-size editor/runtime connections; visible explosions; spaw
 resource aliases; and a falling ball hitting the motor in both orientations. `severed-rope.test.mjs`
 exercises both cuts in level 9 in both physics modes, including dimensions, render commands, rope
 segments and hit detection. Existing resource tests run all supplied machines and restore their
-designs, and the collision oracle covers 3,000 polygon sweeps.
+designs, and the collision oracle covers 3,000 polygon sweeps plus 1,200 open switch segments.
 
 `bucket-friction.test.mjs` verifies the original friction decrement, retains support during rope
 rechecks, allows support to disappear when a taut rope lifts the bucket, and confirms that all three
 level-9 buckets land and remain at rest after both cuts in both physics modes.
+
+`light-switch.test.mjs` verifies the original endpoints and normals, placement intersections,
+directional contacts with four ball types, uninterrupted movement, both power sockets and removal of
+power when the lever returns. It also completes level 11 with all three fans powered and checks that
+stopping restores the design. These checks cover both physics modes.

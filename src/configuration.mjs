@@ -7,6 +7,8 @@ export const configuration = Object.freeze({
     renderScale: 4,
     // Saved menu choice takes precedence; 'original' disables resource upscaling.
     scalingAlgorithm: 'xbrz4x',
+    // Saved menu choice takes precedence; smooth rope and belt edges at the backing resolution.
+    ropeAntialiasing: true,
     // Smooth the final canvas when fitting it to the viewport.
     smoothing: true,
     // Nominal 55 ms message-clock quantum; original-runtime pacing still needs comparison.

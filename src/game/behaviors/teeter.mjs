@@ -63,7 +63,7 @@ function launchSpeed(type) {
 
 function intersectsLaunchEdge(source, body, line) {
     return body.border.some((point, index, border) => {
-        const end = border[(index + 1) % border.length];
+        const end = point.end ?? border[(index + 1) % border.length];
         return intersection(line, {
             x1: body.x + point.x - source.x,
             y1: body.y + point.y - source.y,

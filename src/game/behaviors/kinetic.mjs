@@ -61,11 +61,21 @@ export const trampoline = {
     update(runtime, body) {
         const part = body.part;
         if (!part.secondaryState) return;
+        // At 60 Hz contact may occur between mechanism ticks. Preserve the full first
+        // compression interval instead of advancing the animation on the next short substep.
+        if (
+            runtime.motionTimeScale < 1 &&
+            part.state === 0 &&
+            body.compressionStartedAt !== undefined &&
+            runtime.elapsedPhysicsSeconds - body.compressionStartedAt + 1e-9 < 1 / runtime.logicRate
+        )
+            return;
         part.state++;
         if (part.state === 3) runtime.sound(3);
         if (part.state === 5) {
             part.state = 0;
             part.secondaryState = 0;
+            delete body.compressionStartedAt;
         }
         runtime.refreshShape(body);
     },
@@ -75,6 +85,8 @@ export const trampoline = {
             mover.part.type === PartType.MEL_SCHLEMMING ? mover.part.designWidth : mover.part.width;
         const offset = mover.x + (width >> 1) - (target.x + (target.part.width >> 1));
         if (offset > -15 && offset < 15) {
+            if (!target.part.secondaryState && runtime.motionTimeScale < 1)
+                target.compressionStartedAt = runtime.elapsedPhysicsSeconds;
             target.part.secondaryState = 1;
             if (Math.abs(mover.velocityX) >= 1024) mover.velocityX >>= 1;
             mover.contact = null;

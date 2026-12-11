@@ -1,6 +1,8 @@
 import { Appearance, PartType, partDefinition } from '../parts.mjs';
-import { direction, signed } from '../math.mjs';
+import { direction } from '../math.mjs';
 import { startMouseMotor } from './mechanisms.mjs';
+
+const ROCKET_THRUST_PER_TICK = 1024;
 
 // 1090:13d1 tests the fuse point, including all four edges of the flame rectangle.
 function igniteFuses(runtime, source, area) {
@@ -91,10 +93,14 @@ export const rocket = {
         runtime.setState(body, body.part.state === 9 ? 7 : body.part.state + 1);
         if (body.part.state === 6) runtime.sound(15);
         if (body.part.state <= 6) return;
-        body.contact = null;
-        body.velocityY = signed(body.velocityY - 1024);
-        runtime.clampVelocity(body);
+        rocket.accelerate(runtime, body);
         burn(runtime, body, { left: -4, right: 18, top: 48, bottom: 81 });
+    },
+    // 1090:1652 supplies -0x400 velocity units per original tick while the motor burns.
+    accelerate(runtime, body) {
+        if (!body.part.secondaryState || body.part.state <= 6) return;
+        body.contact = null;
+        runtime.applyAcceleration(body, 0, -ROCKET_THRUST_PER_TICK);
     },
 };
 

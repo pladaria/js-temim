@@ -14,23 +14,28 @@ const anchor = (part, slot, renderPosition) => {
 import { ropeDistance } from '../game/ropes.mjs';
 export { ropeDistance } from '../game/ropes.mjs';
 
+export function beltAnchor(world, part, renderPosition = designPosition) {
+    const cached = world.beltAnchors?.get(part.id);
+    if (cached) return cached;
+    const position = renderPosition(part);
+    return {
+        x: position.x + part.beltPosition[0],
+        y: position.y + part.beltPosition[1],
+        width: part.beltWidth,
+    };
+}
+
 // 10a8:166a / 1060:2052. The game uses opposite box edges, not circle tangents.
 export function beltSegments(world, belt, renderPosition = designPosition) {
     if (!belt.belt) return [];
     const [first, second] = belt.belt.map((id) => world.part(id));
     if (!visible(first) || !visible(second)) return [];
-    const origins = [first, second].map((part) => {
-        const position = renderPosition(part);
-        return {
-            x: position.x + part.beltPosition[0],
-            y: position.y + part.beltPosition[1],
-        };
-    });
+    const origins = [first, second].map((part) => beltAnchor(world, part, renderPosition));
     const vertical = Math.abs(origins[0].x - origins[1].x) < Math.abs(origins[0].y - origins[1].y);
     return [0, 1].map((edge) =>
-        [first, second].map((part, index) => ({
-            x: origins[index].x + (vertical ? edge * part.beltWidth : part.beltWidth >> 1),
-            y: origins[index].y + (vertical ? part.beltWidth >> 1 : edge * part.beltWidth),
+        origins.map(({ x, y, width }) => ({
+            x: x + (vertical ? edge * width : width >> 1),
+            y: y + (vertical ? width >> 1 : edge * width),
         })),
     );
 }

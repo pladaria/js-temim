@@ -55,6 +55,11 @@
     },
     "browser": {
         "graphics": "Grafische instellingen",
+        "gameState": "Spelstatus",
+        "exportState": "Spelstatus exporteren",
+        "importState": "Spelstatus importeren",
+        "fullscreen": "Volledig scherm",
+        "ropeAntialiasing": "Touwen en riemen gladstrijken",
         "upscaling": "Opschalen",
         "upscalingOriginal": "Oorspronkelijke pixels",
         "upscalingXBRZ4x": "xBRZ 4×",

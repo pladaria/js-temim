@@ -55,6 +55,11 @@
     },
     "browser": {
         "graphics": "グラフィックス",
+        "gameState": "ゲームの状態",
+        "exportState": "状態をエクスポート",
+        "importState": "状態をインポート",
+        "fullscreen": "全画面表示",
+        "ropeAntialiasing": "ロープとベルトのアンチエイリアス",
         "upscaling": "拡大方式",
         "upscalingOriginal": "元のピクセル",
         "upscalingXBRZ4x": "xBRZ 4×",

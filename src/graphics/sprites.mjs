@@ -1,14 +1,19 @@
 import { RasterCache } from './scaling/cache.mjs';
 import { reverseRope } from '../game/connection-order.mjs';
-import { Appearance, PartType, TILED_TYPES, partDefinition } from '../game/parts.mjs';
+import { Appearance, PartType, TILED_TYPES, partDefinition, partOrigin } from '../game/parts.mjs';
 import { ORIGINAL_INTERFACE } from '../data/interface.mjs';
 import { rasterLine, ropeCurve, rasterPolygon } from './raster.mjs';
-import { beltSegments, ropeSegments, RopeLengths } from './connections.mjs';
+import { beltAnchor, beltSegments, ropeSegments, RopeLengths } from './connections.mjs';
 
 export class SpriteRenderer {
-    constructor(context, resources, { scalingAlgorithm = 'original' } = {}) {
+    constructor(
+        context,
+        resources,
+        { scalingAlgorithm = 'original', ropeAntialiasing = false } = {},
+    ) {
         this.context = context;
         this.resources = resources;
+        this.ropeAntialiasing = ropeAntialiasing;
         this.rasters = new RasterCache(scalingAlgorithm);
         this.mirroredImages = new WeakMap();
         this.ropeLengths = new RopeLengths((part) => this.attachmentOrigin(part));
@@ -265,26 +270,11 @@ export class SpriteRenderer {
         }
     }
 
-    // 10a8:252b: connection coordinates use the current rendered origin of each part.
     attachmentOrigin(part) {
-        const definition = partDefinition(part.type);
-        const offset = definition.offsets?.[part.state];
-        if (!offset) return { x: part.x, y: part.y };
-        const frame = this.resources.shape(part.type).frames[part.state];
-        const [width, height] = definition.sizes?.[part.state] ?? [frame.width, frame.height];
-        return {
-            x:
-                part.x +
-                (part.appearance & Appearance.FLIP_X
-                    ? (definition.offsets ? (part.baseWidth ?? part.width) - width : 0) - offset[0]
-                    : offset[0]),
-            y:
-                part.y +
-                (part.appearance & Appearance.FLIP_Y
-                    ? (definition.offsets ? (part.baseHeight ?? part.height) - height : 0) -
-                      offset[1]
-                    : offset[1]),
-        };
+        return partOrigin(part, (type, state) => {
+            const frame = this.resources.shape(type).frames[state];
+            return frame ? [frame.width, frame.height] : null;
+        });
     }
 
     // 1060:3302: a solid yellow triangle converges on the target's fuse.
@@ -317,6 +307,30 @@ export class SpriteRenderer {
         rasterLine(x1, y1, x2, y2, (x, y) => this.context.fillRect(x, y, 1, 1));
     }
 
+    connectionLine(x1, y1, x2, y2, sag = 0) {
+        const trace = (line) => {
+            // Preserve the original fixed-point samples, also in projected previews.
+            if (sag > 0) ropeCurve(x1, y1, x2, y2, sag, line);
+            else line(x1, y1, x2, y2);
+        };
+        if (!this.ropeAntialiasing) {
+            trace((...points) => this.pixelLine(...points));
+            return;
+        }
+        const context = this.context;
+        context.save();
+        context.strokeStyle = context.fillStyle;
+        context.lineWidth = 1;
+        context.lineCap = 'butt';
+        context.lineJoin = 'round';
+        context.beginPath();
+        // Center the stroke on the same logical pixels as the original rasterizer.
+        context.moveTo(x1 + 0.5, y1 + 0.5);
+        trace((_startX, _startY, endX, endY) => context.lineTo(endX + 0.5, endY + 0.5));
+        context.stroke();
+        context.restore();
+    }
+
     rope(world, rope, view = {}) {
         const lengths = this.ropeLengths.get(world, rope);
         const segments = ropeSegments(world, rope, lengths, (part) => this.attachmentOrigin(part));
@@ -324,12 +338,8 @@ export class SpriteRenderer {
         for (const segment of segments) {
             const start = this.connectionPoint(segment.start, view);
             const end = this.connectionPoint(segment.end, view);
-            if (segment.sag > 0) {
-                // The original preview passes slack unchanged after projecting endpoints.
-                ropeCurve(start.x, start.y, end.x, end.y, segment.sag, (...points) =>
-                    this.pixelLine(...points),
-                );
-            } else this.pixelLine(start.x, start.y, end.x, end.y);
+            // The original preview passes slack unchanged after projecting endpoints.
+            this.connectionLine(start.x, start.y, end.x, end.y, segment.sag);
             if (!view.projection) {
                 // 1060:2d4d..2da4: original rope-knot bitmap; none on pulleys/broken ends.
                 for (const [index, point] of [start, end].entries()) {
@@ -344,7 +354,7 @@ export class SpriteRenderer {
         this.context.fillStyle = ORIGINAL_INTERFACE.palette[0];
         for (const segment of beltSegments(world, belt, (part) => this.attachmentOrigin(part))) {
             const [start, end] = segment.map((point) => this.connectionPoint(point, view));
-            this.pixelLine(start.x, start.y, end.x, end.y);
+            this.connectionLine(start.x, start.y, end.x, end.y);
         }
     }
 
@@ -352,12 +362,12 @@ export class SpriteRenderer {
         if (part.type === PartType.BELT) {
             const last = world.part(part.belt?.[1]);
             if (!last) return this.bounds(part);
-            const origin = this.attachmentOrigin(last);
+            const anchor = beltAnchor(world, last, (part) => this.attachmentOrigin(part));
             return {
-                x: origin.x + last.beltPosition[0],
-                y: origin.y + last.beltPosition[1],
-                width: last.beltWidth,
-                height: last.height >> 1 < last.beltWidth ? 10 : last.beltWidth,
+                x: anchor.x,
+                y: anchor.y,
+                width: anchor.width,
+                height: last.height >> 1 < anchor.width ? 10 : anchor.width,
             };
         }
         if (part.type === PartType.ROPE) {
@@ -390,13 +400,14 @@ export class SpriteRenderer {
                 const belt = world.visibleParts.find(
                     (p) => p.type === PartType.BELT && p.belt?.includes(part.id),
                 );
-                const shaftX = origin.x + part.beltPosition[0];
-                const shaftY = origin.y + part.beltPosition[1];
-                const shaftHeight = part.height >> 1 < part.beltWidth ? 10 : part.beltWidth;
+                const shaft = beltAnchor(world, part, () => origin);
+                const shaftX = shaft.x;
+                const shaftY = shaft.y;
+                const shaftHeight = part.height >> 1 < shaft.width ? 10 : shaft.width;
                 if (
                     belt &&
                     shaftX < x &&
-                    x < shaftX + part.beltWidth &&
+                    x < shaftX + shaft.width &&
                     shaftY < y &&
                     y < shaftY + shaftHeight
                 ) {

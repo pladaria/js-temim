@@ -3,6 +3,8 @@ export async function checkGraphics(app) {
     const { InterfaceRenderer } = await import('/src/graphics/interface.mjs');
     const { SpriteRenderer } = await import('/src/graphics/sprites.mjs');
     const { ORIGINAL_CURSORS } = await import('/src/data/cursors.mjs');
+    const { World } = await import('/src/game/world.mjs');
+    const { PartType, createPart } = await import('/src/game/parts.mjs');
     const check = (condition, message) => {
         if (!condition) throw new Error(message);
     };
@@ -235,6 +237,43 @@ export async function checkGraphics(app) {
     } finally {
         app.draw();
     }
+    const first = createPart(PartType.GEAR, 0, 20, 30);
+    const last = createPart(PartType.GEAR, 1, 180, 130);
+    const belt = createPart(PartType.BELT, 2, 0, 0);
+    belt.belt = [0, 1];
+    const beltWorld = new World({ parts: [first, last, belt] });
+    const draws = [
+        ...[0, 4, 50].map((sag) => (sprites) => sprites.connectionLine(20, 30, 200, 140, sag)),
+        (sprites) => sprites.belt(beltWorld, beltWorld.part(2)),
+        (sprites) =>
+            sprites.belt(beltWorld, beltWorld.part(2), {
+                projection: { x: 10, y: 10, scale: 512 },
+            }),
+    ];
+    const connectionSmoothPixels = [];
+    for (const draw of draws) {
+        const counts = [];
+        for (const smooth of [false, true]) {
+            const target = surface(4, 240, 200);
+            target.ui.sprites.ropeAntialiasing = smooth;
+            target.context.fillStyle = '#f3b300';
+            draw(target.ui.sprites);
+            const pixels = pixelData(target);
+            let ink = 0;
+            let edges = 0;
+            for (let offset = 3; offset < pixels.length; offset += 4) {
+                if (pixels[offset]) ink++;
+                if (pixels[offset] > 0 && pixels[offset] < 255) edges++;
+            }
+            check(ink > 0, 'Ropes and belts must remain visible in both modes');
+            check(
+                smooth ? edges > 0 : edges === 0,
+                'Only the antialiased mode should produce partially covered connection pixels',
+            );
+            counts.push(edges);
+        }
+        connectionSmoothPixels.push(counts);
+    }
     return {
         textTop: top,
         smoothPixels,
@@ -242,5 +281,6 @@ export async function checkGraphics(app) {
         cursorCases,
         grayscaleEdges,
         displayGrayscaleEdges,
+        connectionSmoothPixels,
     };
 }

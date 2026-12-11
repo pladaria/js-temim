@@ -1,0 +1,176 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import test from 'node:test';
+import { Resources } from '../src/resources.mjs';
+import { Demonstration } from '../src/game/scenes.mjs';
+import { Simulation } from '../src/game/simulation.mjs';
+import { EnhancedSimulation } from '../src/game/enhanced-simulation.mjs';
+import { atmosphere } from '../src/game/atmosphere.mjs';
+import { rollOnSurface } from '../src/game/response.mjs';
+import { PartType as T, createPart } from '../src/game/parts.mjs';
+import { World } from '../src/game/world.mjs';
+
+const resources = await new Resources(new URL('../win31/', import.meta.url), async (url) => ({
+    ok: true,
+    arrayBuffer: async () => new Uint8Array(await readFile(url)).buffer,
+})).load();
+const frameSize = (type, state) => {
+    const frame = resources.shape(type).frames[state];
+    return frame ? [frame.width, frame.height] : null;
+};
+
+function flight(type, enhanced, terminal) {
+    const part = createPart(type, 0, 100, 200);
+    part.group = 'moving';
+    if (type === T.ROCKET) {
+        part.state = 7;
+        part.secondaryState = 1;
+    }
+    const world = new World({ freeform: true, parts: [part], gravity: 272, airPressure: 67 });
+    const simulation = enhanced
+        ? new EnhancedSimulation(world, { physicsMode: 'enhanced', frameSize })
+        : new Simulation(world, { frameSize });
+    const body = simulation.body(0);
+    body.velocityX = terminal === 'over' ? body.environment.terminalVelocity * 2 : 1000;
+    body.velocityY =
+        terminal === 'over'
+            ? body.environment.terminalVelocity * 2
+            : terminal
+              ? body.environment.terminalVelocity
+              : -1000;
+    return simulation;
+}
+
+test('free-flight curves match original positions at common physical times', () => {
+    for (const type of [T.BASEBALL, T.BOWLING_BALL, T.BALLOON, T.ROCKET]) {
+        for (const terminal of type === T.ROCKET
+            ? [false]
+            : type === T.BALLOON
+              ? [false, true]
+              : [false, true, 'over']) {
+            const original = flight(type, false, terminal);
+            const enhanced = flight(type, true, terminal);
+            // 10 original steps and 33 enhanced steps both span 550 ms.
+            for (let step = 0; step < 10; step++) original.update();
+            for (let step = 0; step < 33; step++) enhanced.update();
+            for (const key of ['positionX', 'positionY', 'velocityX', 'velocityY']) {
+                assert.ok(
+                    Math.abs(original.body(0)[key] - enhanced.body(0)[key]) < 1e-7,
+                    `${type}, terminal ${terminal}, ${key}`,
+                );
+            }
+            assert.equal(enhanced.physicsSteps, 33);
+        }
+    }
+});
+
+test('slope resistance preserves the original decay instead of weakening at 60 Hz', () => {
+    for (const [angle, speed] of [
+        [0x2000, 6000],
+        [0x1000, 6000],
+        [0xe000, -6000],
+        [0, 6000],
+    ]) {
+        const body = () => ({
+            part: createPart(T.BASEBALL, 0, 0, 0),
+            contact: { target: { part: createPart(T.INCLINE, 1, 0, 0) }, angle },
+            contactLeft: true,
+            contactRight: true,
+            velocityX: speed,
+            velocityY: 0,
+            environment: atmosphere(272, 67, T.BASEBALL),
+            x: 0,
+            y: 0,
+        });
+        const original = body();
+        const enhanced = body();
+        for (let step = 0; step < 10; step++) rollOnSurface(original);
+        for (let step = 0; step < 33; step++) rollOnSurface(enhanced, 10 / 33);
+        // Each original update quantizes its resistance to integer velocity units.
+        assert.ok(Math.abs(original.velocityX - enhanced.velocityX) < 3, `Angle ${angle}`);
+    }
+});
+
+test('the title ball rebounds from the same corner and closes scissors on its first impact', () => {
+    const results = [];
+    for (const mode of ['original', 'enhanced']) {
+        const demo = new Demonstration(resources, { physicsMode: mode, frameSize });
+        const ball = demo.simulation.bodies.find((body) => body.part.type === T.BASEBALL);
+        const scissors = demo.simulation.targets.find((body) => body.part.type === T.SCISSORS);
+        let impact = null;
+        for (let step = 0; demo.index === 0 && step < 1000; step++) {
+            demo.update();
+            if (!impact && ball.contact?.target === scissors)
+                impact = {
+                    edge: ball.contact.borderIndex,
+                    x: ball.x,
+                    y: ball.y,
+                    tick: demo.world.ticks,
+                };
+            if (scissors.part.state) {
+                assert.ok(impact, mode);
+                assert.equal(impact.edge, 0, mode);
+                assert.ok(demo.world.ticks - impact.tick <= 1, mode);
+                results.push({ ...impact, closedAt: demo.world.ticks });
+                break;
+            }
+        }
+    }
+    assert.equal(results.length, 2);
+    assert.ok(Math.abs(results[0].x - results[1].x) <= 2);
+    assert.ok(Math.abs(results[0].y - results[1].y) <= 2);
+    assert.ok(Math.abs(results[0].closedAt - results[1].closedAt) <= 2);
+});
+
+test('a trampoline hit between logic ticks retains the first full compression interval', () => {
+    const trampoline = createPart(T.TRAMPOLINE, 0, 80, 200);
+    trampoline.group = 'fixed';
+    const baseball = createPart(T.BASEBALL, 1, 88, 80);
+    baseball.group = 'moving';
+    const simulation = new EnhancedSimulation(
+        new World({ freeform: true, parts: [trampoline, baseball], gravity: 272, airPressure: 67 }),
+        { physicsMode: 'enhanced', frameSize },
+    );
+    for (let step = 0; step < 3; step++) simulation.update();
+    const target = simulation.body(0);
+    const mover = simulation.body(1);
+    mover.contact = { target, borderIndex: 0, angle: 0 };
+    target.behavior.contact(simulation, mover, target);
+    const started = simulation.elapsedPhysicsSeconds;
+    simulation.update();
+    assert.equal(simulation.logicStep, true);
+    assert.equal(target.part.state, 0, 'The next short substep is not a full compression frame');
+    for (let step = 0; target.part.state === 0 && step < 10; step++) simulation.update();
+    assert.equal(target.part.state, 1);
+    assert.ok(simulation.elapsedPhysicsSeconds - started >= 0.055);
+});
+
+test('the credits ball reaches the shelf and mouse motor after the first trampoline bounce', () => {
+    const results = [];
+    for (const mode of ['original', 'enhanced']) {
+        const demo = new Demonstration(resources, { physicsMode: mode, frameSize }, 1);
+        const simulation = demo.simulation;
+        const ball = simulation.body(56);
+        const trampoline = simulation.body(29);
+        const shelf = simulation.body(33);
+        const motor = simulation.body(28);
+        let releases = 0;
+        let landing = null;
+        for (let step = 0; demo.index === 1 && step < 1120; step++) {
+            const previousState = trampoline.part.state;
+            demo.update();
+            if (trampoline.part.state === 3 && previousState !== 3) releases++;
+            if (!landing && ball.contact?.target === shelf)
+                landing = { x: ball.x, y: ball.y, edge: ball.contact.borderIndex };
+            if (motor.part.secondaryState) break;
+        }
+        assert.equal(releases, 1, mode);
+        assert.equal(motor.part.secondaryState !== 0, true, mode);
+        assert.ok(landing, mode);
+        assert.equal(landing.edge, 0, mode);
+        results.push({ ...landing, tick: simulation.world.ticks });
+    }
+    assert.ok(Math.abs(results[0].x - results[1].x) <= 2);
+    assert.equal(results[0].y, results[1].y);
+    assert.ok(Math.abs(results[0].tick - results[1].tick) <= 3);
+});

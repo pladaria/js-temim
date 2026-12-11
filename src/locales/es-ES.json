@@ -49,12 +49,17 @@
             "speed": "Velocidad"
         },
         "commands": {
-            "soundOn": "Sonido activado",
+            "soundOn": "Efectos activados",
             "musicOn": "Música activada"
         }
     },
     "browser": {
         "graphics": "Gráficos",
+        "gameState": "Estado del juego",
+        "exportState": "Exportar estado",
+        "importState": "Importar estado",
+        "fullscreen": "Pantalla completa",
+        "ropeAntialiasing": "Suavizado de cuerdas y correas",
         "upscaling": "Escalado",
         "upscalingOriginal": "Píxeles originales",
         "upscalingXBRZ4x": "xBRZ 4×",

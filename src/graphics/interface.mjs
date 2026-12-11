@@ -371,6 +371,17 @@ export class InterfaceRenderer {
         this.score(app);
     }
 
+    connectionTool(connection, pointer) {
+        if (!connection || connection.last || !pointer.inside) return;
+        // Connection records have no body sprite; carry their original drawer icon instead.
+        this.sprites.frame(
+            ASSET.PARTS,
+            connection.kind,
+            Math.round(pointer.x) + 8,
+            Math.round(pointer.y) + 8,
+        );
+    }
+
     inventory(app) {
         // 1060:119c: five groups, icons centered in a 56x42 box, 52-pixel pitch.
         this.fill(577, 99, 55, 2, COLOR[11]);

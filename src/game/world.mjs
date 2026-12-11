@@ -7,6 +7,7 @@ export class World {
         this.parts = structuredClone(puzzle.parts);
         bindConnections(this.parts);
         this.ticks = 0;
+        this.beltAnchors = null;
     }
 
     part(id) {
@@ -33,6 +34,7 @@ export class World {
         this.parts = structuredClone(parts);
         bindConnections(this.parts);
         this.ticks = 0;
+        this.beltAnchors = null;
         this.runtimeOrder = null;
     }
 }

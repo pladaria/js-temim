@@ -32,6 +32,7 @@ export class EnhancedSimulation extends Simulation {
         super(world, options);
         this.logicRate = options.updatesPerSecond ?? ORIGINAL_UPDATES_PER_SECOND;
         this.physicsSteps = 0;
+        this.elapsedPhysicsSeconds = 0;
         this.goal = new TimedPuzzleGoal(this);
         this.setMode(options.physicsMode);
     }
@@ -77,14 +78,39 @@ export class EnhancedSimulation extends Simulation {
             if (body.part.type === PartType.TEAPOT) body.behavior.update?.(this, body);
     }
 
+    applyAcceleration(body, x, y) {
+        if (this.mode === PhysicsMode.ORIGINAL) return super.applyAcceleration(body, x, y);
+        // Clipping an earlier impulse is instantaneous, not part of this force's drift.
+        const terminal = body.environment.terminalVelocity;
+        const previousX = Math.max(-terminal, Math.min(terminal, body.velocityX));
+        const previousY = Math.max(-terminal, Math.min(terminal, body.velocityY));
+        body.velocityX += x * this.motionTimeScale;
+        body.velocityY += y * this.motionTimeScale;
+        this.clampVelocity(body);
+        body.accelerationDeltaX = (body.accelerationDeltaX ?? 0) + body.velocityX - previousX;
+        body.accelerationDeltaY = (body.accelerationDeltaY ?? 0) + body.velocityY - previousY;
+        body.accelerationVelocityX = body.velocityX;
+        body.accelerationVelocityY = body.velocityY;
+    }
+
     move(body) {
         if (this.mode === PhysicsMode.ORIGINAL) return super.move(body);
         if (body.part.appearance & Appearance.HIDDEN) return;
-        if (this.logicStep && body.part.type !== PartType.TEAPOT)
-            body.behavior.update?.(this, body);
+        if (body.part.type !== PartType.TEAPOT) {
+            if (this.logicStep) body.behavior.update?.(this, body);
+            // Continuous motor forces also act between mechanism/animation ticks.
+            else body.behavior.accelerate?.(this, body);
+        }
         const scale = this.motionTimeScale;
-        body.positionX += body.velocityX * scale;
-        body.positionY += body.velocityY * scale;
+        // The original uses the updated velocity for a whole logical step. Its free-motion
+        // curve includes half a step of acceleration beyond ordinary continuous integration.
+        // Preserve that curve when subdividing, without pushing through existing contacts or
+        // treating an animation's instantaneous velocity assignment as a continuous force.
+        const correction = body.contact ? 0 : (1 - scale) / 2;
+        const deltaX = body.velocityX === body.accelerationVelocityX ? body.accelerationDeltaX : 0;
+        const deltaY = body.velocityY === body.accelerationVelocityY ? body.accelerationDeltaY : 0;
+        body.positionX += body.velocityX * scale + deltaX * correction;
+        body.positionY += body.velocityY * scale + deltaY * correction;
         if (body.rolling) {
             const direction = body.environment.acceleration <= 0 ? -1 : 1;
             body.positionY += direction * 2 * POSITION_SCALE * scale;
@@ -146,6 +172,7 @@ export class EnhancedSimulation extends Simulation {
     update({ continueAfterCompletion = false } = {}) {
         if (this.completed && !continueAfterCompletion) return;
         this.physicsSteps++;
+        this.elapsedPhysicsSeconds += 1 / this.updatesPerSecond;
         if (this.mode === PhysicsMode.ORIGINAL) return super.update({ continueAfterCompletion });
         this.refreshOrder();
         this.logicElapsed += this.motionTimeScale;
@@ -158,9 +185,9 @@ export class EnhancedSimulation extends Simulation {
         }
         if (this.logicStep) this.beginLogicStep();
         for (const body of this.movingParts()) {
+            body.accelerationDeltaX = body.accelerationDeltaY = 0;
             if (!(body.part.appearance & Appearance.HIDDEN)) {
-                body.velocityY += body.environment.acceleration * this.motionTimeScale;
-                this.clampVelocity(body);
+                this.applyAcceleration(body, 0, body.environment.acceleration);
                 body.force = (Math.abs(body.velocityX) + Math.abs(body.velocityY)) * body.mass;
             }
             body.mass = partDefinition(body.part.type).mass;

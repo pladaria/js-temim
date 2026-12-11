@@ -40,21 +40,22 @@ export async function checkUpscaling(app) {
 
         settings.open = true;
         await new Promise((resolve) => setTimeout(resolve, 30));
-        const select = document.querySelector('#upscaling');
-        check(select?.value === 'xbrz4x', 'Graphics menu must show the selected algorithm');
+        const input = document.querySelector('#upscaling');
+        check(input?.type === 'checkbox' && input.checked, 'Graphics must show xBRZ enabled');
+        const section = input.closest('section');
         check(
-            JSON.stringify([...select.options].map((option) => option.value)) ===
-                JSON.stringify(['original', 'xbrz4x']),
-            'Graphics must offer only original pixels and xBRZ',
+            JSON.stringify([...section.querySelectorAll('input')].map((item) => item.id)) ===
+                JSON.stringify(['fullscreen', 'upscaling', 'rope-antialiasing']) &&
+                [...section.querySelectorAll('input')].every((item) => item.type === 'checkbox'),
+            'Graphics must contain the three checkboxes in the requested order',
         );
         check(
-            select.closest('section').querySelector('.menu-heading').textContent ===
-                catalog.browser.graphics,
+            section.querySelector('.menu-heading').textContent === catalog.browser.graphics,
             'Upscaling belongs in the translated Graphics section',
         );
         const choose = (value) => {
-            select.value = value;
-            select.dispatchEvent(new Event('change', { bubbles: true }));
+            input.checked = value === 'xbrz4x';
+            input.dispatchEvent(new Event('change', { bubbles: true }));
             check(app.scalingAlgorithm === value, 'Algorithm must change immediately');
             check(
                 JSON.parse(localStorage.getItem('js-temim:save:v1')).preferences

@@ -74,6 +74,23 @@ second. Velocities keep their original units; displacement, gravity, rolling res
 velocity reconstruction account for the shorter time step. Mechanisms, animation frames, sounds and
 goal counters remain on the nominal 55 ms clock. Discrete animation frames are not interpolated.
 
+Free motion preserves the original updated-velocity integration: each substep adds the missing
+`deltaVelocity * (1 - timeScale) / 2` displacement when unconstrained. Only actual continuous
+acceleration contributes, so terminal-speed clamping and instantaneous velocity assignments do not
+introduce artificial drift. This matches the original free-flight curve at common physical times.
+Uphill resistance uses a fractional power of the original velocity decay rather than linear scaling;
+flat-surface friction retains its constant decrement.
+
+Trampoline compression also retains its original first 55 ms interval (`10d0:0900` / `0a4e`). A
+contact arriving between mechanism ticks must not advance the first animation frame immediately;
+otherwise the spring releases early with a different incoming velocity. This is measured in
+simulation time, including mode changes and pauses, rather than the browser's wall clock.
+
+Rocket thrust follows the physical step: `1090:16ad` subtracts 1024 velocity units per original 55
+ms tick, so enhanced mode applies the corresponding fraction on each 60 Hz step. Fuse frames,
+ignition sound and flame interactions retain the mechanism clock. Applying the full impulse only on
+animation ticks allowed intermediate floor contacts to cancel it and trap a burning rocket.
+
 Enhanced trajectories can differ, particularly for buckets, teeters, ropes and repeated contacts.
 Original-level solutions are not guaranteed in this experimental mode. The original mode remains the
 reference for fidelity comparisons.
