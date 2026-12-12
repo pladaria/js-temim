@@ -110,6 +110,9 @@ export class TemimApp {
         this.score = null;
         this.victory = null;
         this.suspended = false;
+        this.graphicsLoading = false;
+        this.graphicsGeneration = 0;
+        this.graphicsReady = Promise.resolve(true);
         this.abort = new AbortController();
         this.frame = this.frame.bind(this);
         this.installInput();
@@ -119,6 +122,8 @@ export class TemimApp {
         this.draw();
         try {
             await this.resources.load();
+            await this.prepareGraphics();
+            if (this.abort.signal.aborted) return this;
             this.save.setOriginalPuzzles(this.resources.puzzles);
             this.puzzleList = new PuzzleList(this.resources.puzzles.length);
             this.publisherIntro = new PublisherIntro(this.audio);
@@ -938,12 +943,31 @@ export class TemimApp {
         );
     }
 
-    setScalingAlgorithm(value) {
+    prepareGraphics() {
+        if (!this.resources?.shapes?.size) return Promise.resolve(true);
+        const generation = ++this.graphicsGeneration;
+        this.graphicsLoading = true;
+        this.graphicsReady = this.sprites.rasters
+            .prewarm(this.resources.shapes.values(), {
+                sources: this.ui.preparedImages(),
+                signal: this.abort.signal,
+            })
+            .finally(() => {
+                if (generation !== this.graphicsGeneration) return;
+                this.graphicsLoading = false;
+                // Preparation time must never become simulation catch-up work.
+                this.lastFrame = null;
+            });
+        return this.graphicsReady;
+    }
+
+    async setScalingAlgorithm(value) {
         const algorithm = resolveScalingAlgorithm(value);
         this.save.data.preferences.scalingAlgorithm = algorithm;
         this.sprites.rasters.setAlgorithm(algorithm);
         this.save.write();
-        this.draw();
+        await this.prepareGraphics();
+        if (!this.graphicsLoading && !this.abort?.signal.aborted) this.draw();
     }
 
     get ropeAntialiasing() {
@@ -1214,6 +1238,11 @@ export class TemimApp {
     }
 
     frame(timestamp) {
+        if (this.graphicsLoading) {
+            this.lastFrame = null;
+            this.animationFrame = requestAnimationFrame(this.frame);
+            return;
+        }
         if (
             this.screen === Screen.STARTUP &&
             this.lastFrame !== null &&
@@ -1286,6 +1315,7 @@ export class TemimApp {
     }
 
     draw() {
+        if (this.graphicsLoading) return;
         this.pressedAction = this.buttonIsActive() ? this.heldButton.action : null;
         this.ui.begin();
         this.context.fillStyle = ORIGINAL_INTERFACE.palette[3];

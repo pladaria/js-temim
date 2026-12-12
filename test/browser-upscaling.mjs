@@ -28,6 +28,7 @@ export async function checkUpscaling(app) {
         }
         const buildMilliseconds = Math.round(performance.now() - started);
         const afterFirstPass = allocations;
+        check(afterFirstPass === 0, 'Startup must prepare every original animation frame');
         for (const shape of app.resources.shapes.values()) {
             for (const index of shape.frames.keys()) cache.frame(shape, index);
         }
@@ -53,9 +54,10 @@ export async function checkUpscaling(app) {
             section.querySelector('.menu-heading').textContent === catalog.browser.graphics,
             'Upscaling belongs in the translated Graphics section',
         );
-        const choose = (value) => {
+        const choose = async (value) => {
             input.checked = value === 'xbrz4x';
             input.dispatchEvent(new Event('change', { bubbles: true }));
+            await app.graphicsReady;
             check(app.scalingAlgorithm === value, 'Algorithm must change immediately');
             check(
                 JSON.parse(localStorage.getItem('js-temim:save:v1')).preferences
@@ -63,9 +65,9 @@ export async function checkUpscaling(app) {
                 'Algorithm choice must persist',
             );
         };
-        choose('original');
+        await choose('original');
         const originalPixels = app.context.getImageData(0, 0, app.canvas.width, app.canvas.height);
-        choose('xbrz4x');
+        await choose('xbrz4x');
         const filteredPixels = app.context.getImageData(0, 0, app.canvas.width, app.canvas.height);
         check(
             originalPixels.data.some((value, i) => value !== filteredPixels.data[i]),
@@ -80,12 +82,12 @@ export async function checkUpscaling(app) {
         app.openPuzzle(9);
         app.draw();
         // Warm prepared UI surfaces for this screen in every mode before counting allocations.
-        choose('original');
-        choose('xbrz4x');
+        await choose('original');
+        await choose('xbrz4x');
         const afterToggle = allocations;
         for (let i = 0; i < 5; i++) {
-            choose('original');
-            choose('xbrz4x');
+            await choose('original');
+            await choose('xbrz4x');
         }
         check(allocations === afterToggle, 'Menu toggles must reuse both cached variants');
         return {

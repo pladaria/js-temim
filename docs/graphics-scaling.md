@@ -9,10 +9,18 @@ Each algorithm accepts an immutable `{ width, height, rgba }` image and returns 
 at its output resolution. Rendering uses the returned dimensions; it does not assume a scale of
 four.
 
-`RasterCache` crops each atlas frame before filtering, then builds its Canvas surface on first use.
-Repeated draws, mirrored sprites and resource aliases reuse that surface. Switching algorithms keeps
-the existing variants, so switching back does not repeat the conversion. Prepared interface plaques
-and cursor masks use the same cache. Weak keys tie cache lifetime to the source resources.
+`RasterCache` crops each atlas frame before filtering. Startup prepares all 599 original frames and
+the composed interface plaques and speaker waves before starting the game clock. Preparation works
+in small batches with a four-millisecond budget, yielding to the browser between batches. The xBRZ
+frame surfaces occupy about 50 MiB, excluding browser-specific Canvas overhead.
+
+Changing algorithms prepares the selected variant while preserving the previous display and pausing
+the simulation clock. The elapsed preparation time never becomes physics catch-up work. Changing the
+selection again cancels the obsolete preparation; disposal also stops it.
+
+Repeated draws, mirrored sprites and resource aliases reuse the prepared surfaces. Switching back to
+an existing variant does not repeat the conversion. First-use conversion remains available for
+additional runtime images. Weak keys tie cache lifetime to the source resources.
 
 The scaler changes raster artwork only. Game coordinates, collision geometry, hit areas and physics
 remain in their original units. Canvas text is drawn separately at the configured backing

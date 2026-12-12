@@ -10,6 +10,8 @@
 A native JavaScript port of the Windows 1.02 edition, using ES modules, Canvas 2D and the original
 256-color graphics and puzzles.
 
+👉 Try it at <https://pladaria.github.io/js-temim/>
+
 Includes the 160 puzzles, native part mechanics, original interface and animations, MIDI music, PCM
 effects, freeform editing and local saves. See
 [validation and fidelity limits](docs/port-status.md).
