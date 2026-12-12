@@ -1108,7 +1108,10 @@ export class TemimApp {
     persistMachine() {
         if (this.editor?.connection || this.editor?.drag || this.editor?.resizing) return;
         if (this.world && this.playback === Playback.STOPPED) {
-            this.save.saveMachine(this.machineKey(), this.world.snapshot(), this.world.puzzle);
+            // Victory stops playback while the simulated world still shows the result.
+            // Persist the editable design, including when exporting from that screen.
+            const design = this.simulation?.design ?? this.world.snapshot();
+            this.save.saveMachine(this.machineKey(), design, this.world.puzzle);
         }
     }
 

@@ -179,8 +179,13 @@ export class EnhancedSimulation extends Simulation {
             Math.abs(body.velocityX) + Math.abs(body.velocityY) > 4096
         )
             this.sound(20);
-        if (movingContact) collideMovingBodies(body, target);
-        else if (body.rolling && body.part.type !== PartType.MEL_SCHLEMMING)
+        if (movingContact) {
+            // Native impulses use centers sampled on the original 55 ms clock. Fine-step
+            // contacts still respond immediately, using both bodies at that common sample.
+            // A step crossing the boundary samples slightly backward, rather than a tick ahead.
+            const sampleStep = (this.logicStep ? 0 : 1) - this.logicElapsed;
+            collideMovingBodies(body, target, sampleStep);
+        } else if (body.rolling && body.part.type !== PartType.MEL_SCHLEMMING)
             rollOnSurface(body, this.motionTimeScale);
         else bounceOffSurface(body);
     }

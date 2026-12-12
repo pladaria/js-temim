@@ -4,6 +4,7 @@
 import { Appearance, PartType, partDefinition } from './parts.mjs';
 import { intersection } from './math.mjs';
 import { detectContacts } from './collisions.mjs';
+import { POSITION_SCALE } from './atmosphere.mjs';
 
 export const RopePull = Object.freeze({
     SLACK: 1,
@@ -261,7 +262,10 @@ export class Ropes {
             body.y + Math.trunc((current.dy * line.lengths[index]) / current.length) - current.dy,
         );
         runtime.refreshShape(body);
-        body.velocityX = ((body.x - body.previousX) * 512) / (runtime.motionTimeScale ?? 1);
+        // 10a8:41dd / 3c6d assigns a quantized velocity after the integer projection.
+        // Keep this discrete response in native units: dividing by a fine time step
+        // amplifies a one-pixel correction into an artificial sideways impulse.
+        body.velocityX = (body.x - body.previousX) * POSITION_SCALE;
         runtime.clampVelocity(body);
         // This is an X comparison in the Windows code, even when the pull is vertical.
         if (body.x === body.previousX) body.velocityY = 0;
