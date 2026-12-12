@@ -7,10 +7,13 @@ import { Simulation } from '../src/game/simulation.mjs';
 import { EnhancedSimulation } from '../src/game/enhanced-simulation.mjs';
 import { atmosphere } from '../src/game/atmosphere.mjs';
 import { rollOnSurface } from '../src/game/response.mjs';
-import { PartType as T, createPart } from '../src/game/parts.mjs';
+import { Appearance, PartType as T, createPart } from '../src/game/parts.mjs';
 import { World } from '../src/game/world.mjs';
 import { Editor } from '../src/game/editor.mjs';
 import { resetDesignPart } from '../src/game/design.mjs';
+import { decodeMachineDelta } from '../src/io/machine-delta.mjs';
+import puzzle23Design from './fixtures/puzzle-23-design.json' with { type: 'json' };
+import puzzle25Design from './fixtures/puzzle-25-design.json' with { type: 'json' };
 
 const resources = await new Resources(new URL('../win31/', import.meta.url), async (url) => ({
     ok: true,
@@ -284,4 +287,82 @@ test('a real airborne gap expires surface history before the next platform impac
         break;
     }
     assert.equal(landed, true);
+});
+
+test('the exported puzzle-23 gun layout sorts all balls correctly in both physics modes', () => {
+    for (const mode of ['original', 'enhanced']) {
+        const world = new World(resources.puzzle(23));
+        // Recover the authored placements from an export taken after victory. Runtime ball
+        // positions, fired gun states and spawned bullets do not belong to the initial design.
+        world.restore(decodeMachineDelta(puzzle23Design, world.parts));
+        const simulation = new EnhancedSimulation(world, { physicsMode: mode, frameSize });
+        for (let step = 0; step < simulation.updatesPerSecond * 12; step++) {
+            simulation.update({ continueAfterCompletion: true });
+        }
+        assert.equal(simulation.completed, true, mode);
+        const baseballs = simulation.bodies.filter((body) => body.part.type === T.BASEBALL);
+        const tennisBalls = simulation.bodies.filter((body) => body.part.type === T.TENNIS_BALL);
+        assert.equal(baseballs.length, 3);
+        assert.equal(tennisBalls.length, 4);
+        for (const ball of baseballs) {
+            assert.ok(ball.x >= 488 && ball.x <= 528, `${mode}, baseball ${ball.part.id}`);
+            assert.ok(ball.y >= 272, mode);
+        }
+        for (const ball of tennisBalls) {
+            assert.ok(ball.x <= 487, `${mode}, tennis ball ${ball.part.id}`);
+            assert.ok(ball.y >= 272, mode);
+        }
+    }
+});
+
+function puzzle25(mode) {
+    const world = new World(resources.puzzle(25));
+    world.restore(decodeMachineDelta(puzzle25Design, world.parts));
+    return new EnhancedSimulation(world, { physicsMode: mode, frameSize });
+}
+
+test('a taut pulley rope retains the native one-pixel impulse at either update rate', () => {
+    for (const mode of ['original', 'enhanced']) {
+        const simulation = puzzle25(mode);
+        const balloon = simulation.body(13);
+        // Move upward from the authored position, stretching this diagonal rope span.
+        simulation.setPosition(balloon, 248, 55);
+        balloon.velocityY = -196;
+        assert.equal(simulation.ropes.constrain(balloon), true, mode);
+        assert.deepEqual(
+            [balloon.x, balloon.y, balloon.velocityX, balloon.velocityY],
+            [247, 56, -512, -196],
+            mode,
+        );
+    }
+});
+
+test('the exported puzzle-25 pulley layout pops both right balloons in either mode', () => {
+    for (const mode of ['original', 'enhanced']) {
+        const simulation = puzzle25(mode);
+        const right = simulation.body(9);
+        const middle = simulation.body(11);
+        const left = simulation.body(10);
+        const wall = simulation.body(6);
+        let passedUnderWall = false;
+        let motorStarted = false;
+        const hidden = (body) => Boolean(body.part.appearance & Appearance.HIDDEN);
+        for (let step = 0; step < simulation.updatesPerSecond * 8; step++) {
+            simulation.update({ continueAfterCompletion: true });
+            passedUnderWall ||= right.x < wall.x && right.y >= wall.y + wall.part.height;
+            motorStarted ||= simulation.body(4).part.secondaryState !== 0;
+        }
+        assert.ok(
+            passedUnderWall,
+            `The rope must pull the right balloon under the wall in ${mode}`,
+        );
+        assert.ok(motorStarted, `The bowling ball must start the mouse motor in ${mode}`);
+        assert.ok(hidden(right) && hidden(middle), `Both target balloons must pop in ${mode}`);
+        assert.equal(
+            hidden(left),
+            false,
+            `The original left balloon must remain intact in ${mode}`,
+        );
+        assert.equal(simulation.completed, true, mode);
+    }
 });

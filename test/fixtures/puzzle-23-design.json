@@ -1,0 +1,195 @@
+{
+    "changes": [
+        {
+            "id": 0,
+            "fields": {
+                "ropes": [
+                    {
+                        "position": [6, 3],
+                        "connection": {
+                            "parts": [23, 0],
+                            "slots": [0, 0]
+                        }
+                    },
+                    {
+                        "position": [74, 27],
+                        "connection": {
+                            "parts": [0, 22],
+                            "slots": [1, 0]
+                        }
+                    }
+                ],
+                "links": [18, 22]
+            }
+        },
+        {
+            "id": 4,
+            "fields": {
+                "ropes": [
+                    {
+                        "position": [5, 27],
+                        "connection": null
+                    },
+                    {
+                        "position": [73, 3],
+                        "connection": {
+                            "parts": [4, 21],
+                            "slots": [1, 0]
+                        }
+                    }
+                ],
+                "links": [65535, 21]
+            }
+        },
+        {
+            "id": 15,
+            "fields": {
+                "group": "placed",
+                "ropes": [
+                    {
+                        "position": [0, 0],
+                        "connection": {
+                            "parts": [0, 22],
+                            "slots": [1, 0]
+                        }
+                    },
+                    {
+                        "position": [0, 0],
+                        "connection": null
+                    }
+                ]
+            }
+        },
+        {
+            "id": 16,
+            "fields": {
+                "group": "placed",
+                "ropes": [
+                    {
+                        "position": [0, 0],
+                        "connection": {
+                            "parts": [4, 21],
+                            "slots": [1, 0]
+                        }
+                    },
+                    {
+                        "position": [0, 0],
+                        "connection": null
+                    }
+                ]
+            }
+        },
+        {
+            "id": 17,
+            "fields": {
+                "group": "placed",
+                "ropes": [
+                    {
+                        "position": [0, 0],
+                        "connection": {
+                            "parts": [23, 0],
+                            "slots": [0, 0]
+                        }
+                    },
+                    {
+                        "position": [0, 0],
+                        "connection": null
+                    }
+                ]
+            }
+        },
+        {
+            "id": 18,
+            "fields": {
+                "group": "placed",
+                "state": 2,
+                "x": 14,
+                "y": 47,
+                "ropes": [
+                    {
+                        "position": [15, 6],
+                        "connection": {
+                            "parts": [65535, 65535],
+                            "slots": [0, 0]
+                        }
+                    },
+                    {
+                        "position": [0, 6],
+                        "connection": {
+                            "parts": [23, 0],
+                            "slots": [0, 0]
+                        }
+                    }
+                ],
+                "links": [0, 23],
+                "pulley": 17
+            }
+        },
+        {
+            "id": 21,
+            "fields": {
+                "group": "placed",
+                "x": 251,
+                "y": 111,
+                "ropes": [
+                    {
+                        "position": [18, 18],
+                        "connection": {
+                            "parts": [4, 21],
+                            "slots": [1, 0]
+                        }
+                    },
+                    {
+                        "position": [0, 0],
+                        "connection": null
+                    }
+                ],
+                "links": [4, 65535]
+            }
+        },
+        {
+            "id": 22,
+            "fields": {
+                "group": "placed",
+                "x": 308,
+                "y": 153,
+                "ropes": [
+                    {
+                        "position": [18, 18],
+                        "connection": {
+                            "parts": [0, 22],
+                            "slots": [1, 0]
+                        }
+                    },
+                    {
+                        "position": [0, 0],
+                        "connection": null
+                    }
+                ],
+                "links": [0, 65535]
+            }
+        },
+        {
+            "id": 23,
+            "fields": {
+                "group": "placed",
+                "x": 226,
+                "y": 51,
+                "ropes": [
+                    {
+                        "position": [18, 18],
+                        "connection": {
+                            "parts": [23, 0],
+                            "slots": [0, 0]
+                        }
+                    },
+                    {
+                        "position": [0, 0],
+                        "connection": null
+                    }
+                ],
+                "links": [18, 65535]
+            }
+        }
+    ]
+}

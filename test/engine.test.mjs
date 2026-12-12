@@ -229,3 +229,26 @@ test('freeform settings and locks survive storage alongside legacy designs', () 
     assert.ok(restoredEditor.toggleLock());
     assert.ok(restoredEditor.beginDrag(0, 80, 80));
 });
+
+test('moving impacts sample a common tick boundary without shifting the actual bodies', async () => {
+    const { collideMovingBodies } = await import('../src/game/response.mjs');
+    for (const [sampleStep, targetY] of [
+        [0, 0],
+        [0.5, 1],
+        [-0.5, -1],
+    ]) {
+        const first = createPart(PartType.BASEBALL, 0, 0, 0);
+        const second = createPart(PartType.BASEBALL, 1, 20, targetY);
+        const simulation = new Simulation(new World(machine([first, second])));
+        const a = simulation.body(0);
+        const b = simulation.body(1);
+        a.velocityX = 512;
+        a.velocityY = 1024;
+        collideMovingBodies(a, b, sampleStep);
+        // At the sample time the centers have equal Y. Equal masses exchange horizontal
+        // velocity, retain their tangential velocity, then apply the native one-half damping.
+        assert.deepEqual([a.velocityX, a.velocityY, b.velocityX, b.velocityY], [0, 512, 256, 0]);
+        assert.deepEqual([a.x, a.y, b.x, b.y], [0, 0, 20, targetY]);
+        assert.equal(a.responded && b.responded, true);
+    }
+});

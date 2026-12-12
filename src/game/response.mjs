@@ -95,12 +95,24 @@ export function rollOnSurface(body, timeScale = 1) {
     body.positionY = body.y * POSITION_SCALE + (acceleration >= 0 ? POSITION_SCALE - 1 : 0);
 }
 
-export function collideMovingBodies(body, other) {
+function collisionCenter(body, sampleStep) {
+    return {
+        x:
+            Math.floor(body.x + (body.velocityX * sampleStep) / POSITION_SCALE) +
+            (body.part.width >> 1),
+        y:
+            Math.floor(body.y + (body.velocityY * sampleStep) / POSITION_SCALE) +
+            (body.part.height >> 1),
+    };
+}
+
+// sampleStep is measured in original ticks. Only the normal is sampled; collision detection,
+// velocities, masses, damping and the bodies' actual positions keep their existing rules.
+export function collideMovingBodies(body, other, sampleStep = 0) {
+    const firstCenter = collisionCenter(body, sampleStep);
+    const secondCenter = collisionCenter(other, sampleStep);
     const angle = word(
-        direction(
-            body.x + (body.part.width >> 1) - (other.x + (other.part.width >> 1)),
-            other.y + (other.part.height >> 1) - (body.y + (body.part.height >> 1)),
-        ) + 0xc000,
+        direction(firstCenter.x - secondCenter.x, secondCenter.y - firstCenter.y) + 0xc000,
     );
     const first = rotate(body.velocityX, body.velocityY, angle);
     const second = rotate(other.velocityX, other.velocityY, angle);

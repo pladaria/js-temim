@@ -1,0 +1,117 @@
+{
+    "changes": [
+        {
+            "id": 1,
+            "fields": {
+                "belt": [1, 4]
+            }
+        },
+        {
+            "id": 4,
+            "fields": {
+                "belt": [1, 4]
+            }
+        },
+        {
+            "id": 5,
+            "fields": {
+                "belt": [1, 4]
+            }
+        },
+        {
+            "id": 9,
+            "fields": {
+                "ropes": [
+                    {
+                        "position": [16, 47],
+                        "connection": {
+                            "parts": [9, 13],
+                            "slots": [0, 0]
+                        }
+                    },
+                    {
+                        "position": [0, 0],
+                        "connection": null
+                    }
+                ],
+                "links": [18, 65535]
+            }
+        },
+        {
+            "id": 12,
+            "fields": {
+                "group": "placed",
+                "x": 200,
+                "y": 24
+            }
+        },
+        {
+            "id": 13,
+            "fields": {
+                "group": "placed",
+                "x": 248,
+                "y": 56,
+                "ropes": [
+                    {
+                        "position": [16, 47],
+                        "connection": {
+                            "parts": [9, 13],
+                            "slots": [0, 0]
+                        }
+                    },
+                    {
+                        "position": [0, 0],
+                        "connection": null
+                    }
+                ],
+                "links": [18, 65535]
+            }
+        },
+        {
+            "id": 15,
+            "fields": {
+                "group": "placed",
+                "ropes": [
+                    {
+                        "position": [0, 0],
+                        "connection": {
+                            "parts": [9, 13],
+                            "slots": [0, 0]
+                        }
+                    },
+                    {
+                        "position": [0, 0],
+                        "connection": null
+                    }
+                ]
+            }
+        },
+        {
+            "id": 18,
+            "fields": {
+                "group": "placed",
+                "state": 1,
+                "x": 248,
+                "y": 264,
+                "ropes": [
+                    {
+                        "position": [6, 15],
+                        "connection": {
+                            "parts": [65535, 65535],
+                            "slots": [0, 0]
+                        }
+                    },
+                    {
+                        "position": [6, 0],
+                        "connection": {
+                            "parts": [9, 13],
+                            "slots": [0, 0]
+                        }
+                    }
+                ],
+                "links": [13, 9],
+                "pulley": 15
+            }
+        }
+    ]
+}

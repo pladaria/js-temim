@@ -70,9 +70,9 @@ and velocities and resets the wall-clock accumulator; it does not restart the ma
 
 The original mode delegates to the original `Simulation.update` path. Enhanced mode performs real
 motion integration, collision sweeps, rope constraints and contact responses at 60 updates per
-second. Velocities keep their original units; displacement, gravity, rolling resistance and rope
-velocity reconstruction account for the shorter time step. Mechanisms, animation frames, sounds and
-goal counters remain on the nominal 55 ms clock. Discrete animation frames are not interpolated.
+second. Velocities keep their original units; displacement, gravity and rolling resistance account
+for the shorter time step. Mechanisms, animation frames, sounds and goal counters remain on the
+nominal 55 ms clock. Discrete animation frames are not interpolated.
 
 Free motion preserves the original updated-velocity integration: each substep adds the missing
 `deltaVelocity * (1 - timeScale) / 2` displacement when unconstrained. Only actual continuous
@@ -90,6 +90,18 @@ into an extra bounce. Actual sweeps still determine contact; history does not br
 affect moving-body collisions or change another impact on the same surface. Explicit mechanism
 releases and physics-mode changes clear it. The level-21 bowling ball now climbs the three
 motor/conveyor sections on its first attempt in both modes.
+
+Moving-body response retains the native definition masses, fixed-point rotations and one-half
+velocity damping (`1090:0809`). Enhanced mode samples both centers symmetrically at the relevant 55
+ms tick boundary when deriving the impact normal. A boundary crossed within the current fine step
+requires a small backward sample, not the following tick. Detection and response still occur on
+every physical step, and sampling does not shift the bodies' actual positions. This avoids
+step-dependent projectile impulses and ball-to-ball chains in the supplied puzzle-23 design.
+
+Rope projection retains the native integer geometry and quantized sideways response (`10a8:41dd` /
+`3c6d`). This discrete velocity assignment is not divided by the fine time step: doing so amplified
+one-pixel corrections and swung the puzzle-25 balloon away from the powered gear. The supplied
+pulley layout now pops both target balloons in either mode while leaving the left balloon intact.
 
 Trampoline compression also retains its original first 55 ms interval (`10d0:0900` / `0a4e`). A
 contact arriving between mechanism ticks must not advance the first animation frame immediately;

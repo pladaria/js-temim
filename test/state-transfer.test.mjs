@@ -6,6 +6,10 @@ import { World } from '../src/game/world.mjs';
 import { Editor } from '../src/game/editor.mjs';
 import { SaveStore } from '../src/storage.mjs';
 import { PartType, createPart } from '../src/game/parts.mjs';
+import { TemimApp, Playback } from '../src/app.mjs';
+import { EnhancedSimulation } from '../src/game/enhanced-simulation.mjs';
+import { decodeMachineDelta } from '../src/io/machine-delta.mjs';
+import puzzle23Design from './fixtures/puzzle-23-design.json' with { type: 'json' };
 
 const KEY = 'js-temim:save:v1';
 const resources = await new Resources(new URL('../win31/', import.meta.url), async (url) => ({
@@ -214,4 +218,40 @@ test('invalid compact references cannot overwrite an existing save', () => {
         assert.equal(storage.getItem(KEY), before);
         assert.equal(store.data, data);
     }
+});
+
+test('exporting from victory retains the initial design and produces a replayable save', () => {
+    const store = openStore(memoryStorage());
+    const world = new World(resources.puzzle(23));
+    world.restore(decodeMachineDelta(puzzle23Design, world.parts));
+    const frameSize = (type, state) => {
+        const frame = resources.shape(type).frames[state];
+        return frame ? [frame.width, frame.height] : null;
+    };
+    const simulation = new EnhancedSimulation(world, { physicsMode: 'original', frameSize });
+    const initial = structuredClone(simulation.design);
+    for (let step = 0; step < 200 && !simulation.completed; step++) simulation.update();
+    assert.equal(simulation.completed, true);
+    assert.ok(world.parts.length > initial.length, 'The running machine has spawned bullets');
+    assert.notDeepEqual(world.parts, initial);
+    const app = Object.assign(Object.create(TemimApp.prototype), {
+        world,
+        simulation,
+        save: store,
+        playback: Playback.STOPPED,
+        victory: { summary: true },
+        editor: null,
+    });
+    store.complete(23);
+    app.persistMachine();
+    const imported = openStore(memoryStorage());
+    imported.importState(store.exportState());
+    assert.deepEqual(imported.loadMachine('puzzle:23'), initial);
+    assert.ok(imported.data.completed.includes(23));
+    const replayWorld = new World(resources.puzzle(23));
+    replayWorld.restore(imported.loadMachine('puzzle:23'));
+    const replay = new EnhancedSimulation(replayWorld, { physicsMode: 'original', frameSize });
+    assert.equal(replay.completed, false);
+    for (let step = 0; step < 200 && !replay.completed; step++) replay.update();
+    assert.equal(replay.completed, true);
 });
