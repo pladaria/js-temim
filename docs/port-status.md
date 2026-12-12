@@ -84,6 +84,13 @@ retains at least one collision-grid pixel even when the time-scaled displacement
 Otherwise rounding can drop slope contact, introduce additional bounces and prevent the level-20
 basketball from completing the same pulley-bridge solution that works in original mode.
 
+Transitions between different static supports retain their contact context for at most one original
+55 ms tick. A brief unsupported substep between a conveyor and a ramp must not turn native rolling
+into an extra bounce. Actual sweeps still determine contact; history does not bridge empty space,
+affect moving-body collisions or change another impact on the same surface. Explicit mechanism
+releases and physics-mode changes clear it. The level-21 bowling ball now climbs the three
+motor/conveyor sections on its first attempt in both modes.
+
 Trampoline compression also retains its original first 55 ms interval (`10d0:0900` / `0a4e`). A
 contact arriving between mechanism ticks must not advance the first animation frame immediately;
 otherwise the spring releases early with a different incoming velocity. This is measured in

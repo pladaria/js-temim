@@ -216,3 +216,72 @@ test('the same level-20 pulley bridge carries the basketball to the goal in both
         assert.equal(ball.y, 200, mode);
     }
 });
+
+test('the level-21 bowling ball climbs the conveyor hills on its first attempt in both modes', () => {
+    for (const mode of ['original', 'enhanced']) {
+        const world = new World(resources.puzzle(21));
+        const editor = new Editor(world, { frameSize });
+        for (const id of [19, 20, 18, 17]) {
+            const part = world.part(id);
+            assert.ok(editor.place(id, part.x, part.y));
+        }
+        for (const [id, ends] of [
+            [15, [19, 18]],
+            [16, [20, 17]],
+        ]) {
+            editor.beginConnection(id);
+            for (const end of ends)
+                assert.ok(editor.connection.attach(world.part(end), world.part(end).x));
+        }
+        const simulation = new EnhancedSimulation(world, { physicsMode: mode, frameSize });
+        const ball = simulation.body(14);
+        const cat = simulation.body(13);
+        let reachedCat = false;
+        const motors = new Set();
+        for (let step = 0; step < simulation.updatesPerSecond * 12; step++) {
+            simulation.update();
+            reachedCat ||= ball.contact?.target === cat || cat.contact?.target === ball;
+            if (!reachedCat)
+                assert.ok(ball.velocityX >= 0, `The first climb must not reverse in ${mode}`);
+            for (const id of [0, 19, 20])
+                if (simulation.body(id).part.secondaryState) motors.add(id);
+            if (simulation.completed) break;
+        }
+        assert.equal(reachedCat, true, mode);
+        assert.equal(motors.size, 3, mode);
+        assert.equal(simulation.completed, true, mode);
+        assert.ok(cat.y > 300, mode);
+    }
+});
+
+test('a real airborne gap expires surface history before the next platform impact', () => {
+    const first = createPart(T.WOOD_WALL, 0, 0, 100);
+    first.group = 'fixed';
+    first.width = first.designWidth = 64;
+    const second = createPart(T.WOOD_WALL, 1, 96, 200);
+    second.group = 'fixed';
+    second.width = second.designWidth = 160;
+    const ball = createPart(T.BOWLING_BALL, 2, 24, 68);
+    ball.group = 'moving';
+    const simulation = new EnhancedSimulation(
+        new World({ parts: [first, second, ball], freeform: true, gravity: 272, airPressure: 67 }),
+        { physicsMode: 'enhanced' },
+    );
+    const body = simulation.body(2);
+    body.velocityX = 1000;
+    let lastSupport = null;
+    let landed = false;
+    for (let step = 0; step < 180; step++) {
+        simulation.update();
+        if (body.contact?.target === simulation.body(0))
+            lastSupport = simulation.elapsedPhysicsSeconds;
+        if (body.contact?.target !== simulation.body(1)) continue;
+        assert.notEqual(lastSupport, null);
+        assert.ok(simulation.elapsedPhysicsSeconds - lastSupport > 1 / simulation.logicRate);
+        assert.equal(body.rolling, false, 'A distant landing must not inherit rolling contact');
+        assert.ok(body.velocityY < 0, 'The ball must bounce off the second platform');
+        landed = true;
+        break;
+    }
+    assert.equal(landed, true);
+});

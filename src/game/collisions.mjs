@@ -473,7 +473,23 @@ function sweepVertices(context, target, reverse) {
 }
 
 // 1050:02db. Targets follow the original static-then-moving list order.
-export function detectContacts(body, targets) {
+export function detectContacts(body, targets, recentContact = null) {
+    const retainedContact = body.contact;
+    const previousFor = (target) => {
+        if (retainedContact) return retainedContact;
+        // Fine updates can briefly leave one static support before touching the next.
+        // History classifies that transition; it never creates a contact across empty space
+        // or turns another impact on the same surface into rolling.
+        if (
+            !target ||
+            !recentContact ||
+            target.dynamic ||
+            recentContact.target.dynamic ||
+            target === recentContact.target
+        )
+            return null;
+        return recentContact;
+    };
     const context = {
         body,
         previous: body.contact,
@@ -491,6 +507,7 @@ export function detectContacts(body, targets) {
             target.part.appearance & Appearance.HIDDEN
         )
             return;
+        context.previous = previousFor(target);
         if (overlaps(body, target) && sweepVertices(context, target, false)) {
             context.movement = movementAngle(body);
         }
@@ -503,6 +520,7 @@ export function detectContacts(body, targets) {
     body.contact = context.contact;
     body.contactLeft = context.left;
     body.contactRight = context.right;
+    context.previous = previousFor(context.contact?.target);
     body.rolling = !!context.contact && followsPrevious(context, context.contact.angle);
     body.part.flags &= 0xfff8;
     if (context.contact) {

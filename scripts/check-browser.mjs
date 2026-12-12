@@ -184,12 +184,12 @@ try {
     await click(515, 315);
     assert.equal(await evaluate('temim.world.puzzle.id'), 30);
     assert.equal(await evaluate('temim.screen'), 'control-panel');
-    // The gear exposes the executable's menus without reproducing the Windows frame.
+    // The gear exposes game settings and state transfer without a Windows frame.
     await evaluate(`document.querySelector('#settings').open = true;
         new Promise(resolve => setTimeout(resolve, 30))`);
     assert.deepEqual(
         await evaluate(`[...document.querySelectorAll('.menu-heading')].map(e => e.textContent)`),
-        ['Graphics', 'Sound', 'Speed', 'About'],
+        ['Graphics', 'Sound', 'Speed', 'Game state', 'About'],
     );
     assert.equal(
         await evaluate(`getComputedStyle(document.querySelector('.settings-menu'))
