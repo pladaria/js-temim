@@ -49,6 +49,8 @@ export class EnhancedSimulation extends Simulation {
         this.logicElapsed = 0;
         this.contactEffects = new Map();
         for (const body of this.targets) {
+            body.recentSurfaceContact = null;
+            body.lastSurfaceContactTime = 0;
             body.logicPreviousX = body.logicCompletedX = body.x;
             body.logicPreviousY = body.logicCompletedY = body.y;
         }
@@ -97,11 +99,13 @@ export class EnhancedSimulation extends Simulation {
     move(body) {
         if (this.mode === PhysicsMode.ORIGINAL) return super.move(body);
         if (body.part.appearance & Appearance.HIDDEN) return;
+        const previousContact = body.contact;
         if (body.part.type !== PartType.TEAPOT) {
             if (this.logicStep) body.behavior.update?.(this, body);
             // Continuous motor forces also act between mechanism/animation ticks.
             else body.behavior.accelerate?.(this, body);
         }
+        if (previousContact && !body.contact) body.recentSurfaceContact = null;
         const scale = this.motionTimeScale;
         // The original uses the updated velocity for a whole logical step. Its free-motion
         // curve includes half a step of acceleration beyond ordinary continuous integration.
@@ -126,7 +130,14 @@ export class EnhancedSimulation extends Simulation {
         if (body.y === -1000 || body.y === 6000) body.positionY = body.y * POSITION_SCALE;
         this.refreshShape(body);
         body.part.flags &= 0xfff0;
-        detectContacts(body, this.targets);
+        // Preserve the original collision context when two supports are reached within
+        // one 55 ms tick, even if a fine substep between them has no physical contact.
+        const recent =
+            body.recentSurfaceContact &&
+            this.elapsedPhysicsSeconds - body.lastSurfaceContactTime <= 1 / this.logicRate + 1e-9
+                ? body.recentSurfaceContact
+                : null;
+        detectContacts(body, this.targets, recent);
         this.constrainRope(body);
         body.part.x = body.x;
         body.part.y = body.y;
@@ -210,7 +221,17 @@ export class EnhancedSimulation extends Simulation {
         }
         for (const body of buckets)
             carryBucketContents(this, body, collectBucketContents(this, body));
-        for (const body of this.movingParts()) this.respond(body);
+        for (const body of this.movingParts()) {
+            const contact = body.contact;
+            this.respond(body);
+            if (body.contact) {
+                body.recentSurfaceContact = body.contact;
+                body.lastSurfaceContactTime = this.elapsedPhysicsSeconds;
+            } else if (contact) {
+                // Mechanisms that explicitly release a body must also release its history.
+                body.recentSurfaceContact = null;
+            }
+        }
         for (const body of this.targets) {
             body.part.x = body.x;
             body.part.y = body.y;
