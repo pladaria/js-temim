@@ -1,5 +1,7 @@
 import { resolveScalingAlgorithm, scalingAlgorithm } from './algorithms.mjs';
 
+const yieldToBrowser = () => new Promise((resolve) => setTimeout(resolve, 0));
+
 function canvasFromPixels({ width, height, rgba }) {
     const canvas = document.createElement('canvas');
     canvas.width = width;
@@ -16,10 +18,38 @@ export class RasterCache {
         this.createSurface = createSurface;
         this.images = new WeakMap();
         this.frames = new WeakMap();
+        this.revision = 0;
     }
 
     setAlgorithm(id) {
-        this.algorithm = resolveScalingAlgorithm(id);
+        const algorithm = resolveScalingAlgorithm(id);
+        if (algorithm !== this.algorithm) this.revision++;
+        this.algorithm = algorithm;
+    }
+
+    // Populate the same cache used by drawing, yielding between small batches.
+    // A changed algorithm cancels an older preparation before it allocates more images.
+    async prewarm(
+        shapes,
+        { sources = [], signal, budget = 4, yieldControl = yieldToBrowser } = {},
+    ) {
+        const revision = this.revision;
+        const cache = this;
+        function* tasks() {
+            for (const shape of shapes)
+                for (const index of shape.frames.keys()) yield () => cache.frame(shape, index);
+            for (const source of sources) yield () => cache.get(source);
+        }
+        let started = performance.now();
+        for (const prepare of tasks()) {
+            if (signal?.aborted || revision !== this.revision) return false;
+            prepare();
+            if (performance.now() - started >= budget) {
+                await yieldControl();
+                started = performance.now();
+            }
+        }
+        return !signal?.aborted && revision === this.revision;
     }
 
     get(source) {

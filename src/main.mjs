@@ -120,7 +120,9 @@ function renderGraphics(section) {
     input.type = 'checkbox';
     input.checked = app.scalingAlgorithm === 'xbrz4x';
     input.addEventListener('change', () => {
-        app.setScalingAlgorithm(input.checked ? 'xbrz4x' : 'original');
+        app.setScalingAlgorithm(input.checked ? 'xbrz4x' : 'original').catch((error) => {
+            console.error('Could not prepare scaled graphics:', error);
+        });
     });
     const caption = document.createElement('span');
     caption.textContent = `${catalog.browser.upscaling} (${catalog.browser.upscalingXBRZ4x})`;

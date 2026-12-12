@@ -218,7 +218,7 @@ export class InterfaceRenderer {
         this.text(text, left, y + 5 + PLAQUE_TEXT_OFFSET_Y, { color: COLOR[5], maxWidth });
     }
 
-    panelLabel(frameIndex, text, x, y) {
+    panelLabelImage(frameIndex) {
         let plate = this.panelLabels.get(frameIndex);
         if (!plate) {
             const shape = this.sprites.resources.shape(ASSET.PANEL);
@@ -256,6 +256,11 @@ export class InterfaceRenderer {
             );
             this.panelLabels.set(frameIndex, plate);
         }
+        return plate;
+    }
+
+    panelLabel(frameIndex, text, x, y) {
+        const plate = this.panelLabelImage(frameIndex);
         this.sprites.image(plate, x, y);
         this.context.save();
         this.context.font = PANEL_LABEL_FONT;
@@ -447,8 +452,7 @@ export class InterfaceRenderer {
         });
     }
 
-    speakerWaves(volume) {
-        if (!volume) return;
+    speakerWaveImage(volume) {
         let source = this.waveImages.get(volume);
         if (!source) {
             source = document.createElement('canvas');
@@ -476,6 +480,18 @@ export class InterfaceRenderer {
             }
             this.waveImages.set(volume, source);
         }
+        return source;
+    }
+
+    *preparedImages() {
+        for (const frame of Object.keys(PANEL_LABEL_GLYPHS))
+            yield this.panelLabelImage(Number(frame));
+        for (let volume = 1; volume <= 6; volume++) yield this.speakerWaveImage(volume);
+    }
+
+    speakerWaves(volume) {
+        if (!volume) return;
+        const source = this.speakerWaveImage(volume);
         // Scale the complete native wave group first; mirror only that scaled result.
         const scaled = this.sprites.rasters.get(source);
         const image =
