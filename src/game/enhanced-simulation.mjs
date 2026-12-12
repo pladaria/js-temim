@@ -1,6 +1,7 @@
 import { Simulation } from './simulation.mjs';
 import { Appearance, PartType, partDefinition } from './parts.mjs';
 import { POSITION_SCALE } from './atmosphere.mjs';
+import { signed } from './math.mjs';
 import { detectContacts } from './collisions.mjs';
 import { bounceOffSurface, rollOnSurface, collideMovingBodies } from './response.mjs';
 import { collectBucketContents, carryBucketContents } from './behaviors/containers.mjs';
@@ -113,7 +114,11 @@ export class EnhancedSimulation extends Simulation {
         body.positionY += body.velocityY * scale + deltaY * correction;
         if (body.rolling) {
             const direction = body.environment.acceleration <= 0 ? -1 : 1;
-            body.positionY += direction * 2 * POSITION_SCALE * scale;
+            const uphill = signed(body.contact?.angle ?? 0) * body.velocityX > 0;
+            // The original support offset crosses the collision grid while climbing.
+            // Subpixel steps still need one pixel to avoid losing the slope and rebounding.
+            const support = uphill ? Math.max(1, 2 * scale) : 2 * scale;
+            body.positionY += direction * support * POSITION_SCALE;
         }
         body.x = Math.max(-1000, Math.min(6000, Math.floor(body.positionX / POSITION_SCALE)));
         body.y = Math.max(-1000, Math.min(6000, Math.floor(body.positionY / POSITION_SCALE)));

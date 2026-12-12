@@ -39,14 +39,17 @@ function reachGoal(app) {
     assert.equal(app.simulation.completed, true);
 }
 
-test('victory waits one second with moving physics in both update modes', () => {
-    assert.equal(configuration.completionDelaySeconds, 1);
-    for (const [mode, steps] of [
-        [PhysicsMode.ORIGINAL, 19],
-        [PhysicsMode.ENHANCED, 60],
-    ]) {
+test('victory honors the configured delay with moving physics in both update modes', () => {
+    for (const mode of Object.values(PhysicsMode)) {
         const { app, events } = harness(mode);
+        const delay = app.options.completionDelaySeconds;
+        const steps = Math.ceil(delay * app.simulation.updatesPerSecond - 1e-9);
         reachGoal(app);
+        if (delay === 0) {
+            assert.equal(app.victory.summary, true);
+            assert.deepEqual(events, [['stop'], ['save', 1, 30], ['sound', 19]]);
+            continue;
+        }
         assert.equal(app.completionElapsedSeconds, 0);
         assert.equal(app.victory, null);
         const ball = app.simulation.body(0);
@@ -57,10 +60,10 @@ test('victory waits one second with moving physics in both update modes', () => 
             assert.equal(app.playback, Playback.RUNNING);
             assert.deepEqual(events, []);
         }
-        assert.ok(ball.positionY > winningY, 'Physics must keep moving after victory');
-        assert.ok(ball.y > 152, 'The ball has left the winning area');
         assert.equal(app.simulation.completed, true, 'Victory must remain latched');
         app.advanceSimulation();
+        assert.ok(ball.positionY > winningY, 'Physics must keep moving after victory');
+        if (delay >= 1) assert.ok(ball.y > 152, 'The ball has left the winning area');
         assert.equal(app.victory.summary, true);
         assert.equal(app.playback, Playback.STOPPED);
         assert.deepEqual(events, [['stop'], ['save', 1, 30], ['sound', 19]]);

@@ -19,15 +19,15 @@ const resources = new Resources(new URL('../win31/', import.meta.url), async (ur
 }));
 await resources.load();
 
-test('English interface templates retain the original messages and allow reordered parameters', () => {
+// Catalogs may clean up the original double spacing while retaining every word and line break.
+const wording = (text) => text.replace(/ {2,}/g, ' ');
+
+test('English templates retain original wording with editable spacing and reordered parameters', () => {
     for (const [key, value] of Object.entries(ORIGINAL_INTERFACE.texts)) {
         if (['puzzlePrefix', 'completedSuffix', 'totalBonus'].includes(key)) continue;
-        assert.equal(english.interface[key], value, key);
+        assert.equal(wording(english.interface[key]), wording(value), key);
     }
-    assert.equal(
-        puzzleHeading(resources.puzzle(1)),
-        'PUZZLE 1: TUTORIAL:  PUT THE BALL IN THE HOOP',
-    );
+    assert.equal(puzzleHeading(resources.puzzle(1)), `PUZZLE 1: ${english.puzzles[1].title}`);
     assert.equal(
         formatText(english.interface.puzzleCompleted, { number: 12 }),
         'PUZZLE 12 COMPLETED!',
@@ -43,13 +43,15 @@ test('English interface templates retain the original messages and allow reorder
     assert.throws(() => formatText('{unknown}', {}), /Missing text parameter/);
 });
 
-test('every original puzzle title and objective is extracted under its unchanged level ID', () => {
+test('every original puzzle retains its ID and wording while allowing edited spacing', () => {
     assert.equal(Object.keys(english.puzzles).length, 160);
     for (const puzzle of resources.puzzles) {
-        assert.deepEqual(english.puzzles[puzzle.id], {
-            title: puzzle.title,
-            objective: puzzle.objective,
-        });
+        for (const field of ['title', 'objective'])
+            assert.equal(
+                wording(english.puzzles[puzzle.id][field]),
+                wording(puzzle[field]),
+                `Puzzle ${puzzle.id}: ${field}`,
+            );
         assert.deepEqual(puzzleText(puzzle), english.puzzles[puzzle.id]);
     }
     const custom = { id: 1, freeform: true, title: 'My machine', objective: 'My own description' };

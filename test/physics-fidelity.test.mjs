@@ -9,6 +9,8 @@ import { atmosphere } from '../src/game/atmosphere.mjs';
 import { rollOnSurface } from '../src/game/response.mjs';
 import { PartType as T, createPart } from '../src/game/parts.mjs';
 import { World } from '../src/game/world.mjs';
+import { Editor } from '../src/game/editor.mjs';
+import { resetDesignPart } from '../src/game/design.mjs';
 
 const resources = await new Resources(new URL('../win31/', import.meta.url), async (url) => ({
     ok: true,
@@ -173,4 +175,44 @@ test('the credits ball reaches the shelf and mouse motor after the first trampol
     assert.ok(Math.abs(results[0].x - results[1].x) <= 2);
     assert.equal(results[0].y, results[1].y);
     assert.ok(Math.abs(results[0].tick - results[1].tick) <= 3);
+});
+
+test('the same level-20 pulley bridge carries the basketball to the goal in both modes', () => {
+    for (const mode of ['original', 'enhanced']) {
+        const world = new World(resources.puzzle(20));
+        const editor = new Editor(world, { frameSize });
+        // Bridge the first gap and pull the next teeter's left end through both pulleys.
+        const teeter = world.part(18);
+        teeter.state = 0;
+        resetDesignPart(teeter, frameSize);
+        assert.ok(editor.place(18, 152, 152));
+        const incline = world.part(20);
+        incline.width = incline.designWidth = 32;
+        incline.state = 1;
+        resetDesignPart(incline, frameSize);
+        assert.ok(editor.place(20, 264, 184));
+        editor.beginConnection(19);
+        for (const [id, x] of [
+            [18, 158],
+            [1, 240],
+            [16, 352],
+            [6, 366],
+        ])
+            assert.ok(editor.connection.attach(world.part(id), x));
+        assert.equal(editor.connection, null);
+        const simulation = new EnhancedSimulation(world, { physicsMode: mode, frameSize });
+        const ball = simulation.body(17);
+        let firstBridge = false;
+        let lastBridge = false;
+        for (let step = 0; step < simulation.updatesPerSecond * 15; step++) {
+            simulation.update();
+            firstBridge ||= simulation.body(18).part.state === 2;
+            lastBridge ||= simulation.body(6).part.state === 0;
+            if (simulation.completed) break;
+        }
+        assert.ok(firstBridge && lastBridge, `Both rope-connected bridges must tip in ${mode}`);
+        assert.equal(simulation.completed, true, mode);
+        assert.ok(ball.x > 480, mode);
+        assert.equal(ball.y, 200, mode);
+    }
 });

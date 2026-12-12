@@ -79,7 +79,10 @@ Free motion preserves the original updated-velocity integration: each substep ad
 acceleration contributes, so terminal-speed clamping and instantaneous velocity assignments do not
 introduce artificial drift. This matches the original free-flight curve at common physical times.
 Uphill resistance uses a fractional power of the original velocity decay rather than linear scaling;
-flat-surface friction retains its constant decrement.
+flat-surface friction retains its constant decrement. While rolling uphill, the support offset
+retains at least one collision-grid pixel even when the time-scaled displacement is smaller.
+Otherwise rounding can drop slope contact, introduce additional bounces and prevent the level-20
+basketball from completing the same pulley-bridge solution that works in original mode.
 
 Trampoline compression also retains its original first 55 ms interval (`10d0:0900` / `0a4e`). A
 contact arriving between mechanism ticks must not advance the first animation frame immediately;
