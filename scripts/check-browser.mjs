@@ -3,7 +3,7 @@ import { checkUpscaling } from '../test/browser-upscaling.mjs';
 import { checkSpeakerWaves } from '../test/browser-speaker-waves.mjs';
 import { checkGraphics } from '../test/browser-graphics.mjs';
 import { checkMachinePreview } from '../test/browser-machine-preview.mjs';
-import { checkPhysics } from '../test/browser-physics.mjs';
+import { checkAnimations } from '../test/browser-animations.mjs';
 import { checkButtons } from '../test/browser-buttons.mjs';
 import { checkPuzzleList } from '../test/browser-puzzle-list.mjs';
 import { checkDrawerInput } from '../test/browser-drawer-input.mjs';
@@ -156,9 +156,9 @@ try {
     const puzzleList = await checkPuzzleList({ evaluate, send });
     const drawerInput = await checkDrawerInput({ evaluate, send, screenshot });
     const inclines = await checkInclineOrientation({ evaluate, send, screenshot });
-    const physics = await evaluate(`(${checkPhysics.toString()})(temim)`);
-    // Fidelity regressions below explicitly exercise the original mode.
-    await evaluate("temim.setPhysicsMode('original')");
+    const animations = await evaluate(`(${checkAnimations.toString()})(temim)`);
+    // Fidelity regressions below draw the current original simulation directly.
+    await evaluate('temim.setSmoothAnimations(false)');
     const localization = await evaluate(`(${checkLocalization.toString()})(temim)`);
     await click(400, 150);
     assert.equal(await evaluate('temim.screen'), 'machine');
@@ -400,13 +400,13 @@ try {
     await evaluate("temim.openPuzzle(9); temim.command('edit'); temim.draw()");
     await screenshot('xbrz-puzzle-9');
     upscaling.reloadChecks = 'both graphics choices survive reload';
-    await evaluate("temim.setPhysicsMode('enhanced')");
+    await evaluate('temim.setSmoothAnimations(true)');
     await reload();
-    assert.equal(await evaluate('temim.physicsMode'), 'enhanced');
-    await evaluate("temim.setPhysicsMode('original')");
+    assert.equal(await evaluate('temim.smoothAnimations'), true);
+    await evaluate('temim.setSmoothAnimations(false)');
     await reload();
-    assert.equal(await evaluate('temim.physicsMode'), 'original');
-    physics.reloadChecks = 'both physics choices survive reload';
+    assert.equal(await evaluate('temim.smoothAnimations'), false);
+    animations.reloadChecks = 'both rendering choices survive reload';
     assert.equal(exceptions.length, 0, JSON.stringify(exceptions));
     console.log(
         JSON.stringify(
@@ -421,7 +421,7 @@ try {
                 puzzleList,
                 drawerInput,
                 inclines,
-                physics,
+                animations,
                 localization,
                 languages,
                 puzzlesRendered: rendered,

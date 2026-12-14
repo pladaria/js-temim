@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { AudioBackend } from '../src/audio.mjs';
 import { PrsArchive } from '../src/io/prs.mjs';
-import { EnhancedSimulation } from '../src/game/enhanced-simulation.mjs';
+import { RenderedSimulation } from './helpers/rendered-simulation.mjs';
 import { Simulation } from '../src/game/simulation.mjs';
 import { PartType, createPart } from '../src/game/parts.mjs';
 import { ExtraEffect } from '../src/data/extra-audio.mjs';
@@ -136,18 +136,18 @@ test('ended voices release references without clearing a later queued effect', (
     assert.equal(audio.effectChannels.size, 0);
 });
 
-test('legacy and 60 Hz conveyors keep sample loops alive on their animation clock', () => {
+test('native and interpolated conveyors keep sample loops alive on their animation clock', () => {
     const sequences = [];
-    for (const mode of ['legacy', 'original', 'enhanced']) {
+    for (const mode of ['legacy', 'original', 'smooth']) {
         const part = createPart(PartType.CONVEYOR, 0, 100, 100);
         part.group = 'fixed';
         part.secondaryState = 1;
         const events = [];
         const options = {
-            physicsMode: mode,
+            renderMode: mode,
             audio: { playLoopEffect: (id, time) => events.push([id, time]) },
         };
-        const Constructor = mode === 'legacy' ? Simulation : EnhancedSimulation;
+        const Constructor = mode === 'legacy' ? Simulation : RenderedSimulation;
         const simulation = new Constructor(
             new World({
                 parts: [part],
@@ -157,7 +157,7 @@ test('legacy and 60 Hz conveyors keep sample loops alive on their animation cloc
             }),
             options,
         );
-        for (let step = 0; step < (mode === 'enhanced' ? 120 : 36); step++) simulation.update();
+        for (let step = 0; step < 36; step++) simulation.update();
         assert.equal(events.length, 36, mode);
         for (let tick = 0; tick < events.length; tick++) {
             assert.equal(events[tick][0], ExtraEffect.CONVEYOR_LOOP);
@@ -235,8 +235,8 @@ test('pausing stops sample loops, leaves one-shots playing and permits loop resu
     assert.equal(audio.effectVoices.size, 0);
 });
 
-test('multiple conveyors share one loop until the last running conveyor stops in both modes', () => {
-    for (const mode of ['original', 'enhanced']) {
+test('multiple conveyors share one loop until the last running conveyor stops in both rendering modes', () => {
+    for (const mode of ['original', 'smooth']) {
         const { audio, voices } = backend();
         audio.effects.set(ExtraEffect.CONVEYOR_LOOP, { duration: 18.155 });
         const parts = [0, 1].map((id) => {
@@ -245,14 +245,14 @@ test('multiple conveyors share one loop until the last running conveyor stops in
             part.secondaryState = 1;
             return part;
         });
-        const simulation = new EnhancedSimulation(
+        const simulation = new RenderedSimulation(
             new World({
                 parts,
                 freeform: true,
                 gravity: 272,
                 airPressure: 67,
             }),
-            { physicsMode: mode, audio },
+            { renderMode: mode, audio },
         );
         const advance = () => {
             const tick = simulation.world.ticks;

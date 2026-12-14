@@ -3,8 +3,8 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { Resources } from '../src/resources.mjs';
 import { Editor } from '../src/game/editor.mjs';
-import { EnhancedSimulation } from '../src/game/enhanced-simulation.mjs';
-import { PhysicsMode } from '../src/game/physics-mode.mjs';
+import { RenderedSimulation } from './helpers/rendered-simulation.mjs';
+import { RenderMode } from './helpers/rendered-simulation.mjs';
 import { PartType as T, createPart, partDefinition } from '../src/game/parts.mjs';
 import { rollOnSurface } from '../src/game/response.mjs';
 import { World } from '../src/game/world.mjs';
@@ -22,7 +22,7 @@ const frameSize = (type, state) => {
 function cutLevelNine(mode) {
     const world = new World(resources.puzzle(9));
     assert.ok(new Editor(world).place(14, 209, 154));
-    const simulation = new EnhancedSimulation(world, { physicsMode: mode, frameSize });
+    const simulation = new RenderedSimulation(world, { renderMode: mode, frameSize });
     for (const id of [7, 14]) {
         const scissors = simulation.body(id);
         scissors.part.secondaryState = 1;
@@ -35,7 +35,7 @@ function cutLevelNine(mode) {
 test('bucket friction preserves the original flat-surface decrement', () => {
     assert.equal(partDefinition(T.BUCKET).friction, 48);
     assert.equal(partDefinition(T.BRICK_WALL).friction, 24);
-    const simulation = cutLevelNine(PhysicsMode.ORIGINAL);
+    const simulation = cutLevelNine(RenderMode.ORIGINAL);
     const bucket = simulation.body(9);
     bucket.contact = { target: simulation.body(0), angle: 0 };
     bucket.contactLeft = bucket.contactRight = true;
@@ -49,7 +49,7 @@ test('bucket friction preserves the original flat-surface decrement', () => {
 });
 
 test('the rope recheck retains floor support without inventing a sideways bucket impulse', () => {
-    for (const mode of Object.values(PhysicsMode)) {
+    for (const mode of Object.values(RenderMode)) {
         const simulation = cutLevelNine(mode);
         const bucket = simulation.body(9);
         let supported = false;
@@ -69,7 +69,7 @@ test('the rope recheck retains floor support without inventing a sideways bucket
 });
 
 test('all three buckets land and stay on level-9 bricks after both ropes are cut', () => {
-    for (const mode of Object.values(PhysicsMode)) {
+    for (const mode of Object.values(RenderMode)) {
         const simulation = cutLevelNine(mode);
         const steps = Math.round(simulation.updatesPerSecond * 4.95);
         for (let step = 0; step < steps; step++)
@@ -104,15 +104,15 @@ test('a rope that moves the bucket away from the floor clears the old support', 
     rope.ropes[0].connection = { parts: [1, 2], slots: [0, 0] };
     bucket.links[0] = 2;
     hook.links[0] = 1;
-    for (const mode of Object.values(PhysicsMode)) {
-        const simulation = new EnhancedSimulation(
+    for (const mode of Object.values(RenderMode)) {
+        const simulation = new RenderedSimulation(
             new World({
                 freeform: true,
                 parts: structuredClone([floor, bucket, hook, rope]),
                 gravity: 272,
                 airPressure: 67,
             }),
-            { physicsMode: mode, frameSize },
+            { renderMode: mode, frameSize },
         );
         const body = simulation.body(1);
         body.contact = { target: simulation.body(0), angle: 0, borderIndex: 0 };

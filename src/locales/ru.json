@@ -68,9 +68,7 @@
         "gameMenu": "Меню игры",
         "gameCanvas": "Игра «Еще более невероятная машина»",
         "canvasUnsupported": "Для этой игры требуется браузер с поддержкой Canvas 2D.",
-        "physicsMode": "Режим физики",
-        "physicsOriginal": "Оригинальная (18,18 Гц)",
-        "physicsEnhanced": "Улучшенная (60 Гц, экспериментальная)",
+        "smoothAnimations": "Плавная анимация",
         "about": "О проекте",
         "viewProject": "Посмотреть проект на GitHub"
     },

@@ -1,7 +1,7 @@
 import { STARTUP_FRAMES } from '../data/startup.mjs';
 import { World } from './world.mjs';
-import { EnhancedSimulation } from './enhanced-simulation.mjs';
-import { resolvePhysicsMode } from './physics-mode.mjs';
+import { Simulation } from './simulation.mjs';
+import { MotionInterpolation } from '../graphics/motion-interpolation.mjs';
 
 // 10c0:0000 alternates two ordinary machines. Their machinery provides the animation;
 // there is no replacement motion script. The loop ends after ticks 0x110 and 0x152.
@@ -21,7 +21,8 @@ export class Demonstration {
     open() {
         this.definition = DEMONSTRATIONS[this.index];
         this.world = new World(this.resources.scene(this.definition.id));
-        this.simulation = new EnhancedSimulation(this.world, this.options);
+        this.simulation = new Simulation(this.world, this.options);
+        this.interpolation = new MotionInterpolation();
         this.options.audio?.playMusic(this.world.puzzle.musicId);
     }
 
@@ -29,12 +30,12 @@ export class Demonstration {
         return this.simulation.updatesPerSecond;
     }
 
-    setMode(value) {
-        this.options.physicsMode = resolvePhysicsMode(value);
-        this.simulation.setMode(this.options.physicsMode);
+    render(alpha) {
+        return this.interpolation.view(this.world, alpha);
     }
 
     update() {
+        this.interpolation.capture(this.world);
         this.simulation.update();
         if (this.world.ticks < this.definition.ticks) return false;
         this.options.audio?.stopEffects();

@@ -5,7 +5,7 @@ import { Resources } from '../src/resources.mjs';
 import { AudioBackend } from '../src/audio.mjs';
 import { ExtraEffect, EXTRA_EFFECT_FILES } from '../src/data/extra-audio.mjs';
 import { World } from '../src/game/world.mjs';
-import { EnhancedSimulation } from '../src/game/enhanced-simulation.mjs';
+import { RenderedSimulation } from './helpers/rendered-simulation.mjs';
 import { PartType, createPart } from '../src/game/parts.mjs';
 
 const recording = await readFile(EXTRA_EFFECT_FILES[ExtraEffect.BASKETBALL_BOUNCE]);
@@ -25,7 +25,7 @@ function machine(mode, withAudio = true, type = PartType.BASKETBALL) {
     floor.group = 'fixed';
     floor.width = floor.designWidth = 240;
     const events = [];
-    const simulation = new EnhancedSimulation(
+    const simulation = new RenderedSimulation(
         new World({
             parts: [ball, floor],
             freeform: true,
@@ -33,7 +33,7 @@ function machine(mode, withAudio = true, type = PartType.BASKETBALL) {
             airPressure: 67,
         }),
         {
-            physicsMode: mode,
+            renderMode: mode,
             frameSize,
             audio: withAudio
                 ? { playEffect: (id, time, options) => events.push({ id, time, ...options }) }
@@ -51,8 +51,8 @@ test('the attributed basketball recording loads as a compact Ogg Opus asset', ()
     assert.ok(recording.byteLength < 23212 / 4);
 });
 
-test('basketball floor impacts sound in both modes without changing their motion', () => {
-    for (const mode of ['original', 'enhanced']) {
+test('basketball floor impacts sound in both rendering modes without changing their motion', () => {
+    for (const mode of ['original', 'smooth']) {
         const { simulation, events } = machine(mode);
         const silent = machine(mode, false).simulation;
         for (let step = 0; step < simulation.updatesPerSecond * 5; step++) {
@@ -134,7 +134,7 @@ test('additional recordings decode once and reuse cached buffers in the shared m
 });
 
 test('basketball bounce volume falls with impact strength and weak impacts are silent', () => {
-    for (const mode of ['original', 'enhanced']) {
+    for (const mode of ['original', 'smooth']) {
         const { simulation, events } = machine(mode);
         const ball = simulation.body(0),
             floor = simulation.body(1);
@@ -158,7 +158,7 @@ test('basketball bounce volume falls with impact strength and weak impacts are s
 });
 
 test('strong ball-to-ball impacts sound while weak relative impulses and grazing contacts do not', () => {
-    for (const mode of ['original', 'enhanced']) {
+    for (const mode of ['original', 'smooth']) {
         const { simulation, events } = machine(mode);
         const ball = simulation.body(0);
         const other = simulation.addBody(createPart(PartType.BASKETBALL, 2, 100, 100));
@@ -191,8 +191,8 @@ test('strong ball-to-ball impacts sound while weak relative impulses and grazing
     }
 });
 
-test('tennis floor impacts use their own recording, volume and silence threshold in both modes', () => {
-    for (const mode of ['original', 'enhanced']) {
+test('tennis floor impacts use their own recording, volume and silence threshold in both rendering modes', () => {
+    for (const mode of ['original', 'smooth']) {
         const { simulation, events } = machine(mode, true, PartType.TENNIS_BALL);
         const silent = machine(mode, false, PartType.TENNIS_BALL).simulation;
         for (let step = 0; step < simulation.updatesPerSecond * 5; step++) {
@@ -240,8 +240,8 @@ test('colliding tennis balls emit one effect per impact and retain the weak-impa
     ]);
 });
 
-test('bowling impacts replace the old thud and retain physics in both modes', () => {
-    for (const mode of ['original', 'enhanced']) {
+test('bowling impacts replace the old thud and retain physics in both rendering modes', () => {
+    for (const mode of ['original', 'smooth']) {
         const { simulation, events } = machine(mode, true, PartType.BOWLING_BALL);
         const silent = machine(mode, false, PartType.BOWLING_BALL).simulation;
         for (let step = 0; step < simulation.updatesPerSecond * 5; step++) {
@@ -270,7 +270,7 @@ test('bowling impacts replace the old thud and retain physics in both modes', ()
 });
 
 test('bowling impact volume uses the basketball threshold and attenuation curve', () => {
-    for (const mode of ['original', 'enhanced']) {
+    for (const mode of ['original', 'smooth']) {
         const { simulation, events } = machine(mode, true, PartType.BOWLING_BALL);
         const ball = simulation.body(0),
             floor = simulation.body(1);
@@ -301,7 +301,7 @@ for (const [type, effect, name] of [
     [PartType.CANNONBALL, ExtraEffect.METAL_BALL_IMPACT, 'Metal ball'],
 ]) {
     test(`${name} impacts use the new recording without changing either physics mode`, () => {
-        for (const mode of ['original', 'enhanced']) {
+        for (const mode of ['original', 'smooth']) {
             const { simulation, events } = machine(mode, true, type);
             const silent = machine(mode, false, type).simulation;
             for (let step = 0; step < simulation.updatesPerSecond * 5; step++) {
@@ -322,7 +322,7 @@ for (const [type, effect, name] of [
     });
 
     test(`${name} impacts retain the silence threshold and strength-based volume`, () => {
-        for (const mode of ['original', 'enhanced']) {
+        for (const mode of ['original', 'smooth']) {
             const { simulation, events } = machine(mode, true, type);
             const ball = simulation.body(0),
                 floor = simulation.body(1);

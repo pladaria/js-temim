@@ -68,82 +68,20 @@ surface response, bucket and rope rules against the original routines. Independe
 normal/edge selection and explicit endpoint frames. Code equivalence is the reference criterion for
 those audited rules; whole-game equivalence is not inferred from them.
 
-## Experimental 60 Hz mode
+## Smooth animations
 
-The Speed menu offers original physics and enhanced physics (experimental, enabled by default). The
-choice is saved as `preferences.physicsMode` in the existing save. Switching modes retains positions
-and velocities and resets the wall-clock accumulator; it does not restart the machine.
+The Speed menu offers a single Smooth animations checkbox, enabled by default. Its saved preference
+is `preferences.smoothAnimations`; older physics-mode preferences migrate on load.
 
-The original mode delegates to the original `Simulation.update` path. Enhanced mode performs real
-motion integration, collision sweeps, rope constraints and contact responses at 60 updates per
-second. Velocities keep their original units; displacement, gravity and rolling resistance account
-for the shorter time step. Mechanisms, animation frames, sounds and goal counters remain on the
-nominal 55 ms clock. Discrete animation frames are not interpolated.
+Every machine, including the title and credits, uses the original complete 55 ms simulation step.
+Rendering interpolates positions between consecutive steps at the display refresh rate. Sprite
+frames, collisions, rope constraints, sounds, goal counters and saved designs keep their original
+state. Rope endpoints follow their rendered objects; cached belt anchors keep the original crank
+attachment.
 
-Queued teeter reactions retain the original phase ordering (`1080:1464`, `10a8:4509`): mechanisms
-update before motion and contacts. A request discovered between native clock boundaries must wait
-until the update after its containing contact tick. It cannot run early through the ordinary
-mechanism pass either. The supplied puzzle-27 layout therefore fires both guns on cycle 20 and
-misses the left balloon in both modes; its free-falling balloons already match at common times.
-
-Repeated fine contacts with a yielding teeter are coalesced by mechanism and native cycle, retaining
-the strongest mover and its requested direction (`10a8:4509`, `10d0:0000`). A later cycle cannot
-overwrite or postpone an eligible reaction; obsolete pushes at an end stop are ignored. Released
-support pointers remain released between callbacks instead of becoming artificial rolling contacts.
-
-Teeter launch selection and its collision rays (`10d0:0240`, `1090:1289`) use passengers at the
-preceding mechanism sample, including their fractional horizontal position. Original mechanisms run
-before that tick's motion; testing already-advanced fine-step positions can miss a passenger or
-launch the wrong ball. The supplied puzzle-28 design fills all six pots in both modes and its
-bowling ball retains the native rebound range. Motion still updates at 60 Hz.
-
-New gun bullets and cannonballs (`1078:1b3e`, `1048:125a`) receive the original birth update's
-motion plus the fine clock's overshoot on their first sweep, including gravity. Subsequent motion
-uses the normal fine step. Delaying the reaction without retaining that birth movement made shots
-lag behind their original trajectories. Unrelated spawns do not receive this adjustment.
-
-Free motion preserves the original updated-velocity integration: each substep adds the missing
-`deltaVelocity * (1 - timeScale) / 2` displacement when unconstrained. Only actual continuous
-acceleration contributes, so terminal-speed clamping and instantaneous velocity assignments do not
-introduce artificial drift. This matches the original free-flight curve at common physical times.
-Uphill resistance uses a fractional power of the original velocity decay rather than linear scaling;
-flat-surface friction retains its constant decrement. While rolling uphill, the support offset
-retains at least one collision-grid pixel even when the time-scaled displacement is smaller.
-Otherwise rounding can drop slope contact, introduce additional bounces and prevent the level-20
-basketball from completing the same pulley-bridge solution that works in original mode.
-
-Transitions between different static supports retain their contact context for at most one original
-55 ms tick. A brief unsupported substep between a conveyor and a ramp must not turn native rolling
-into an extra bounce. Actual sweeps still determine contact; history does not bridge empty space,
-affect moving-body collisions or change another impact on the same surface. Explicit mechanism
-releases and physics-mode changes clear it. The level-21 bowling ball now climbs the three
-motor/conveyor sections on its first attempt in both modes.
-
-Moving-body response retains the native definition masses, fixed-point rotations and one-half
-velocity damping (`1090:0809`). Enhanced mode samples both centers symmetrically at the relevant 55
-ms tick boundary when deriving the impact normal. A boundary crossed within the current fine step
-requires a small backward sample, not the following tick. Detection and response still occur on
-every physical step, and sampling does not shift the bodies' actual positions. This avoids
-step-dependent projectile impulses and ball-to-ball chains in the supplied puzzle-23 design.
-
-Rope projection retains the native integer geometry and quantized sideways response (`10a8:41dd` /
-`3c6d`). This discrete velocity assignment is not divided by the fine time step: doing so amplified
-one-pixel corrections and swung the puzzle-25 balloon away from the powered gear. The supplied
-pulley layout now pops both target balloons in either mode while leaving the left balloon intact.
-
-Trampoline compression also retains its original first 55 ms interval (`10d0:0900` / `0a4e`). A
-contact arriving between mechanism ticks must not advance the first animation frame immediately;
-otherwise the spring releases early with a different incoming velocity. This is measured in
-simulation time, including mode changes and pauses, rather than the browser's wall clock.
-
-Rocket thrust follows the physical step: `1090:16ad` subtracts 1024 velocity units per original 55
-ms tick, so enhanced mode applies the corresponding fraction on each 60 Hz step. Fuse frames,
-ignition sound and flame interactions retain the mechanism clock. Applying the full impulse only on
-animation ticks allowed intermediate floor contacts to cancel it and trap a burning rocket.
-
-Enhanced trajectories can differ, particularly for buckets, teeters, ropes and repeated contacts.
-Original-level solutions are not guaranteed in this experimental mode. The original mode remains the
-reference for fidelity comparisons.
+Interpolation adds one simulation step of visual latency. Pausing freezes the displayed fraction;
+new objects, visibility changes and resized pieces retain their discrete native transition. Turning
+smoothing off draws the current simulation directly without changing or restarting it.
 
 ## Remaining interface differences
 

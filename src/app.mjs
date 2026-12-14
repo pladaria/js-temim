@@ -8,9 +8,9 @@ import { Resources } from './resources.mjs';
 import { World } from './game/world.mjs';
 import { Editor, PLAYFIELD } from './game/editor.mjs';
 import { PartType, createPart, partDefinition } from './game/parts.mjs';
-import { UnsupportedPartError } from './game/simulation.mjs';
-import { EnhancedSimulation } from './game/enhanced-simulation.mjs';
-import { resolvePhysicsMode } from './game/physics-mode.mjs';
+import { Simulation, UnsupportedPartError } from './game/simulation.mjs';
+import { UPDATES_PER_SECOND } from './game/timing.mjs';
+import { MotionInterpolation } from './graphics/motion-interpolation.mjs';
 import { SpriteRenderer } from './graphics/sprites.mjs';
 import { resolveScalingAlgorithm } from './graphics/scaling/algorithms.mjs';
 import { InterfaceRenderer } from './graphics/interface.mjs';
@@ -105,6 +105,7 @@ export class TemimApp {
         this.heldButton = null;
         this.pressedAction = null;
         this.simulation = null;
+        this.interpolation = new MotionInterpolation();
         this.completionElapsedSeconds = null;
         this.lastFrame = null;
         this.accumulator = 0;
@@ -187,6 +188,9 @@ export class TemimApp {
             () => {
                 this.accumulator = 0;
                 this.lastFrame = null;
+                if (this.world) this.interpolation.capture(this.world);
+                if (this.demonstration)
+                    this.demonstration.interpolation.capture(this.demonstration.world);
                 if (document.hidden) {
                     this.audio.stopLoopEffects?.();
                     if (this.playback === Playback.RUNNING) this.playback = Playback.PAUSED;
@@ -593,7 +597,7 @@ export class TemimApp {
             return;
         }
         button.elapsed += elapsed;
-        const interval = (button.repeatTicks * 1000) / this.options.updatesPerSecond;
+        const interval = (button.repeatTicks * 1000) / UPDATES_PER_SECOND;
         while (button.elapsed >= interval) {
             button.elapsed -= interval;
             this.command(button.action);
@@ -720,10 +724,6 @@ export class TemimApp {
     command(action) {
         if (this.screen === Screen.LOADING || this.screen === Screen.FAILED) return;
         if (this.victory?.summary && !['sound', 'music'].includes(action)) return;
-        if (action.startsWith('physics:')) {
-            this.setPhysicsMode(action.slice('physics:'.length));
-            return;
-        }
         if (action.startsWith('puzzle:')) {
             this.openPuzzle(Number(action.split(':')[1]));
             return;
@@ -866,6 +866,8 @@ export class TemimApp {
             case 'step':
                 if (this.beginSimulation()) {
                     this.advanceSimulation();
+                    // A manual step must display its completed state immediately.
+                    this.interpolation.capture(this.world);
                     if (!this.victory) this.playback = Playback.PAUSED;
                 }
                 break;
@@ -1120,21 +1122,15 @@ export class TemimApp {
         this.draw();
     }
 
-    get physicsMode() {
-        return resolvePhysicsMode(
-            this.save.data.preferences.physicsMode ?? this.options.physicsMode,
-        );
+    get smoothAnimations() {
+        const saved = this.save.data.preferences.smoothAnimations;
+        return typeof saved === 'boolean' ? saved : this.options.smoothAnimations === true;
     }
 
-    setPhysicsMode(value) {
-        const mode = resolvePhysicsMode(value);
-        this.save.data.preferences.physicsMode = mode;
-        this.simulation?.setMode(mode);
-        this.demonstration?.setMode(mode);
-        this.accumulator = 0;
-        this.sceneAccumulator = 0;
-        this.lastFrame = null;
+    setSmoothAnimations(value) {
+        this.save.data.preferences.smoothAnimations = value === true;
         this.save.write();
+        this.draw();
     }
 
     beginSimulation() {
@@ -1144,9 +1140,7 @@ export class TemimApp {
         if (this.screen !== Screen.MACHINE || !this.world) return false;
         if (this.simulation) return true;
         try {
-            this.simulation = new EnhancedSimulation(this.world, {
-                physicsMode: this.physicsMode,
-                updatesPerSecond: this.options.updatesPerSecond,
+            this.simulation = new Simulation(this.world, {
                 audio: this.audio,
                 frameSize: (type, state) => {
                     const frame = this.resources.shape(type).frames[state];
@@ -1171,6 +1165,7 @@ export class TemimApp {
 
     advanceSimulation() {
         try {
+            this.interpolation.capture(this.world);
             this.simulation.update({ continueAfterCompletion: true });
             if (!this.simulation.completed) return;
             // Start the delay at the winning update, retaining victory as physics continues.
@@ -1228,6 +1223,7 @@ export class TemimApp {
         if (this.editor?.drag) this.editor.undo();
         this.simulation?.stop();
         this.simulation = null;
+        this.interpolation = new MotionInterpolation();
         this.completionElapsedSeconds = null;
         this.playback = Playback.STOPPED;
         this.accumulator = 0;
@@ -1365,8 +1361,6 @@ export class TemimApp {
             this.resources,
             {
                 audio: this.audio,
-                physicsMode: this.physicsMode,
-                updatesPerSecond: this.options.updatesPerSecond,
                 frameSize: (type, state) => {
                     const frame = this.resources.shape(type).frames[state];
                     return frame ? [frame.width, frame.height] : null;
@@ -1395,7 +1389,7 @@ export class TemimApp {
             !document.hidden
         ) {
             this.sceneAccumulator += Math.min(250, timestamp - this.lastFrame);
-            const interval = 1000 / this.options.updatesPerSecond;
+            const interval = 1000 / UPDATES_PER_SECOND;
             while (this.sceneAccumulator >= interval) {
                 this.sceneAccumulator -= interval;
                 if (this.publisherIntro.update(interval)) {
@@ -1434,7 +1428,7 @@ export class TemimApp {
             this.playback === Playback.STOPPED
         ) {
             this.bonusAccumulator += Math.min(250, timestamp - this.lastFrame);
-            const interval = 1000 / this.options.updatesPerSecond;
+            const interval = 1000 / UPDATES_PER_SECOND;
             while (this.bonusAccumulator >= interval) {
                 // Only the design loop calls 10a0:062b in this Windows build.
                 this.score?.update(false);
@@ -1445,7 +1439,8 @@ export class TemimApp {
             this.lastFrame !== null &&
             this.playback === Playback.RUNNING &&
             !this.dialog &&
-            !this.suspended
+            !this.suspended &&
+            !document.hidden
         ) {
             this.accumulator += Math.min(250, timestamp - this.lastFrame);
             const interval = 1000 / this.simulation.updatesPerSecond;
@@ -1474,7 +1469,10 @@ export class TemimApp {
             for (const [x, y, frame] of this.publisherIntro.frame)
                 this.sprites.frame(110, frame, x, 375 + y);
         } else if (this.screen === Screen.TITLE || this.screen === Screen.CREDITS) {
-            this.sprites.world(this.sceneWorld, {
+            const world = this.smoothAnimations
+                ? this.demonstration.render((this.sceneAccumulator * UPDATES_PER_SECOND) / 1000)
+                : this.sceneWorld;
+            this.sprites.world(world, {
                 clip: { left: 0, top: 0, right: 640, bottom: 400 },
                 offsetX: this.demonstration.definition.camera.x,
                 offsetY: this.demonstration.definition.camera.y,
@@ -1509,7 +1507,14 @@ export class TemimApp {
                 x: this.pointer.x + this.camera.x,
                 y: this.pointer.y + this.camera.y,
             });
-        this.sprites.world(this.world, {
+        const world =
+            this.smoothAnimations && this.playback !== Playback.STOPPED
+                ? this.interpolation.view(
+                      this.world,
+                      (this.accumulator * UPDATES_PER_SECOND) / 1000,
+                  )
+                : this.world;
+        this.sprites.world(world, {
             clip: PLAYFIELD,
             offsetX: this.camera.x,
             offsetY: this.camera.y,

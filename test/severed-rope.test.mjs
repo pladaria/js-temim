@@ -4,8 +4,8 @@ import test from 'node:test';
 import { Resources } from '../src/resources.mjs';
 import { Editor } from '../src/game/editor.mjs';
 import { World } from '../src/game/world.mjs';
-import { EnhancedSimulation } from '../src/game/enhanced-simulation.mjs';
-import { PhysicsMode } from '../src/game/physics-mode.mjs';
+import { RenderedSimulation } from './helpers/rendered-simulation.mjs';
+import { RenderMode } from './helpers/rendered-simulation.mjs';
 import { Simulation } from '../src/game/simulation.mjs';
 import { PartType, createPart } from '../src/game/parts.mjs';
 import { SpriteRenderer } from '../src/graphics/sprites.mjs';
@@ -27,11 +27,11 @@ const frameSize = (type, state) => {
     return frame ? [frame.width, frame.height] : null;
 };
 
-test('cutting both level-9 ropes creates invisible point endpoints in both physics modes', () => {
-    for (const mode of Object.values(PhysicsMode)) {
+test('cutting both level-9 ropes creates invisible point endpoints in both rendering modes', () => {
+    for (const mode of Object.values(RenderMode)) {
         const world = new World(resources.puzzle(9));
         assert.ok(new Editor(world).place(14, 209, 154));
-        const simulation = new EnhancedSimulation(world, { physicsMode: mode, frameSize });
+        const simulation = new RenderedSimulation(world, { renderMode: mode, frameSize });
         // Activate both original scissors at their shipped/placed positions, without bypassing
         // blade intersection or the runtime cut operation.
         for (const id of [7, 14]) {

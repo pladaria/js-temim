@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { Resources } from '../src/resources.mjs';
 import { World } from '../src/game/world.mjs';
-import { EnhancedSimulation } from '../src/game/enhanced-simulation.mjs';
+import { RenderedSimulation } from './helpers/rendered-simulation.mjs';
 import { PartType as T } from '../src/game/parts.mjs';
 import { decodeMachineDelta } from '../src/io/machine-delta.mjs';
 import puzzle28Design from './fixtures/puzzle-28-design.json' with { type: 'json' };
@@ -19,12 +19,12 @@ const frameSize = (type, state) => {
 function puzzle28(mode) {
     const world = new World(resources.puzzle(28));
     world.restore(decodeMachineDelta(puzzle28Design, world.parts));
-    return new EnhancedSimulation(world, { physicsMode: mode, frameSize });
+    return new RenderedSimulation(world, { renderMode: mode, frameSize });
 }
 
 test('the same puzzle-28 teeters fill all six pots without catapulting the bowling ball', () => {
     const results = [];
-    for (const mode of ['original', 'enhanced']) {
+    for (const mode of ['original', 'smooth']) {
         const simulation = puzzle28(mode);
         const bowling = simulation.body(24);
         let highest = bowling.y,
@@ -52,61 +52,4 @@ test('the same puzzle-28 teeters fill all six pots without catapulting the bowli
         Math.abs(results[1].upwardVelocity - results[0].upwardVelocity) < results[0].gravity,
         'The strongest upward impulse must stay within one native gravity increment',
     );
-});
-
-test('later fine contacts cannot overwrite or postpone an eligible teeter reaction', () => {
-    const simulation = puzzle28('enhanced');
-    const teeter = simulation.body(25),
-        bowling = simulation.body(24);
-    const baseball = simulation.body(21);
-    simulation.world.ticks = 7;
-    bowling.force = 1000;
-    assert.equal(simulation.requestUpdate(bowling, teeter, 1), true);
-    bowling.force = 1200;
-    assert.equal(simulation.requestUpdate(bowling, teeter, 1), true);
-    assert.equal(simulation.pendingUpdates.length, 1);
-    assert.equal(teeter.part.secondaryState, 0, 'The requested direction is not active yet');
-    baseball.force = 200;
-    assert.equal(
-        simulation.requestUpdate(baseball, teeter, -1),
-        false,
-        'A weaker different mover must not replace the queued direction',
-    );
-    simulation.world.ticks = 8;
-    baseball.force = 1500;
-    assert.equal(simulation.requestUpdate(baseball, teeter, 1), true);
-    assert.equal(simulation.pendingUpdates.length, 2);
-    simulation.beginLogicStep();
-    assert.equal(teeter.part.state, 1, 'The older reaction runs despite a later pending push');
-    assert.equal(simulation.pendingUpdates.length, 1);
-    simulation.world.ticks = 9;
-    simulation.beginLogicStep();
-    assert.equal(teeter.part.state, 2);
-    // A buffered contact can become obsolete while another reaction reaches the end stop.
-    simulation.world.ticks = 10;
-    bowling.force = 2000;
-    simulation.requestUpdate(bowling, teeter, 1);
-    simulation.world.ticks = 11;
-    simulation.beginLogicStep();
-    assert.equal(
-        teeter.part.state,
-        2,
-        'Obsolete pushes must not create an invalid animation state',
-    );
-});
-
-test('repeat contacts with a yielding teeter release support and coalesce the same push', () => {
-    const simulation = puzzle28('enhanced');
-    const bowling = simulation.body(24),
-        teeter = simulation.body(25);
-    simulation.logicStep = false;
-    for (const force of [1000, 1100, 1200]) {
-        bowling.force = force;
-        bowling.contact = { target: teeter, borderIndex: 0, angle: 3728 };
-        simulation.respond(bowling);
-        assert.equal(bowling.contact, null, 'A released support must not return from the cache');
-    }
-    assert.equal(simulation.pendingUpdates.length, 1);
-    assert.equal(simulation.pendingUpdates[0].force, 1200);
-    assert.equal(teeter.part.secondaryState, 0);
 });

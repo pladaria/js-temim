@@ -3,8 +3,8 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { Resources } from '../src/resources.mjs';
 import { Demonstration } from '../src/game/scenes.mjs';
-import { EnhancedSimulation } from '../src/game/enhanced-simulation.mjs';
-import { PhysicsMode } from '../src/game/physics-mode.mjs';
+import { RenderedSimulation } from './helpers/rendered-simulation.mjs';
+import { RenderMode } from './helpers/rendered-simulation.mjs';
 import { PartType as T, createPart } from '../src/game/parts.mjs';
 import { World } from '../src/game/world.mjs';
 
@@ -30,19 +30,19 @@ function machine(mode, { floor = true, state = 0, lit = true } = {}) {
         wall.height = wall.designHeight = 16;
         parts.unshift(wall);
     }
-    return new EnhancedSimulation(
+    return new RenderedSimulation(
         new World({ freeform: true, parts, gravity: 272, airPressure: 67 }),
-        { physicsMode: mode, frameSize },
+        { renderMode: mode, frameSize },
     );
 }
 
-test('the credits rocket burns its fuse, launches and leaves the screen in both modes', () => {
-    for (const mode of Object.values(PhysicsMode)) {
+test('the credits rocket burns its fuse, launches and leaves the screen in both rendering modes', () => {
+    for (const mode of Object.values(RenderMode)) {
         const effects = [];
         const demo = new Demonstration(
             resources,
             {
-                physicsMode: mode,
+                renderMode: mode,
                 frameSize,
                 audio: {
                     playMusic() {},
@@ -70,7 +70,7 @@ test('the credits rocket burns its fuse, launches and leaves the screen in both 
 });
 
 test('a gameplay rocket lifts from a solid floor after its fuse animation', () => {
-    for (const mode of Object.values(PhysicsMode)) {
+    for (const mode of Object.values(RenderMode)) {
         const simulation = machine(mode);
         const rocket = simulation.body(1);
         for (let step = 0; step < simulation.updatesPerSecond * 2; step++) {
@@ -84,8 +84,8 @@ test('a gameplay rocket lifts from a solid floor after its fuse animation', () =
 
 test('continuous thrust retains the original acceleration per second between animation ticks', () => {
     for (const [mode, steps] of [
-        [PhysicsMode.ORIGINAL, 10],
-        [PhysicsMode.ENHANCED, 33],
+        [RenderMode.ORIGINAL, 10],
+        [RenderMode.SMOOTH, 10],
     ]) {
         const simulation = machine(mode, { floor: false, state: 7 });
         const rocket = simulation.body(1);
@@ -102,7 +102,7 @@ test('continuous thrust retains the original acceleration per second between ani
 });
 
 test('an unlit rocket on the floor does not receive motor thrust', () => {
-    for (const mode of Object.values(PhysicsMode)) {
+    for (const mode of Object.values(RenderMode)) {
         const simulation = machine(mode, { lit: false });
         for (let step = 0; step < simulation.updatesPerSecond; step++) simulation.update();
         assert.equal(simulation.body(1).part.state, 0, mode);

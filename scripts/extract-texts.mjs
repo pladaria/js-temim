@@ -11,9 +11,15 @@ const resources = new Resources(new URL('../win31/', import.meta.url), async (ur
 }));
 await resources.load();
 const { puzzlePrefix, completedSuffix, totalBonus, ...texts } = ORIGINAL_INTERFACE.texts;
+const spacing = (text) => text.replace(/ {2,}/g, ' ');
+// Catalogs may edit spacing without changing the original words or template parameters.
+const comparable = (value) =>
+    typeof value === 'string'
+        ? spacing(value)
+        : Object.fromEntries(Object.entries(value).map(([key, child]) => [key, comparable(child)]));
 const catalog = {
     interface: {
-        ...texts,
+        ...Object.fromEntries(Object.entries(texts).map(([key, text]) => [key, spacing(text)])),
         puzzleTitle: `${puzzlePrefix}{number}: {title}`,
         puzzleCompleted: `${puzzlePrefix}{number}${completedSuffix}`,
         totalBonus: `${totalBonus}{points}`,
@@ -36,6 +42,11 @@ const catalog = {
         title: 'The Even More Incredible Machine',
         language: 'Language',
         graphics: 'Graphics',
+        gameState: 'Game state',
+        exportState: 'Export state',
+        importState: 'Import state',
+        fullscreen: 'Full screen',
+        ropeAntialiasing: 'Antialias ropes and belts',
         upscaling: 'Upscaling',
         upscalingOriginal: 'Original pixels',
         upscalingXBRZ4x: 'xBRZ 4×',
@@ -44,22 +55,20 @@ const catalog = {
         gameMenu: 'Game menu',
         gameCanvas: 'The Even More Incredible Machine game',
         canvasUnsupported: 'This game requires a browser with Canvas 2D support.',
-        physicsMode: 'Physics mode',
-        physicsOriginal: 'Original (18.18 Hz)',
-        physicsEnhanced: 'Enhanced (60 Hz, experimental)',
+        smoothAnimations: 'Smooth animations',
     },
     puzzles: Object.fromEntries(
         resources.puzzles.map((puzzle) => [
             puzzle.id,
-            { title: puzzle.title, objective: puzzle.objective },
+            { title: spacing(puzzle.title), objective: spacing(puzzle.objective) },
         ]),
     ),
 };
 const destination = new URL('../src/locales/en.json', import.meta.url);
 if (process.argv.includes('--check')) {
     assert.deepEqual(
-        JSON.parse(await readFile(destination, 'utf8')),
-        catalog,
+        comparable(JSON.parse(await readFile(destination, 'utf8'))),
+        comparable(catalog),
         'English catalog differs from the original resources and port labels',
     );
     console.log('English catalog matches the original resources and port labels.');

@@ -1,5 +1,4 @@
 import { TemimApp } from './app.mjs';
-import { PhysicsMode } from './game/physics-mode.mjs';
 import {
     catalog,
     language,
@@ -35,30 +34,18 @@ const preference = new Map([
     [302, ['musicOn', true]],
 ]);
 
-function renderPhysicsModes(section) {
-    const group = document.createElement('div');
-    group.setAttribute('role', 'radiogroup');
-    group.setAttribute('aria-label', catalog.browser.physicsMode);
-    for (const [mode, text] of [
-        [PhysicsMode.ENHANCED, catalog.browser.physicsEnhanced],
-        [PhysicsMode.ORIGINAL, catalog.browser.physicsOriginal],
-    ]) {
-        const label = document.createElement('label');
-        label.className = 'menu-item';
-        const input = document.createElement('input');
-        input.type = 'radio';
-        input.name = 'physics-mode';
-        input.value = mode;
-        input.checked = app.physicsMode === mode;
-        input.addEventListener('change', () => {
-            if (input.checked) app.setPhysicsMode(mode);
-        });
-        const caption = document.createElement('span');
-        caption.textContent = text;
-        label.append(input, caption);
-        group.append(label);
-    }
-    section.append(group);
+function renderSmoothAnimations(section) {
+    const label = document.createElement('label');
+    label.className = 'menu-item';
+    const input = document.createElement('input');
+    input.id = 'smooth-animations';
+    input.type = 'checkbox';
+    input.checked = app.smoothAnimations;
+    input.addEventListener('change', () => app.setSmoothAnimations(input.checked));
+    const caption = document.createElement('span');
+    caption.textContent = catalog.browser.smoothAnimations;
+    label.append(input, caption);
+    section.append(label);
 }
 
 function syncFullscreen(input = document.querySelector('#fullscreen')) {
@@ -258,7 +245,7 @@ function renderMenu() {
         heading.className = 'menu-heading';
         heading.textContent = group.label;
         section.append(heading);
-        if (group.key === 'speed') renderPhysicsModes(section);
+        if (group.key === 'speed') renderSmoothAnimations(section);
         for (const item of group.items) {
             if (!item.id) continue;
             const { label } = item;

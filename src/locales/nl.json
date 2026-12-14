@@ -68,9 +68,7 @@
         "gameMenu": "Spelmenu",
         "gameCanvas": "Spel The Even More Incredible Machine",
         "canvasUnsupported": "Voor dit spel is een browser met Canvas 2D-ondersteuning vereist.",
-        "physicsMode": "Fysicamodus",
-        "physicsOriginal": "Origineel (18,18 Hz)",
-        "physicsEnhanced": "Verbeterd (60 Hz, experimenteel)",
+        "smoothAnimations": "Vloeiende animaties",
         "about": "Over",
         "viewProject": "Project op GitHub bekijken"
     },

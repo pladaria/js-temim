@@ -43,8 +43,8 @@ export async function checkInclineOrientation({ evaluate, send, screenshot }) {
             if (temim.world.part(50).x!==248 || temim.world.part(50).y!==168)
                 throw new Error('Legacy conversion moved the incline');
             const results=[];
-            for(const mode of ['original','enhanced']) {
-                temim.setPhysicsMode(mode);temim.command('run');
+            for(const mode of [false,true]) {
+                temim.setSmoothAnimations(mode);temim.command('run');
                 const sim=temim.simulation, incline=sim.body(50);
                 const ball=sim.spawn(${PartType.CANNONBALL},incline.x+20,incline.y-80,'moving');
                 let impact=null;

@@ -2,8 +2,9 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { TemimApp, Playback } from '../src/app.mjs';
 import { configuration } from '../src/configuration.mjs';
-import { EnhancedSimulation } from '../src/game/enhanced-simulation.mjs';
-import { PhysicsMode } from '../src/game/physics-mode.mjs';
+import { MotionInterpolation } from '../src/graphics/motion-interpolation.mjs';
+import { RenderedSimulation } from './helpers/rendered-simulation.mjs';
+import { RenderMode } from './helpers/rendered-simulation.mjs';
 import { PartType, createPart } from '../src/game/parts.mjs';
 import { World } from '../src/game/world.mjs';
 
@@ -19,8 +20,9 @@ function harness(mode, delay = configuration.completionDelaySeconds) {
     const app = Object.assign(Object.create(TemimApp.prototype), {
         options: { completionDelaySeconds: delay },
         world,
-        simulation: new EnhancedSimulation(world, { physicsMode: mode }),
+        simulation: new RenderedSimulation(world, { renderMode: mode }),
         completionElapsedSeconds: null,
+        interpolation: new MotionInterpolation(),
         playback: Playback.RUNNING,
         victory: null,
         resources: { passwords: ['ROBOT'] },
@@ -39,8 +41,8 @@ function reachGoal(app) {
     assert.equal(app.simulation.completed, true);
 }
 
-test('victory honors the configured delay with moving physics in both update modes', () => {
-    for (const mode of Object.values(PhysicsMode)) {
+test('victory honors the configured delay with moving physics in both rendering modes', () => {
+    for (const mode of Object.values(RenderMode)) {
         const { app, events } = harness(mode);
         const delay = app.options.completionDelaySeconds;
         const steps = Math.ceil(delay * app.simulation.updatesPerSecond - 1e-9);
@@ -71,19 +73,19 @@ test('victory honors the configured delay with moving physics in both update mod
 });
 
 test('the delay accepts fractional seconds and zero restores immediate completion', () => {
-    const { app } = harness(PhysicsMode.ENHANCED, 0.25);
+    const { app } = harness(RenderMode.SMOOTH, 0.25);
     reachGoal(app);
-    for (let step = 0; step < 14; step++) app.advanceSimulation();
+    for (let step = 0; step < 4; step++) app.advanceSimulation();
     assert.equal(app.victory, null);
     app.advanceSimulation();
     assert.equal(app.victory.summary, true);
-    const immediate = harness(PhysicsMode.ORIGINAL, 0).app;
+    const immediate = harness(RenderMode.ORIGINAL, 0).app;
     reachGoal(immediate);
     assert.equal(immediate.victory.summary, true);
 });
 
 test('stopping during the delay clears the pending completion and restores the design', () => {
-    const { app, events } = harness(PhysicsMode.ENHANCED);
+    const { app, events } = harness(RenderMode.SMOOTH);
     reachGoal(app);
     app.advanceSimulation();
     assert.ok(app.completionElapsedSeconds > 0);
@@ -96,7 +98,7 @@ test('stopping during the delay clears the pending completion and restores the d
 });
 
 test('completed simulations remain frozen unless continuation is explicitly requested', () => {
-    for (const mode of Object.values(PhysicsMode)) {
+    for (const mode of Object.values(RenderMode)) {
         const { app } = harness(mode);
         reachGoal(app);
         const position = app.simulation.body(0).positionY;

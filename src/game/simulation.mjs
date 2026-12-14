@@ -20,7 +20,7 @@ import { Ropes } from './ropes.mjs';
 import { BEHAVIORS } from './behaviors/index.mjs';
 import { insertPart } from './ordering.mjs';
 import { ExtraEffect } from '../data/extra-audio.mjs';
-import { ORIGINAL_UPDATES_PER_SECOND } from './physics-mode.mjs';
+import { UPDATES_PER_SECOND } from './timing.mjs';
 
 // Impact speeds use pixels per original update, in the engine's fixed-point units.
 const MIN_IMPACT_SOUND_SPEED = POSITION_SCALE * 2;
@@ -89,6 +89,14 @@ export class Simulation {
         this.ropes = new Ropes(this);
         this.goal = new PuzzleGoal(this);
         this.completed = false;
+    }
+
+    get updatesPerSecond() {
+        return UPDATES_PER_SECOND;
+    }
+
+    get elapsedPhysicsSeconds() {
+        return this.world.ticks / this.updatesPerSecond;
     }
 
     addBody(part) {
@@ -197,9 +205,7 @@ export class Simulation {
     }
 
     get soundTime() {
-        return (
-            (this.world.ticks + 1) / (this.options.updatesPerSecond ?? ORIGINAL_UPDATES_PER_SECOND)
-        );
+        return (this.world.ticks + 1) / this.updatesPerSecond;
     }
 
     sound(id, options) {

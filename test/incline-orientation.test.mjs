@@ -7,7 +7,7 @@ import { Editor } from '../src/game/editor.mjs';
 import { Appearance, PartType as T, createPart } from '../src/game/parts.mjs';
 import { resetDesignPart } from '../src/game/design.mjs';
 import { collisionBorder } from '../src/game/collisions.mjs';
-import { EnhancedSimulation } from '../src/game/enhanced-simulation.mjs';
+import { RenderedSimulation } from './helpers/rendered-simulation.mjs';
 import { SpriteRenderer } from '../src/graphics/sprites.mjs';
 import { SaveStore } from '../src/storage.mjs';
 
@@ -91,14 +91,14 @@ test('both incline flip controls use the native toggle and undo as one operation
         }
 });
 
-test('a falling cannonball follows the visible incline in both physics modes', () => {
-    for (const mode of ['original', 'enhanced'])
+test('a falling cannonball follows the visible incline in both rendering modes', () => {
+    for (const mode of ['original', 'smooth'])
         for (const orientation of orientations) {
             const slope = ramp(64, orientation);
             const ball = createPart(T.CANNONBALL, 1, 260, 100);
             ball.group = 'moving';
-            const simulation = new EnhancedSimulation(world([slope, ball]), {
-                physicsMode: mode,
+            const simulation = new RenderedSimulation(world([slope, ball]), {
+                renderMode: mode,
                 frameSize,
             });
             const incline = simulation.body(0),

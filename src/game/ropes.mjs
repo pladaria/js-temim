@@ -160,7 +160,6 @@ export class Ropes {
                     for (const item of [line, second]) {
                         item.lengths = [0, 1].map((index) => this.distance(item, index).length);
                         item.owner.part.ropeLengths = item.lengths;
-                        item.transferBudgets = [];
                     }
                     return true;
                 }
@@ -186,22 +185,7 @@ export class Ropes {
 
     massTransfer(line, index, excess, mass, otherMass) {
         const numerator = Math.abs(excess) * (mass - otherMass);
-        if ((this.runtime.motionTimeScale ?? 1) === 1)
-            return Math.max(1, Math.trunc((numerator + mass) / mass));
-        // 10a8:3cc1 rounds the entire mass-weighted displacement, not just its
-        // integer part. Group fine requests in one native window so small loads
-        // do not gain extra rounding pixels and heavy loads do not lose fractions
-        // at every substep, repeatedly projecting the bucket back and stopping it.
-        const tick = this.runtime.world.ticks + (this.runtime.logicStep ? 1 : 0);
-        line.transferBudgets ??= [];
-        let budget = line.transferBudgets[index];
-        if (budget?.tick !== tick)
-            budget = line.transferBudgets[index] = { tick, weighted: 0, transferred: 0 };
-        budget.weighted += numerator / mass;
-        const total = Math.trunc(budget.weighted + 1);
-        const transfer = total - budget.transferred;
-        budget.transferred = total;
-        return transfer;
+        return Math.max(1, Math.trunc((numerator + mass) / mass));
     }
 
     constrain(body) {
@@ -279,8 +263,6 @@ export class Ropes {
         );
         runtime.refreshShape(body);
         // 10a8:41dd / 3c6d assigns a quantized velocity after the integer projection.
-        // Keep this discrete response in native units: dividing by a fine time step
-        // amplifies a one-pixel correction into an artificial sideways impulse.
         body.velocityX = (body.x - body.previousX) * POSITION_SCALE;
         runtime.clampVelocity(body);
         // This is an X comparison in the Windows code, even when the pull is vertical.

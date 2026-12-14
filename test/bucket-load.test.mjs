@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { Resources } from '../src/resources.mjs';
 import { World } from '../src/game/world.mjs';
-import { EnhancedSimulation } from '../src/game/enhanced-simulation.mjs';
+import { RenderedSimulation } from './helpers/rendered-simulation.mjs';
 import { PartType as T, partDefinition } from '../src/game/parts.mjs';
 import { collectBucketContents } from '../src/game/behaviors/containers.mjs';
 import { detectContacts } from '../src/game/collisions.mjs';
@@ -22,11 +22,11 @@ const frameSize = (type, state) => {
 function puzzle29(mode, design = puzzle29Design) {
     const world = new World(resources.puzzle(29));
     world.restore(decodeMachineDelta(design, world.parts));
-    return new EnhancedSimulation(world, { physicsMode: mode, frameSize });
+    return new RenderedSimulation(world, { renderMode: mode, frameSize });
 }
 
-test('a loaded puzzle-29 bucket descends and lifts its counterweight in both modes', () => {
-    for (const mode of ['original', 'enhanced']) {
+test('a loaded puzzle-29 bucket descends and lifts its counterweight in both rendering modes', () => {
+    for (const mode of ['original', 'smooth']) {
         const simulation = puzzle29(mode);
         const bucket = simulation.body(32),
             counterweight = simulation.body(33);
@@ -115,7 +115,7 @@ test('bucket load exclusion is directional and expires when the collected load l
 
 test('light counterweights settle within one pixel of the native equilibrium', () => {
     const positions = [];
-    for (const mode of ['original', 'enhanced']) {
+    for (const mode of ['original', 'smooth']) {
         const simulation = puzzle29(mode, puzzle29SolvedDesign);
         const left = simulation.body(30),
             right = simulation.body(31);
@@ -151,7 +151,7 @@ test('light counterweights settle within one pixel of the native equilibrium', (
 });
 
 test('a suspended metal load retains native acceleration at common times', () => {
-    const simulations = ['original', 'enhanced'].map((mode) => {
+    const simulations = ['original', 'smooth'].map((mode) => {
         const world = new World(resources.puzzle(29));
         world.restore(decodeMachineDelta(puzzle29SolvedDesign, world.parts));
         // Start the cannonball inside the suspended bucket, before any ramp impacts.
@@ -163,9 +163,9 @@ test('a suspended metal load retains native acceleration at common times', () =>
         ])
             world.part(id).y = y;
         world.part(34).x = 362;
-        return new EnhancedSimulation(world, { physicsMode: mode, frameSize });
+        return new RenderedSimulation(world, { renderMode: mode, frameSize });
     });
-    const [original, enhanced] = simulations;
+    const [original, interpolated] = simulations;
     // 1090:01b0 / 0240: +271 velocity units per native tick, then position += velocity.
     // 1080:1464 collects both loads before moving the buckets; 10a8:3cc1 lifts the
     // lighter bucket, so the heavy bucket must retain this acceleration throughout.
@@ -188,24 +188,24 @@ test('a suspended metal load retains native acceleration at common times', () =>
         assert.equal(original.body(32).mass, 28100);
     }
     let previousVelocity = 0;
-    for (let step = 0; step < 33; step++) {
-        enhanced.update();
+    for (let step = 0; step < 10; step++) {
+        interpolated.update();
         assert.ok(
-            enhanced.body(32).velocityY > previousVelocity,
-            'Fine rope rounding must not stop an unobstructed heavy bucket',
+            interpolated.body(32).velocityY > previousVelocity,
+            'Rendering interpolation must not stop an unobstructed heavy bucket',
         );
-        previousVelocity = enhanced.body(32).velocityY;
+        previousVelocity = interpolated.body(32).velocityY;
     }
     for (const key of ['positionY', 'velocityY'])
-        assert.ok(Math.abs(enhanced.body(32)[key] - original.body(32)[key]) < 1e-7, key);
-    assert.equal(enhanced.body(33).y, original.body(33).y);
-    assert.equal(enhanced.body(32).mass, 28100);
-    assert.equal(enhanced.physicsSteps, 33);
+        assert.ok(Math.abs(interpolated.body(32)[key] - original.body(32)[key]) < 1e-7, key);
+    assert.equal(interpolated.body(33).y, original.body(33).y);
+    assert.equal(interpolated.body(32).mass, 28100);
+    assert.equal(interpolated.world.ticks, 10);
 });
 
 test('the loaded bucket crosses the same height range at the native descent speed', () => {
     const durations = [];
-    for (const mode of ['original', 'enhanced']) {
+    for (const mode of ['original', 'smooth']) {
         const simulation = puzzle29(mode, puzzle29SolvedDesign);
         const bucket = simulation.body(32);
         let started = null,

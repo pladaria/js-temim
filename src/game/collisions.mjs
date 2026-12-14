@@ -366,23 +366,6 @@ function contactSides(context, edge, centerX) {
     else context.right = true;
 }
 
-// Fine sweeps can cross a ramp vertex only because of the pixel grid or support probe.
-// Preserve native rolling contacts, but reject a new impact whose sampled normal velocity
-// points away from the ramp. Other mechanisms retain their original contact rules.
-function separatesFromIncline(context, target, angle) {
-    if (
-        !context.nativeSampleOffset ||
-        (context.previous?.target !== target && context.recentContact?.target !== target) ||
-        target.dynamic ||
-        target.part.type !== PartType.INCLINE ||
-        (context.wasRolling && followsPrevious(context, angle))
-    )
-        return false;
-    const body = context.body;
-    const sampledY = body.velocityY + body.environment.acceleration * context.nativeSampleOffset;
-    return body.velocityX * sine(angle) + sampledY * cosine(angle) < 0;
-}
-
 // The two original sweep passes differ by which polygon supplies edges and vertices.
 // This shared implementation preserves the pass order and the one-pixel edge displacement.
 function sweepVertices(context, target, reverse) {
@@ -435,7 +418,6 @@ function sweepVertices(context, target, reverse) {
                 let point = intersection(path, line);
                 if (!point.intersects || (point.x === line.x2 && point.y === line.y2)) continue;
                 const angle = word(edge.angle + (reverse ? 0x8000 : 0));
-                if (separatesFromIncline(context, target, angle)) continue;
                 const q = quadrant(angle);
                 const sign = reverse ? -1 : 1;
                 const shifted = {
@@ -497,28 +479,9 @@ function sweepVertices(context, target, reverse) {
 }
 
 // 1050:02db. Targets follow the original static-then-moving list order.
-export function detectContacts(body, targets, recentContact = null, nativeSampleOffset = 0) {
-    const retainedContact = body.contact;
-    const previousFor = (target) => {
-        if (retainedContact) return retainedContact;
-        // Fine updates can briefly leave one static support before touching the next.
-        // History classifies that transition; it never creates a contact across empty space
-        // or turns another impact on the same surface into rolling.
-        if (
-            !target ||
-            !recentContact ||
-            target.dynamic ||
-            recentContact.target.dynamic ||
-            target === recentContact.target
-        )
-            return null;
-        return recentContact;
-    };
+export function detectContacts(body, targets) {
     const context = {
         body,
-        nativeSampleOffset,
-        recentContact,
-        wasRolling: body.rolling,
         previous: body.contact,
         contact: null,
         movement: movementAngle(body),
@@ -536,7 +499,6 @@ export function detectContacts(body, targets, recentContact = null, nativeSample
             target.part.appearance & Appearance.HIDDEN
         )
             return;
-        context.previous = previousFor(target);
         if (overlaps(body, target) && sweepVertices(context, target, false)) {
             context.movement = movementAngle(body);
         }
@@ -549,7 +511,6 @@ export function detectContacts(body, targets, recentContact = null, nativeSample
     body.contact = context.contact;
     body.contactLeft = context.left;
     body.contactRight = context.right;
-    context.previous = previousFor(context.contact?.target);
     body.rolling = !!context.contact && followsPrevious(context, context.contact.angle);
     body.part.flags &= 0xfff8;
     if (context.contact) {

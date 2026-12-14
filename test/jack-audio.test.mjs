@@ -4,7 +4,7 @@ import test from 'node:test';
 import { AudioBackend } from '../src/audio.mjs';
 import { ExtraEffect, EXTRA_EFFECT_FILES } from '../src/data/extra-audio.mjs';
 import { World } from '../src/game/world.mjs';
-import { EnhancedSimulation } from '../src/game/enhanced-simulation.mjs';
+import { RenderedSimulation } from './helpers/rendered-simulation.mjs';
 import { Appearance, PartType, createPart } from '../src/game/parts.mjs';
 
 function machine(mode, drive = 1, flipped = false, audible = true, count = 1) {
@@ -37,14 +37,14 @@ function machine(mode, drive = 1, flipped = false, audible = true, count = 1) {
         if (flipped) part.appearance |= Appearance.FLIP_X;
         return part;
     });
-    const simulation = new EnhancedSimulation(
+    const simulation = new RenderedSimulation(
         new World({
             parts,
             freeform: true,
             gravity: 272,
             airPressure: 67,
         }),
-        { physicsMode: mode, audio: audible ? audio : undefined },
+        { renderMode: mode, audio: audible ? audio : undefined },
     );
     const tick = () => {
         const previous = simulation.world.ticks;
@@ -63,7 +63,7 @@ test('the crank and combined pop recordings are present as compact Opus assets',
 });
 
 test('winding keeps one audio loop and releases it as the combined spring and laugh cue begins', () => {
-    for (const mode of ['original', 'enhanced']) {
+    for (const mode of ['original', 'smooth']) {
         for (const drive of [1, -1])
             for (const flipped of [false, true]) {
                 const { simulation, audio, voices, tick } = machine(mode, drive, flipped);
@@ -99,7 +99,7 @@ test('winding keeps one audio loop and releases it as the combined spring and la
 });
 
 test('an idle or interrupted crank stays quiet and resumes without changing winding progress', () => {
-    for (const mode of ['original', 'enhanced']) {
+    for (const mode of ['original', 'smooth']) {
         const { simulation, audio, voices, tick } = machine(mode, 0);
         tick();
         assert.equal(voices.length, 0);

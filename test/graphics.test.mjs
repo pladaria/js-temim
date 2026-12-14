@@ -3,8 +3,8 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { Resources } from '../src/resources.mjs';
 import { World } from '../src/game/world.mjs';
-import { EnhancedSimulation } from '../src/game/enhanced-simulation.mjs';
-import { PhysicsMode } from '../src/game/physics-mode.mjs';
+import { RenderedSimulation } from './helpers/rendered-simulation.mjs';
+import { RenderMode } from './helpers/rendered-simulation.mjs';
 import { Appearance, PartType, createPart } from '../src/game/parts.mjs';
 import { ORIGINAL_INTERFACE } from '../src/data/interface.mjs';
 import { SpriteRenderer } from '../src/graphics/sprites.mjs';
@@ -196,11 +196,11 @@ test('animated connection origins use original offsets and flipped frame dimensi
     });
 });
 
-test('credits belts remain on the crank throughout the jack animation in both physics modes', () => {
-    for (const physicsMode of Object.values(PhysicsMode)) {
+test('credits belts remain on the crank throughout the jack animation in both rendering modes', () => {
+    for (const renderMode of Object.values(RenderMode)) {
         const world = new World(resources.scene(201));
-        const simulation = new EnhancedSimulation(world, {
-            physicsMode,
+        const simulation = new RenderedSimulation(world, {
+            renderMode,
             frameSize(type, state) {
                 const frame = resources.shape(type).frames[state];
                 return frame ? [frame.width, frame.height] : null;
@@ -227,7 +227,7 @@ test('credits belts remain on the crank throughout the jack animation in both ph
             assert.deepEqual(beltSegments(world, belt), segments);
             pixels.length = 0;
             renderer.belt(world, belt);
-            assert.deepEqual(pixels, originalPixels, `${physicsMode}, jack frame ${jack.state}`);
+            assert.deepEqual(pixels, originalPixels, `${renderMode}, jack frame ${jack.state}`);
             pixels.length = 0;
             renderer.belt(world, belt, view);
             assert.deepEqual(pixels, originalPreview);

@@ -68,9 +68,7 @@
         "gameMenu": "遊戲選單",
         "gameCanvas": "更不可思議的機器遊戲",
         "canvasUnsupported": "此遊戲需要支援 Canvas 2D 的瀏覽器。",
-        "physicsMode": "物理模式",
-        "physicsOriginal": "原版（18.18 Hz）",
-        "physicsEnhanced": "增強（60 Hz，實驗性）",
+        "smoothAnimations": "流暢動畫",
         "about": "關於",
         "viewProject": "在 GitHub 上查看專案"
     },

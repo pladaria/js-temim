@@ -4,8 +4,8 @@ import test from 'node:test';
 import { Resources } from '../src/resources.mjs';
 import { collisionBorder } from '../src/game/collisions.mjs';
 import { Editor } from '../src/game/editor.mjs';
-import { EnhancedSimulation } from '../src/game/enhanced-simulation.mjs';
-import { PhysicsMode } from '../src/game/physics-mode.mjs';
+import { RenderedSimulation } from './helpers/rendered-simulation.mjs';
+import { RenderMode } from './helpers/rendered-simulation.mjs';
 import { PartType as T, createPart } from '../src/game/parts.mjs';
 import { bordersIntersect } from '../src/game/placement.mjs';
 import { World } from '../src/game/world.mjs';
@@ -20,9 +20,9 @@ const frameSize = (type, state) => {
 };
 
 function machine(parts, mode, sounds = []) {
-    return new EnhancedSimulation(
+    return new RenderedSimulation(
         new World({ freeform: true, parts, gravity: 272, airPressure: 67 }),
-        { physicsMode: mode, frameSize, audio: { playEffect: (id) => sounds.push(id) } },
+        { renderMode: mode, frameSize, audio: { playEffect: (id) => sounds.push(id) } },
     );
 }
 
@@ -58,7 +58,7 @@ test('the switch keeps one open edge and its original second endpoint and normal
 });
 
 test('balls operate the lever in its facing direction and keep moving through the plate', () => {
-    for (const mode of Object.values(PhysicsMode)) {
+    for (const mode of Object.values(RenderMode)) {
         for (const type of [T.BASEBALL, T.CANNONBALL, T.BOWLING_BALL, T.TENNIS_BALL]) {
             for (const state of [0, 4]) {
                 for (const upward of [false, true]) {
@@ -94,7 +94,7 @@ test('balls operate the lever in its facing direction and keep moving through th
 });
 
 test('both switch sockets power appliances and returning the lever cuts power again', () => {
-    for (const mode of Object.values(PhysicsMode)) {
+    for (const mode of Object.values(RenderMode)) {
         const lever = switchPart();
         lever.plugs = [1, 2];
         const fans = [createPart(T.FAN, 1, 0, 300), createPart(T.FAN, 2, 300, 300)];
@@ -124,7 +124,7 @@ test('both switch sockets power appliances and returning the lever cuts power ag
 });
 
 test('level 11 switches all three fans on after the baseball rebounds from the trampoline', () => {
-    for (const mode of Object.values(PhysicsMode)) {
+    for (const mode of Object.values(RenderMode)) {
         const world = new World(resources.puzzle(11));
         const editor = new Editor(world, { frameSize });
         assert.ok(editor.place(9, 424, 152));
@@ -132,8 +132,8 @@ test('level 11 switches all three fans on after the baseball rebounds from the t
         assert.ok(editor.place(11, 39, 228));
         const design = world.snapshot();
         const sounds = [];
-        const simulation = new EnhancedSimulation(world, {
-            physicsMode: mode,
+        const simulation = new RenderedSimulation(world, {
+            renderMode: mode,
             frameSize,
             audio: { playEffect: (id) => sounds.push(id) },
         });

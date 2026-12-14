@@ -18,7 +18,7 @@ effects, freeform editing and local saves. See
 
 ## Improvements or changes over the original Windows edition
 
-- 60 Hz physics (instead of 18 Hz).
+- Smooth animations with the original physics.
 - Enhanced MIDI playback with [SpessaSynth](https://github.com/spessasus/spessasynth_core) and the
   [GeneralUser GS instrument bank](https://github.com/mrbumpy409/GeneralUser-GS).
 - Allow multiple simultaneous sound effects

@@ -7,7 +7,7 @@ import { Editor } from '../src/game/editor.mjs';
 import { SaveStore } from '../src/storage.mjs';
 import { PartType, createPart } from '../src/game/parts.mjs';
 import { TemimApp, Playback } from '../src/app.mjs';
-import { EnhancedSimulation } from '../src/game/enhanced-simulation.mjs';
+import { RenderedSimulation } from './helpers/rendered-simulation.mjs';
 import { decodeMachineDelta } from '../src/io/machine-delta.mjs';
 import puzzle23Design from './fixtures/puzzle-23-design.json' with { type: 'json' };
 
@@ -65,7 +65,7 @@ function state() {
             musicOn: false,
             scalingAlgorithm: 'original',
             ropeAntialiasing: false,
-            physicsMode: 'original',
+            smoothAnimations: false,
         },
     };
 }
@@ -228,7 +228,7 @@ test('exporting from victory retains the initial design and produces a replayabl
         const frame = resources.shape(type).frames[state];
         return frame ? [frame.width, frame.height] : null;
     };
-    const simulation = new EnhancedSimulation(world, { physicsMode: 'original', frameSize });
+    const simulation = new RenderedSimulation(world, { renderMode: 'original', frameSize });
     const initial = structuredClone(simulation.design);
     for (let step = 0; step < 200 && !simulation.completed; step++) simulation.update();
     assert.equal(simulation.completed, true);
@@ -250,7 +250,7 @@ test('exporting from victory retains the initial design and produces a replayabl
     assert.ok(imported.data.completed.includes(23));
     const replayWorld = new World(resources.puzzle(23));
     replayWorld.restore(imported.loadMachine('puzzle:23'));
-    const replay = new EnhancedSimulation(replayWorld, { physicsMode: 'original', frameSize });
+    const replay = new RenderedSimulation(replayWorld, { renderMode: 'original', frameSize });
     assert.equal(replay.completed, false);
     for (let step = 0; step < 200 && !replay.completed; step++) replay.update();
     assert.equal(replay.completed, true);

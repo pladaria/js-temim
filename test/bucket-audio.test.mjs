@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { ExtraEffect, EXTRA_EFFECT_FILES } from '../src/data/extra-audio.mjs';
 import { World } from '../src/game/world.mjs';
-import { EnhancedSimulation } from '../src/game/enhanced-simulation.mjs';
+import { RenderedSimulation } from './helpers/rendered-simulation.mjs';
 import { PartType, createPart } from '../src/game/parts.mjs';
 import { collectBucketContents } from '../src/game/behaviors/containers.mjs';
 
@@ -20,7 +20,7 @@ function machine(mode, cargo, audible = true) {
         parts.push(ball);
     }
     const events = [];
-    const simulation = new EnhancedSimulation(
+    const simulation = new RenderedSimulation(
         new World({
             parts,
             freeform: true,
@@ -28,7 +28,7 @@ function machine(mode, cargo, audible = true) {
             airPressure: 67,
         }),
         {
-            physicsMode: mode,
+            renderMode: mode,
             audio: audible
                 ? { playEffect: (id, time, options) => events.push({ id, time, ...options }) }
                 : undefined,
@@ -58,7 +58,7 @@ test('the isolated bucket impact is stored as compressed Opus', async () => {
 });
 
 test('a falling bucket sounds once on landing without changing either physics mode', () => {
-    for (const mode of ['original', 'enhanced']) {
+    for (const mode of ['original', 'smooth']) {
         const { simulation, events } = machine(mode, false);
         const silent = machine(mode, false, false).simulation;
         for (let step = 0; step < simulation.updatesPerSecond * 5; step++) {
@@ -73,7 +73,7 @@ test('a falling bucket sounds once on landing without changing either physics mo
 });
 
 test('a falling object clanks when captured and stays quiet while carried', () => {
-    for (const mode of ['original', 'enhanced']) {
+    for (const mode of ['original', 'smooth']) {
         const { simulation, events } = machine(mode, true);
         const silent = machine(mode, true, false).simulation;
         for (let step = 0; step < simulation.updatesPerSecond * 5; step++) {

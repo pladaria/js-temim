@@ -5,6 +5,17 @@ import { encodeMachineDelta, decodeMachineDelta, isMachineDelta } from './io/mac
 const STORAGE_KEY = 'js-temim:save:v1';
 const STATE_VERSION = 2;
 
+function migratePreferences(preferences) {
+    const result = { ...preferences };
+    if (typeof result.smoothAnimations !== 'boolean') {
+        if (result.physicsMode === 'original') result.smoothAnimations = false;
+        else if (result.physicsMode === 'enhanced') result.smoothAnimations = true;
+    }
+    delete result.physicsMode;
+    delete result.fasterRopeUpdate;
+    return result;
+}
+
 export class SaveStore {
     constructor(storage = globalThis.localStorage) {
         this.storage = storage;
@@ -48,9 +59,8 @@ export class SaveStore {
                 if (saved.machineSettings && typeof saved.machineSettings === 'object')
                     this.data.machineSettings = saved.machineSettings;
                 if (saved.preferences && typeof saved.preferences === 'object') {
-                    this.data.preferences = saved.preferences;
-                    // Discard the removed rendering preference from older saves.
-                    delete this.data.preferences.fasterRopeUpdate;
+                    this.data.preferences = migratePreferences(saved.preferences);
+                    this.needsMigration ||= Object.hasOwn(saved.preferences, 'physicsMode');
                 }
             }
         } catch (error) {
@@ -121,7 +131,12 @@ export class SaveStore {
                 return [key, original ? encodeMachineDelta(machine, original) : machine];
             }),
         );
-        return { ...state, version: STATE_VERSION, machines };
+        return {
+            ...state,
+            version: STATE_VERSION,
+            machines,
+            preferences: migratePreferences(state.preferences),
+        };
     }
 
     loadMachine(key) {

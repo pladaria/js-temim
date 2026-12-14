@@ -37,7 +37,14 @@ export class SpriteRenderer {
         frameIndex,
         x,
         y,
-        { flipX = false, flipY = false, scale = 1, width = null, height = null } = {},
+        {
+            flipX = false,
+            flipY = false,
+            scale = 1,
+            width = null,
+            height = null,
+            pixelSnap = true,
+        } = {},
     ) {
         const shape = this.resources.shape(type);
         const frame = shape.frames[frameIndex];
@@ -48,8 +55,8 @@ export class SpriteRenderer {
         const context = this.context;
         context.save();
         context.translate(
-            Math.round(x) + (flipX ? width : 0),
-            Math.round(y) + (flipY ? height : 0),
+            (pixelSnap ? Math.round(x) : x) + (flipX ? width : 0),
+            (pixelSnap ? Math.round(y) : y) + (flipY ? height : 0),
         );
         context.scale(flipX ? -1 : 1, flipY ? -1 : 1);
         context.drawImage(this.rasters.frame(shape, frameIndex), 0, 0, width, height);
@@ -154,7 +161,7 @@ export class SpriteRenderer {
                 // Restore the camera translation; all connection pixels are screen coordinates.
                 context.save();
                 if (!projection) context.translate(offsetX, offsetY);
-                const view = { offsetX, offsetY, projection };
+                const view = { offsetX, offsetY, projection, interpolated: world.interpolated };
                 if (command.kind === 'belt') this.belt(world, command.part, view);
                 else this.rope(world, command.part, view);
                 context.restore();
@@ -178,7 +185,10 @@ export class SpriteRenderer {
                     context.rect(-1000, -1000, 8000, Math.max(0, command.clipBottom + 1000));
                     context.clip();
                 }
-                this.frame(command.type, command.frame, command.x, command.y, command);
+                this.frame(command.type, command.frame, command.x, command.y, {
+                    ...command,
+                    pixelSnap: !world.interpolated,
+                });
                 if (command.clipBottom !== undefined) context.restore();
             }
             if (!projection && world.runtimeOrder && command.type === PartType.MAGNIFYING_GLASS) {
@@ -307,14 +317,31 @@ export class SpriteRenderer {
         rasterLine(x1, y1, x2, y2, (x, y) => this.context.fillRect(x, y, 1, 1));
     }
 
-    connectionLine(x1, y1, x2, y2, sag = 0) {
+    connectionLine(x1, y1, x2, y2, sag = 0, interpolated = false) {
         const trace = (line) => {
             // Preserve the original fixed-point samples, also in projected previews.
-            if (sag > 0) ropeCurve(x1, y1, x2, y2, sag, line);
+            if (sag > 0 && interpolated && this.ropeAntialiasing) {
+                // Keep subpixel endpoints for smooth drawing, with the same 16-segment curve.
+                const controlX = (x1 + x2) / 2,
+                    controlY = (y1 + y2) / 2 + sag;
+                let previousX = x1,
+                    previousY = y1;
+                for (let step = 1; step <= 16; step++) {
+                    const t = step / 16,
+                        remaining = 1 - t;
+                    const x =
+                        remaining * remaining * x1 + 2 * remaining * t * controlX + t * t * x2;
+                    const y =
+                        remaining * remaining * y1 + 2 * remaining * t * controlY + t * t * y2;
+                    line(previousX, previousY, x, y);
+                    previousX = x;
+                    previousY = y;
+                }
+            } else if (sag > 0) ropeCurve(x1, y1, x2, y2, sag, line);
             else line(x1, y1, x2, y2);
         };
         if (!this.ropeAntialiasing) {
-            trace((...points) => this.pixelLine(...points));
+            trace((...points) => this.pixelLine(...points.map(Math.round)));
             return;
         }
         const context = this.context;
@@ -339,12 +366,17 @@ export class SpriteRenderer {
             const start = this.connectionPoint(segment.start, view);
             const end = this.connectionPoint(segment.end, view);
             // The original preview passes slack unchanged after projecting endpoints.
-            this.connectionLine(start.x, start.y, end.x, end.y, segment.sag);
+            this.connectionLine(start.x, start.y, end.x, end.y, segment.sag, view.interpolated);
             if (!view.projection) {
                 // 1060:2d4d..2da4: original rope-knot bitmap; none on pulleys/broken ends.
                 for (const [index, point] of [start, end].entries()) {
-                    if (segment.knots[index])
-                        this.frame(PartType.ROPE, 0, point.x - 5, point.y - 2);
+                    if (segment.knots[index]) {
+                        if (view.interpolated)
+                            this.frame(PartType.ROPE, 0, point.x - 5, point.y - 2, {
+                                pixelSnap: false,
+                            });
+                        else this.frame(PartType.ROPE, 0, point.x - 5, point.y - 2);
+                    }
                 }
             }
         }

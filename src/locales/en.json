@@ -68,9 +68,7 @@
         "gameMenu": "Game menu",
         "gameCanvas": "The Even More Incredible Machine game",
         "canvasUnsupported": "This game requires a browser with Canvas 2D support.",
-        "physicsMode": "Physics mode",
-        "physicsOriginal": "Original (18.18 Hz)",
-        "physicsEnhanced": "Enhanced (60 Hz, experimental)",
+        "smoothAnimations": "Smooth animations",
         "about": "About",
         "viewProject": "View project on GitHub"
     },

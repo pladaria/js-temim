@@ -54,7 +54,8 @@ Older port saves may contain a vertical flip flag for inclines. Loading or resto
 converts it into the equivalent horizontal orientation, preserving the visible downhill direction
 and the other appearance flags. The next normal save/export retains the native flags. Original
 puzzle resources are unchanged. Tests compare all four incline sizes against their actual sprite
-pixels, exercise both flip controls and saved designs, and drop cannonballs in both physics modes.
+pixels, exercise both flip controls and saved designs, and drop cannonballs in both rendering
+choices.
 
 ## Switch lever contacts
 
@@ -81,15 +82,14 @@ part, it saves the contact pointer and left/right support bytes, clears only the
 second independent sweep. If that sweep finds no contact, it restores the saved pointer and support
 bytes. The earlier collision/resting flag bits are not cleared on this path.
 
-The port shares this sequence between both physics modes. Restoring only the pointer loses the
-support sides and resting state: a flat brick surface can then be treated as an unsupported edge,
-causing a spurious sideways bounce and preventing normal friction.
+The port retains this original sequence. Restoring only the pointer loses the support sides and
+resting state: a flat brick surface can then be treated as an unsupported edge, causing a spurious
+sideways bounce and preventing normal friction.
 
 The friction values remain original: bucket 48, brick 24. `1090:033f` selects their maximum and adds
 32 for the bucket's factory flag from `1078:0770`. On a flat, fully supported surface at the normal
-atmosphere, this subtracts `floor(271 * 48 / 256) + 32 = 82` velocity units per original update. The
-experimental mode scales that decrement with its shorter step; neither mode increases the material
-coefficients.
+atmosphere, this subtracts `floor(271 * 48 / 256) + 32 = 82` velocity units per original update.
+Rendering interpolation does not change these coefficients or apply additional friction.
 
 ## Loaded bucket collisions
 
@@ -101,21 +101,9 @@ carried ball still collides with the bucket's interior and its ordinary entry ca
 The port now retains that list on the bucket's runtime body. Previously a lifted counterweight could
 collide with its own tennis ball, blocking rope transfer even when the other bucket gained the
 cannonball's mass. The supplied puzzle-29 setup now lowers the loaded bucket and raises its
-counterweight to their opposite end positions in both modes. Mass addition (`10a8:45c6/45f8`), the
-original three collection passes and the carrying-coordinate snap (`1090:15c8`) remain intact.
-
-At fine rates, mass-weighted rope requests accumulate their weighted displacement within each
-original 55 ms window. The original rounding formula is applied to that cumulative amount, less what
-the window has already transferred. Its fractional part must survive between requests: limiting only
-the one-pixel allowance while discarding weighted fractions repeatedly stops even a 28100-mass
-loaded bucket against a 105-mass counterweight. Accumulating time only on transfer attempts also
-loses idle substeps. Original mode retains the literal integer formula; cutting a rope resets both
-fine transfer budgets.
-
-The solved puzzle-29 export exposes two separate timing differences. Its heavy bucket crosses Y=213
-to Y=264 in 0.66 s in original mode and about 0.667 s in fine mode. The ramp-fed cannonball still
-arrives earlier at 60 Hz. The left buckets settle within one pixel of native positions. A matching
-victory or final equilibrium is not evidence of matching transient speeds.
+counterweight to their opposite end positions with either rendering choice. Mass addition
+(`10a8:45c6/45f8`), the original three collection passes and the carrying-coordinate snap
+(`1090:15c8`) remain intact.
 
 The native-path audit checked `1080:1464` (pass order), `1090:01b0/0240` (acceleration and
 fixed-point integration), `1090:1480/158b/15c8` (contents, collision exclusions and carrying),
@@ -125,38 +113,12 @@ collection pass, and the projection's Y reset really compares X coordinates. Thi
 comparison and an independently calculated unobstructed-motion trace, not a tick-by-tick capture
 from a running Windows executable; it does not establish exact equivalence for every contact.
 
-## Fine-step incline contacts
+## Incline contacts
 
-`1090:0240` adds a two-pixel rolling support offset before the native sweep. Scaling that margin
-below one collision-grid pixel causes repeated fine detachments and new bounces on a single ramp.
-Fine mode retains the native-size margin when the vertical step is subpixel; larger sweeps and other
-part types retain their existing handling. This is a geometric support adjustment, not an increase
-in gravitational acceleration or rolling velocity.
-
-A second fine-step artifact occurs when the grid or support offset crosses the same ramp after a
-rebound, despite outward normal velocity. Between native samples the fine detector excludes those
-repeated impacts using normal velocity sampled on the original clock. Compatible rolling support is
-retained; first contacts with other pieces, mechanisms, and the original-mode detector are
-unchanged. The cannonball stays supported on its first ramp, and the baseball leaves its second ramp
-for a real airborne interval. Their first impact positions agree within one pixel and their velocity
-components within the native 64-unit bounce deadzone.
-
-The fine support margin is discarded if it hits another face or does not find support: the actual
-motion is then swept again. The margin must not become extra falling distance. At a new ramp-tip
-impact, the fine normal sampler considers the support vertex's remaining native horizontal drift. It
-chooses the inclined-face normal only when that bounded drift reaches the original extended span;
-collision positions and the impulse formula are unchanged. This corrects the cannonball's premature
-rightward reversal at incline 13. Both components of its initial rebound are within 64 native units
-of the original response.
-
-The puzzle-29 solution completes in both modes. Fine trajectories and grazing-contact timings still
-vary, so completion is not treated as proof of exact equivalence. The
+`1090:0240` adds the original two-pixel rolling support offset before the native sweep. Rendering
+interpolation never changes this margin, the contact normal or the resulting impulse. The
 [original physics audit](original-physics-audit.md) records the source comparisons, independent C
-checks, explicit native endpoint frames, and limits of the fine normal adjustment.
-
-The title-scissors test compares the first blade hit and the flight after the underside-corner
-bounce. Absolute scene time depends on upstream actors triggering the cannon and glove; a lucky
-cancellation of those actors' timing differences is not a suitable local collision check.
+checks and explicit native endpoint frames.
 
 ## Validation
 
@@ -167,27 +129,28 @@ for regeneration.
 `part-geometry.test.mjs` checks every initial outline against the original counts, including the
 switch exception; zero-size editor/runtime connections; visible explosions; spawned base sizes; VGA
 resource aliases; and a falling ball hitting the motor in both orientations. `severed-rope.test.mjs`
-exercises both cuts in level 9 in both physics modes, including dimensions, render commands, rope
-segments and hit detection. Existing resource tests run all supplied machines and restore their
+exercises both cuts in level 9 in both rendering choices, including dimensions, render commands,
+rope segments and hit detection. Existing resource tests run all supplied machines and restore their
 designs, and the collision oracle covers 3,000 polygon sweeps plus 1,200 open switch segments.
 
 `bucket-friction.test.mjs` verifies the original friction decrement, retains support during rope
 rechecks, allows support to disappear when a taut rope lifts the bucket, and confirms that all three
-level-9 buckets land and remain at rest after both cuts in both physics modes.
+level-9 buckets land and remain at rest after both cuts in both rendering choices.
 
 `light-switch.test.mjs` verifies the original endpoints and normals, placement intersections,
 directional contacts with four ball types, uninterrupted movement, both power sockets and removal of
 power when the lever returns. It also completes level 11 with all three fans powered and checks that
-stopping restores the design. These checks cover both physics modes.
+stopping restores the design. These checks cover both rendering choices.
 
 `bucket-load.test.mjs` replays the supplied puzzle-29 design, checks both loaded masses and the
 counterweights' travel, and verifies directional collision exclusion and removal of departed
 contents. It also compares the settled light counterweights against native positions, checks
 stability and rope-length conservation, and checks heavy-load acceleration and travel duration. The
-original solved layout still reaches victory at native tick 206; success in fine mode is not used as
-a substitute for these checks.
+original solved layout still reaches victory at native tick 206. Interpolated views must not change
+that tick or the bucket's transient speeds.
 
 `incline-timing.test.mjs` verifies continuous support through the first cannonball ramp, checks
 first impact positions and velocities against native-mode samples, confirms the baseball's airborne
-rebound, and traverses the authored ramp sequence through victory in both modes. The bucket tests
-continue to check acceleration and fixed-height travel independently of whole-level completion.
+rebound, and traverses the authored ramp sequence through victory with either rendering choice. The
+bucket tests continue to check acceleration and fixed-height travel independently of whole-level
+completion.

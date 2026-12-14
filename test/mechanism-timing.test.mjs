@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { Resources } from '../src/resources.mjs';
 import { World } from '../src/game/world.mjs';
-import { EnhancedSimulation } from '../src/game/enhanced-simulation.mjs';
+import { RenderedSimulation } from './helpers/rendered-simulation.mjs';
 import { Appearance, PartType as T, createPart } from '../src/game/parts.mjs';
 import { decodeMachineDelta } from '../src/io/machine-delta.mjs';
 import puzzle27Design from './fixtures/puzzle-27-design.json' with { type: 'json' };
@@ -19,20 +19,20 @@ const frameSize = (type, state) => {
 function puzzle27(mode) {
     const world = new World(resources.puzzle(27));
     world.restore(decodeMachineDelta(puzzle27Design, world.parts));
-    return new EnhancedSimulation(world, { physicsMode: mode, frameSize });
+    return new RenderedSimulation(world, { renderMode: mode, frameSize });
 }
 
 test('moon balloons have the same free-flight positions and speeds at common times', () => {
     const original = puzzle27('original'),
-        enhanced = puzzle27('enhanced');
-    // Ten original steps and 33 fine steps cover exactly the same 550 ms.
+        interpolated = puzzle27('smooth');
+    // Both rendering modes consume the same ten original updates (550 ms).
     for (let step = 0; step < 10; step++) original.update();
-    for (let step = 0; step < 33; step++) enhanced.update();
+    for (let step = 0; step < 10; step++) interpolated.update();
     for (const id of [19, 20, 21]) {
         assert.equal(original.body(id).part.type, T.BALLOON);
         for (const field of ['positionX', 'positionY', 'velocityX', 'velocityY']) {
             assert.ok(
-                Math.abs(original.body(id)[field] - enhanced.body(id)[field]) < 1e-7,
+                Math.abs(original.body(id)[field] - interpolated.body(id)[field]) < 1e-7,
                 `Balloon ${id}, ${field}`,
             );
         }
@@ -40,7 +40,7 @@ test('moon balloons have the same free-flight positions and speeds at common tim
 });
 
 test('the supplied puzzle-27 layout misses the left balloon on the original shot cycle', () => {
-    for (const mode of ['original', 'enhanced']) {
+    for (const mode of ['original', 'smooth']) {
         const simulation = puzzle27(mode);
         const fired = new Map();
         let tipped = null;
@@ -65,7 +65,7 @@ test('the supplied puzzle-27 layout misses the left balloon on the original shot
         assert.equal(
             simulation.completed,
             false,
-            'The original-invalid design must not win because of an early fine-step reaction',
+            'The original-invalid design must not win because of an early reaction',
         );
     }
 });
@@ -74,7 +74,7 @@ test('new bullets and cannonballs retain native flight after their birth update'
     for (const type of [T.GUN, T.CANNON])
         for (const flip of [false, true]) {
             const results = [];
-            for (const mode of ['original', 'enhanced']) {
+            for (const mode of ['original', 'smooth']) {
                 const launcher = createPart(type, 0, 200, 150);
                 launcher.group = 'fixed';
                 launcher.secondaryState = 1;
@@ -85,10 +85,9 @@ test('new bullets and cannonballs retain native flight after their birth update'
                     gravity: 272,
                     airPressure: 67,
                 });
-                const simulation = new EnhancedSimulation(world, { physicsMode: mode, frameSize });
-                // Thirty original updates and 99 fine updates both cover 1.65 seconds.
-                for (let step = 0; step < (mode === 'original' ? 30 : 99); step++)
-                    simulation.update();
+                const simulation = new RenderedSimulation(world, { renderMode: mode, frameSize });
+                // Thirty native updates cover 1.65 seconds with either rendering choice.
+                for (let step = 0; step < 30; step++) simulation.update();
                 const projectileType = type === T.GUN ? T.BULLET : T.CANNONBALL;
                 const projectiles = simulation.bodies.filter((b) => b.part.type === projectileType);
                 assert.equal(projectiles.length, 1, `${type}, ${mode}, flip ${flip}`);
@@ -102,10 +101,11 @@ test('new bullets and cannonballs retain native flight after their birth update'
         }
 });
 
-test('externally spawned projectiles do not receive a mechanism birth step', () => {
-    const simulation = puzzle27('enhanced');
-    for (let step = 0; step < 4; step++) simulation.update();
-    assert.equal(simulation.logicStep, true);
+test('externally spawned projectiles first move on the next original update', () => {
+    const simulation = puzzle27('smooth');
     const bullet = simulation.spawn(T.BULLET, 20, 20, 'moving');
-    assert.equal(bullet.initialMotionScale, undefined);
+    bullet.velocityX = 12288;
+    assert.equal(bullet.x, 20);
+    simulation.update({ continueAfterCompletion: true });
+    assert.equal(bullet.x, 44);
 });

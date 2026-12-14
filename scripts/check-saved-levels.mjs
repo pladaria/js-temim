@@ -4,7 +4,8 @@ import { fileURLToPath } from 'node:url';
 import { Resources } from '../src/resources.mjs';
 import { SaveStore } from '../src/storage.mjs';
 import { World } from '../src/game/world.mjs';
-import { EnhancedSimulation } from '../src/game/enhanced-simulation.mjs';
+import { Simulation } from '../src/game/simulation.mjs';
+import { MotionInterpolation } from '../src/graphics/motion-interpolation.mjs';
 import { PART_NAMES } from '../src/game/parts.mjs';
 
 // Read the exported state without changing the file or browser storage. Each run
@@ -46,19 +47,25 @@ export async function checkSavedLevels(stateFile, options = {}) {
     for (let id = first; id <= last; id++) {
         const design = save.loadMachine(`puzzle:${id}`);
         if (!design) throw new Error(`Missing saved design for level ${id}`);
-        for (const mode of ['original', 'enhanced']) {
+        for (const mode of ['original', 'smooth']) {
             const world = new World(resources.puzzle(id));
             // World.restore clones the design, so neither mode can alter the next run.
             world.restore(design);
-            const simulation = new EnhancedSimulation(world, { physicsMode: mode, frameSize });
+            const simulation = new Simulation(world, { frameSize });
+            const interpolation = new MotionInterpolation();
             const limit = Math.ceil(seconds * simulation.updatesPerSecond);
-            for (let step = 0; step < limit && !simulation.completed; step++) simulation.update();
+            for (let step = 0; step < limit && !simulation.completed; step++) {
+                if (mode === 'smooth') interpolation.capture(world);
+                simulation.update();
+                if (mode === 'smooth')
+                    for (const alpha of [0, 0.3, 0.6, 0.9]) interpolation.view(world, alpha);
+            }
             const result = {
                 id,
                 mode,
                 completed: simulation.completed,
                 seconds: simulation.elapsedPhysicsSeconds,
-                physicsSteps: simulation.physicsSteps,
+                physicsSteps: world.ticks,
                 logicTicks: world.ticks,
             };
             if (!result.completed)
@@ -77,7 +84,7 @@ export async function checkSavedLevels(stateFile, options = {}) {
                     `(${result.seconds.toFixed(3)} s)`,
             );
             if (reportFile) await writeFile(reportFile, JSON.stringify(report, null, 4) + '\n');
-            if (!result.completed) return { exitCode: mode === 'original' ? 18 : 60, report };
+            if (!result.completed) return { exitCode: mode === 'original' ? 18 : 2, report };
         }
     }
     return { exitCode: 0, report };
