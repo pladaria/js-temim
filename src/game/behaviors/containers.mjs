@@ -17,7 +17,7 @@ export const cage = {
         if (resistPull(runtime, source, target, slot, flags, mass, force)) return 1;
         if (flags === RopePull.UP) {
             // 1048:1854 changes the integer position only; integration keeps its own history.
-            target.y -= Math.round(20 * (runtime.motionTimeScale ?? 1));
+            target.y -= 20;
             target.part.y = target.y;
             target.part.secondaryState++;
             runtime.refreshShape(target);
@@ -55,6 +55,8 @@ export function collectBucketContents(runtime, bucket) {
             !(bucket.previousY + 20 < bottom && bottom < bucket.previousY + bucket.part.height + 4)
         )
             continue;
+        if (!bucket.contents?.includes(body))
+            runtime.playImpactSound(PartType.BUCKET, body.velocityY - bucket.velocityY);
         contents.unshift(body);
         body.part.properties |= 0x10;
         body.velocityX = bucket.velocityX;
@@ -62,6 +64,9 @@ export function collectBucketContents(runtime, bucket) {
         body.timer = bucket.y + 20;
         body.part.clipBottom = body.timer;
     }
+    // 1090:1480 / 158b: collision sweeps consult the latest collected load list.
+    // Keep ownership directional: a passenger can still strike the bucket's interior.
+    bucket.contents = contents;
     return contents;
 }
 

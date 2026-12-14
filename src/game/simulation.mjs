@@ -10,7 +10,7 @@ import {
     updatePartSize,
 } from './parts.mjs';
 import { POSITION_SCALE, accelerate, advanceMotion, atmosphere } from './atmosphere.mjs';
-import { cosine, signed, sine } from './math.mjs';
+import { cosine, rotate, signed, sine } from './math.mjs';
 import { collisionBorder, detectContacts } from './collisions.mjs';
 import { bounceOffSurface, rollOnSurface, collideMovingBodies } from './response.mjs';
 import { overlapsAnother } from './placement.mjs';
@@ -19,6 +19,20 @@ import { PuzzleGoal } from './goals/index.mjs';
 import { Ropes } from './ropes.mjs';
 import { BEHAVIORS } from './behaviors/index.mjs';
 import { insertPart } from './ordering.mjs';
+import { ExtraEffect } from '../data/extra-audio.mjs';
+import { UPDATE_INTERVAL_MS, UPDATES_PER_SECOND } from './timing.mjs';
+
+// Impact speeds use pixels per original update, in the engine's fixed-point units.
+const MIN_IMPACT_SOUND_SPEED = POSITION_SCALE * 2;
+const FULL_IMPACT_SOUND_SPEED = POSITION_SCALE * 8;
+const IMPACT_SOUND_EFFECTS = new Map([
+    [PartType.BASKETBALL, ExtraEffect.BASKETBALL_BOUNCE],
+    [PartType.CANNONBALL, ExtraEffect.METAL_BALL_IMPACT],
+    [PartType.BASEBALL, ExtraEffect.BASEBALL_IMPACT],
+    [PartType.BOWLING_BALL, ExtraEffect.BOWLING_BALL_IMPACT],
+    [PartType.TENNIS_BALL, ExtraEffect.TENNIS_BALL_BOUNCE],
+    [PartType.BUCKET, ExtraEffect.BUCKET_IMPACT],
+]);
 
 export class UnsupportedPartError extends Error {
     constructor(message) {
@@ -33,6 +47,7 @@ export class Simulation {
     constructor(world, options = {}) {
         this.world = world;
         this.options = options;
+        this.options.audio?.resetEffectClock?.();
         this.design = world.snapshot();
         const unsupported = world.visibleParts.filter((part) => !BEHAVIORS.has(part.type));
         if (unsupported.length) {
@@ -74,6 +89,14 @@ export class Simulation {
         this.ropes = new Ropes(this);
         this.goal = new PuzzleGoal(this);
         this.completed = false;
+    }
+
+    get updatesPerSecond() {
+        return UPDATES_PER_SECOND;
+    }
+
+    get elapsedPhysicsSeconds() {
+        return this.world.ticks / this.updatesPerSecond;
     }
 
     addBody(part) {
@@ -181,13 +204,66 @@ export class Simulation {
         body.contact = null;
     }
 
-    sound(id) {
-        this.options.audio?.playEffect(id);
+    get soundTime() {
+        // Schedule effects in playback time so changing speed cannot queue stops seconds ahead.
+        const interval = this.options.playbackIntervalMs ?? UPDATE_INTERVAL_MS;
+        return ((this.world.ticks + 1) * interval) / 1000;
     }
 
-    loopSound(id) {
+    sound(id, options) {
+        this.options.audio?.playEffect(id, this.soundTime, options);
+    }
+
+    loopSound(id, restart = true) {
+        // Native loop flags keep a mechanism active even when it does not restart its sample.
         this.loopSounds.add(id);
-        this.sound(id);
+        if (restart) this.sound(id);
+    }
+
+    loopSample(id) {
+        this.loopSounds.add(id);
+        this.options.audio?.playLoopEffect?.(id, this.soundTime);
+    }
+
+    playCollisionSound(body, target, movingContact) {
+        const firstEffect = IMPACT_SOUND_EFFECTS.get(body.part.type);
+        const secondEffect = movingContact ? IMPACT_SOUND_EFFECTS.get(target.part.type) : null;
+        if (!firstEffect && !secondEffect) return;
+        if (!movingContact && body.rolling) return;
+        const relativeX = body.velocityX - (movingContact ? target.velocityX : 0);
+        const relativeY = body.velocityY - (movingContact ? target.velocityY : 0);
+        const normalSpeed = rotate(relativeX, relativeY, body.contact.angle).y;
+        if (normalSpeed <= 0) return;
+        let reducedMass;
+        if (movingContact) {
+            const firstMass = partDefinition(body.part.type).mass;
+            const secondMass = partDefinition(target.part.type).mass;
+            reducedMass = (firstMass * secondMass) / (firstMass + secondMass);
+        }
+        const types = [body.part.type];
+        if (secondEffect && secondEffect !== firstEffect) types.push(target.part.type);
+        for (const type of types) {
+            const effect = IMPACT_SOUND_EFFECTS.get(type);
+            if (!effect) continue;
+            // Balls respond to their share of the impulse. A bucket's resonance also
+            // makes impacts from light objects audible, using their relative approach speed.
+            const impactSpeed =
+                movingContact && type !== PartType.BUCKET
+                    ? (normalSpeed * reducedMass) / partDefinition(type).mass
+                    : normalSpeed;
+            this.playImpactSound(type, impactSpeed);
+        }
+    }
+
+    playImpactSound(type, impactSpeed) {
+        const effect = IMPACT_SOUND_EFFECTS.get(type);
+        if (!effect || impactSpeed <= MIN_IMPACT_SOUND_SPEED) return;
+        const strength = Math.min(
+            1,
+            (impactSpeed - MIN_IMPACT_SOUND_SPEED) /
+                (FULL_IMPACT_SOUND_SPEED - MIN_IMPACT_SOUND_SPEED),
+        );
+        this.sound(effect, { volume: strength * strength });
     }
 
     clampVelocity(body) {
@@ -342,8 +418,13 @@ export class Simulation {
         part.links[slot] = 0xffff;
     }
 
+    // Mechanisms in the original update see passengers before that tick's motion pass.
+    mechanismPosition(body) {
+        return body;
+    }
+
     // 10a8:4509: stronger requests may coexist; equal/weaker duplicates are rejected.
-    requestUpdate(source, target) {
+    requestUpdate(source, target, drive) {
         if (
             this.pendingUpdates.some(
                 (entry) => entry.body === target && entry.force >= source.force,
@@ -351,7 +432,11 @@ export class Simulation {
         )
             return false;
         const index = this.pendingUpdates.findIndex((entry) => entry.force < source.force);
-        const entry = { body: target, force: source.force };
+        const entry = { body: target, force: source.force, drive };
+        if (drive !== undefined) {
+            target.part.secondaryState = drive;
+            target.force = source.force;
+        }
         this.pendingUpdates.splice(index < 0 ? this.pendingUpdates.length : index, 0, entry);
         return true;
     }
@@ -464,11 +549,7 @@ export class Simulation {
                 (target.dynamic &&
                     !(body.part.appearance & 0x8000) &&
                     !(target.part.appearance & 0x8000));
-            if (
-                body.part.type === PartType.BOWLING_BALL &&
-                Math.abs(body.velocityX) + Math.abs(body.velocityY) > 4096
-            )
-                this.sound(20);
+            this.playCollisionSound(body, target, movingContact);
             if (movingContact) collideMovingBodies(body, target);
             else if (body.rolling && body.part.type !== PartType.MEL_SCHLEMMING)
                 rollOnSurface(body);
@@ -479,7 +560,7 @@ export class Simulation {
             body.part.y = body.y;
         }
         for (const id of this.previousLoopSounds) {
-            if (!this.loopSounds.has(id)) this.options.audio?.stopEffect?.(id);
+            if (!this.loopSounds.has(id)) this.options.audio?.stopEffect?.(id, this.soundTime);
         }
         this.world.ticks++;
         if (!this.completed && !this.world.puzzle.freeform) this.completed = this.goal.evaluate();

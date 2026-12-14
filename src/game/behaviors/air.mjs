@@ -38,7 +38,7 @@ function blow(runtime, body, reach, force, isFan) {
 export const fan = {
     update(runtime, body) {
         if (!body.part.secondaryState) return;
-        runtime.loopSound(9);
+        runtime.loopSound(9, body.part.state === body.previousState);
         runtime.setState(body, (body.part.state + 1) % 4);
         blow(runtime, body, 256, 4096, true);
     },
@@ -82,7 +82,7 @@ export const vacuum = {
             if (part.state) runtime.setState(body, part.state < 5 ? part.state - 1 : 4);
             return;
         }
-        runtime.loopSound(21);
+        runtime.loopSound(21, part.state === body.previousState);
         runtime.setState(body, part.state === 8 ? 5 : part.state + 1);
         const center = body.x + (part.width >> 1);
         // The original reuses this local between candidates; see behavior-reference notes.

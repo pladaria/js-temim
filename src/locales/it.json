@@ -68,9 +68,7 @@
         "gameMenu": "Menu di gioco",
         "gameCanvas": "Gioco The Even More Incredible Machine",
         "canvasUnsupported": "Questo gioco richiede un browser con supporto Canvas 2D.",
-        "physicsMode": "Modalità fisica",
-        "physicsOriginal": "Originale (18,18 Hz)",
-        "physicsEnhanced": "Migliorato (60 Hz, sperimentale)",
+        "smoothAnimations": "Animazioni fluide",
         "about": "Informazioni",
         "viewProject": "Vedi il progetto su GitHub"
     },
@@ -204,12 +202,12 @@
             "objective": "Il tuo obiettivo è sparare con tutte e cinque le pistole."
         },
         "33": {
-            "title": "UN ADDIO AI PALLONCINI",
+            "title": "UN ADDIO AL PALLONCINO",
             "objective": "Fai scoppiare il palloncino."
         },
         "34": {
-            "title": "POP FA LA DONNOLA",
-            "objective": "Devi far scattare la scatola a molla."
+            "title": "SORPRESA!",
+            "objective": "Devi far saltare fuori il pagliaccio dalla scatola a sorpresa."
         },
         "35": {
             "title": "WHEEEEEEE!",

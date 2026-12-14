@@ -1,0 +1,13 @@
+Generator
+
+Author: bolkmar
+Original title: Fridge fan and engine
+Source: https://freesound.org/people/bolkmar/sounds/473746/
+License: Creative Commons CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+
+The original WAV download requires login. This port uses the public HQ MP3 preview:
+https://cdn.freesound.org/previews/473/473746_2927958-hq.mp3
+
+A steady section starting at 9 s was looped using a 150 ms crossfade and a quiet
+zero crossing. The resulting 7.317 s loop is stereo 48 kHz Ogg Opus at 96 kbit/s VBR.

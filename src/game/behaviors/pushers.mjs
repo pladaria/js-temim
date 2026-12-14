@@ -1,3 +1,4 @@
+import { ExtraEffect } from '../../data/extra-audio.mjs';
 import { Appearance, PartType, partDefinition } from '../parts.mjs';
 import { signed } from '../math.mjs';
 import { RopePull } from '../ropes.mjs';
@@ -67,11 +68,12 @@ export const jackInTheBox = {
                     body.timer++;
                 }
                 if (body.timer === 6) {
-                    runtime.sound(3);
+                    runtime.sound(ExtraEffect.JACK_POP);
                     part.state = 8;
                 }
             }
         } else if (part.state !== 18) part.state++;
+        if (part.state < 8 && part.secondaryState) runtime.loopSample(ExtraEffect.JACK_CRANK);
         runtime.refreshShape(body);
         if (part.state < 8 || part.state >= 11) return;
         const center = body.x + (part.width >> 1);
@@ -99,7 +101,7 @@ export const boxingGlove = {
     update(runtime, body) {
         const part = body.part;
         if (part.secondaryState && part.state !== 9) {
-            if (part.state === 0) runtime.sound(3);
+            if (part.state === 0) runtime.sound(ExtraEffect.BOXING_GLOVE_PUNCH);
             runtime.setState(body, part.state + 1);
         }
         if (part.state !== 2 && part.state !== 3) return;

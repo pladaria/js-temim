@@ -68,9 +68,7 @@
         "gameMenu": "Menu du jeu",
         "gameCanvas": "Jeu The Even More Incredible Machine",
         "canvasUnsupported": "Ce jeu nécessite un navigateur prenant en charge Canvas 2D.",
-        "physicsMode": "Mode physique",
-        "physicsOriginal": "Original (18,18 Hz)",
-        "physicsEnhanced": "Amélioré (60 Hz, expérimental)",
+        "smoothAnimations": "Animations fluides",
         "about": "À propos",
         "viewProject": "Voir le projet sur GitHub"
     },
@@ -204,12 +202,12 @@
             "objective": "Votre objectif est de tirer avec les cinq armes."
         },
         "33": {
-            "title": "UN ADIEU AUX BALLONS",
+            "title": "UN ADIEU AU BALLON",
             "objective": "Explosez le ballon."
         },
         "34": {
-            "title": "POP VA LA BEILLE",
-            "objective": "Vous devez faire surgir le jack-in-the-box."
+            "title": "SURPRISE !",
+            "objective": "Vous devez faire jaillir le clown de sa boîte."
         },
         "35": {
             "title": "WHEEEEEEE !",

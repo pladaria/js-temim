@@ -1,0 +1,17 @@
+Metal ball impact
+
+Original title: Martillar metalico 1.wav
+Author: mtheodp
+Source: https://freesound.org/people/mtheodp/sounds/363833/
+License: Creative Commons CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Original download requires login; this port uses the public HQ MP3 preview:
+https://cdn.freesound.org/previews/363/363833_6539730-hq.mp3
+
+Removed 0.021 ms of leading silence; the preview already starts immediately.
+The complete recording tail is retained.
+Applied gain: +1.571 dB; decoded peak: -1.208 dBFS without clipping.
+Converted to mono 48 kHz Ogg Opus at 96 kbit/s variable bitrate.
+Duration: 1.608354 seconds.
+Cannonball impacts use the same impact threshold and volume curve as basketball impacts.

@@ -68,9 +68,7 @@
         "gameMenu": "Spielmenü",
         "gameCanvas": "Spiel The Even More Incredible Machine",
         "canvasUnsupported": "Dieses Spiel erfordert einen Browser mit Canvas 2D-Unterstützung.",
-        "physicsMode": "Physikmodus",
-        "physicsOriginal": "Original (18,18 Hz)",
-        "physicsEnhanced": "Verbessert (60 Hz, experimentell)",
+        "smoothAnimations": "Flüssige Animationen",
         "about": "Über",
         "viewProject": "Projekt auf GitHub ansehen"
     },
@@ -204,11 +202,11 @@
             "objective": "Ihr Ziel ist es, alle fünf Waffen abzufeuern."
         },
         "33": {
-            "title": "ABSCHIED VON BALLONS",
+            "title": "ABSCHIED VOM BALLON",
             "objective": "Lass den Ballon platzen."
         },
         "34": {
-            "title": "POP GOES THE WEASEL",
+            "title": "ÜBERRASCHUNG!",
             "objective": "Sie müssen den Springteufel zum Springen bringen."
         },
         "35": {

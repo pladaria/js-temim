@@ -1,6 +1,6 @@
 import { PartType } from './parts.mjs';
 
-// 10a8:078e. Put the hovered endpoint last without changing the route or its constraint.
+// 10a8:078e. Reverse the route and its attachment slots together.
 export function reverseRope(world, owner) {
     const connection = owner.ropes[0].connection;
     if (!connection) return;

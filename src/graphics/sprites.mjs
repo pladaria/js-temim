@@ -1,5 +1,4 @@
 import { RasterCache } from './scaling/cache.mjs';
-import { reverseRope } from '../game/connection-order.mjs';
 import { Appearance, PartType, TILED_TYPES, partDefinition, partOrigin } from '../game/parts.mjs';
 import { ORIGINAL_INTERFACE } from '../data/interface.mjs';
 import { rasterLine, ropeCurve, rasterPolygon } from './raster.mjs';
@@ -9,12 +8,12 @@ export class SpriteRenderer {
     constructor(
         context,
         resources,
-        { scalingAlgorithm = 'original', ropeAntialiasing = false } = {},
+        { scalingAlgorithm = 'original', ropeAntialiasing = false, rasterCache = null } = {},
     ) {
         this.context = context;
         this.resources = resources;
         this.ropeAntialiasing = ropeAntialiasing;
-        this.rasters = new RasterCache(scalingAlgorithm);
+        this.rasters = rasterCache ?? new RasterCache(scalingAlgorithm);
         this.mirroredImages = new WeakMap();
         this.ropeLengths = new RopeLengths((part) => this.attachmentOrigin(part));
     }
@@ -37,7 +36,14 @@ export class SpriteRenderer {
         frameIndex,
         x,
         y,
-        { flipX = false, flipY = false, scale = 1, width = null, height = null } = {},
+        {
+            flipX = false,
+            flipY = false,
+            scale = 1,
+            width = null,
+            height = null,
+            pixelSnap = true,
+        } = {},
     ) {
         const shape = this.resources.shape(type);
         const frame = shape.frames[frameIndex];
@@ -48,8 +54,8 @@ export class SpriteRenderer {
         const context = this.context;
         context.save();
         context.translate(
-            Math.round(x) + (flipX ? width : 0),
-            Math.round(y) + (flipY ? height : 0),
+            (pixelSnap ? Math.round(x) : x) + (flipX ? width : 0),
+            (pixelSnap ? Math.round(y) : y) + (flipY ? height : 0),
         );
         context.scale(flipX ? -1 : 1, flipY ? -1 : 1);
         context.drawImage(this.rasters.frame(shape, frameIndex), 0, 0, width, height);
@@ -133,7 +139,10 @@ export class SpriteRenderer {
         return { x, y, width, height };
     }
 
-    world(world, { clip = null, offsetX = 0, offsetY = 0, projection = null } = {}) {
+    world(
+        world,
+        { clip = null, offsetX = 0, offsetY = 0, projection = null, animations = null } = {},
+    ) {
         const context = this.context;
         context.save();
         if (clip) {
@@ -145,7 +154,7 @@ export class SpriteRenderer {
         const commands = [];
         for (const [ordinal, part] of world.orderedParts.entries()) {
             if (part.appearance & Appearance.HIDDEN) continue;
-            this.commands(part, ordinal, commands);
+            this.commands(part, ordinal, commands, animations?.stateFor(part));
         }
         commands.sort((a, b) => b.layer - a.layer || b.ordinal - a.ordinal);
         for (const command of commands) {
@@ -154,7 +163,7 @@ export class SpriteRenderer {
                 // Restore the camera translation; all connection pixels are screen coordinates.
                 context.save();
                 if (!projection) context.translate(offsetX, offsetY);
-                const view = { offsetX, offsetY, projection };
+                const view = { offsetX, offsetY, projection, interpolated: world.interpolated };
                 if (command.kind === 'belt') this.belt(world, command.part, view);
                 else this.rope(world, command.part, view);
                 context.restore();
@@ -178,7 +187,10 @@ export class SpriteRenderer {
                     context.rect(-1000, -1000, 8000, Math.max(0, command.clipBottom + 1000));
                     context.clip();
                 }
-                this.frame(command.type, command.frame, command.x, command.y, command);
+                this.frame(command.type, command.frame, command.x, command.y, {
+                    ...command,
+                    pixelSnap: !world.interpolated,
+                });
                 if (command.clipBottom !== undefined) context.restore();
             }
             if (!projection && world.runtimeOrder && command.type === PartType.MAGNIFYING_GLASS) {
@@ -189,7 +201,7 @@ export class SpriteRenderer {
         context.restore();
     }
 
-    commands(part, ordinal, commands) {
+    commands(part, ordinal, commands, state = part.state) {
         // 1078:0f7b / type 49: only a moving rope endpoint, with no sprite of its own.
         if (part.type === PartType.SEVERED_ROPE) return;
         const definition = partDefinition(part.type);
@@ -245,9 +257,9 @@ export class SpriteRenderer {
             }
             return;
         }
-        const layers = definition.layers?.[part.state];
-        const offset = definition.offsets?.[part.state] ?? [0, 0];
-        const frames = layers ?? [[definition.layer, part.state, ...offset]];
+        const layers = definition.layers?.[state];
+        const offset = definition.offsets?.[state] ?? [0, 0];
+        const frames = layers ?? [[definition.layer, state, ...offset]];
         for (const [layer, originalFrame, localX, localY] of frames) {
             let frame = originalFrame;
             let flipX = !!(part.appearance & Appearance.FLIP_X);
@@ -307,14 +319,31 @@ export class SpriteRenderer {
         rasterLine(x1, y1, x2, y2, (x, y) => this.context.fillRect(x, y, 1, 1));
     }
 
-    connectionLine(x1, y1, x2, y2, sag = 0) {
+    connectionLine(x1, y1, x2, y2, sag = 0, interpolated = false) {
         const trace = (line) => {
             // Preserve the original fixed-point samples, also in projected previews.
-            if (sag > 0) ropeCurve(x1, y1, x2, y2, sag, line);
+            if (sag > 0 && interpolated && this.ropeAntialiasing) {
+                // Keep subpixel endpoints for smooth drawing, with the same 16-segment curve.
+                const controlX = (x1 + x2) / 2,
+                    controlY = (y1 + y2) / 2 + sag;
+                let previousX = x1,
+                    previousY = y1;
+                for (let step = 1; step <= 16; step++) {
+                    const t = step / 16,
+                        remaining = 1 - t;
+                    const x =
+                        remaining * remaining * x1 + 2 * remaining * t * controlX + t * t * x2;
+                    const y =
+                        remaining * remaining * y1 + 2 * remaining * t * controlY + t * t * y2;
+                    line(previousX, previousY, x, y);
+                    previousX = x;
+                    previousY = y;
+                }
+            } else if (sag > 0) ropeCurve(x1, y1, x2, y2, sag, line);
             else line(x1, y1, x2, y2);
         };
         if (!this.ropeAntialiasing) {
-            trace((...points) => this.pixelLine(...points));
+            trace((...points) => this.pixelLine(...points.map(Math.round)));
             return;
         }
         const context = this.context;
@@ -339,12 +368,17 @@ export class SpriteRenderer {
             const start = this.connectionPoint(segment.start, view);
             const end = this.connectionPoint(segment.end, view);
             // The original preview passes slack unchanged after projecting endpoints.
-            this.connectionLine(start.x, start.y, end.x, end.y, segment.sag);
+            this.connectionLine(start.x, start.y, end.x, end.y, segment.sag, view.interpolated);
             if (!view.projection) {
                 // 1060:2d4d..2da4: original rope-knot bitmap; none on pulleys/broken ends.
                 for (const [index, point] of [start, end].entries()) {
-                    if (segment.knots[index])
-                        this.frame(PartType.ROPE, 0, point.x - 5, point.y - 2);
+                    if (segment.knots[index]) {
+                        if (view.interpolated)
+                            this.frame(PartType.ROPE, 0, point.x - 5, point.y - 2, {
+                                pixelSnap: false,
+                            });
+                        else this.frame(PartType.ROPE, 0, point.x - 5, point.y - 2);
+                    }
                 }
             }
         }
@@ -358,9 +392,9 @@ export class SpriteRenderer {
         }
     }
 
-    selectionBounds(world, part) {
+    selectionBounds(world, part, end = 1) {
         if (part.type === PartType.BELT) {
-            const last = world.part(part.belt?.[1]);
+            const last = world.part(part.belt?.[end]);
             if (!last) return this.bounds(part);
             const anchor = beltAnchor(world, last, (part) => this.attachmentOrigin(part));
             return {
@@ -372,16 +406,16 @@ export class SpriteRenderer {
         }
         if (part.type === PartType.ROPE) {
             const connection = part.ropes[0].connection;
-            const last = world.part(connection?.parts[1]);
+            const last = world.part(connection?.parts[end]);
             if (!last) return this.bounds(part);
             const origin = this.attachmentOrigin(last);
-            const point = last.ropes[connection.slots[1]].position;
+            const point = last.ropes[connection.slots[end]].position;
             return { x: origin.x + point[0] - 8, y: origin.y + point[1] - 4, width: 16, height: 8 };
         }
         return this.bounds(part);
     }
 
-    hit(world, x, y, { connections = !world.runtimeOrder } = {}) {
+    hit(world, x, y) {
         let fallback = null;
         for (const part of world.orderedParts) {
             if (part.appearance & Appearance.HIDDEN) continue;
@@ -394,55 +428,8 @@ export class SpriteRenderer {
                 y >= bounds.y + bounds.height
             )
                 continue;
-            let selected = part;
-            if (connections) {
-                const origin = this.attachmentOrigin(part);
-                const belt = world.visibleParts.find(
-                    (p) => p.type === PartType.BELT && p.belt?.includes(part.id),
-                );
-                const shaft = beltAnchor(world, part, () => origin);
-                const shaftX = shaft.x;
-                const shaftY = shaft.y;
-                const shaftHeight = part.height >> 1 < shaft.width ? 10 : shaft.width;
-                if (
-                    belt &&
-                    shaftX < x &&
-                    x < shaftX + shaft.width &&
-                    shaftY < y &&
-                    y < shaftY + shaftHeight
-                ) {
-                    if (belt.belt[0] === part.id) belt.belt.reverse();
-                    selected = belt;
-                } else if (part.type !== PartType.PULLEY) {
-                    for (let slot = 0; slot < 2; slot++) {
-                        const rope = world.visibleParts.find(
-                            (p) =>
-                                p.type === PartType.ROPE &&
-                                p.ropes[0].connection?.parts.some(
-                                    (id, i) =>
-                                        id === part.id && p.ropes[0].connection.slots[i] === slot,
-                                ),
-                        );
-                        const point = part.ropes[slot].position;
-                        const anchorX = origin.x + point[0];
-                        const anchorY = origin.y + point[1];
-                        if (
-                            rope &&
-                            anchorX - 8 < x &&
-                            x < anchorX + 8 &&
-                            anchorY - 4 < y &&
-                            y < anchorY + 4
-                        ) {
-                            if (rope.ropes[0].connection.parts[0] === part.id)
-                                reverseRope(world, rope);
-                            selected = rope;
-                            break;
-                        }
-                    }
-                }
-            }
-            if (!(selected.flags & 0x8000) && !(selected.properties & 0x40)) return selected;
-            fallback = selected;
+            if (!(part.flags & 0x8000) && !(part.properties & 0x40)) return part;
+            fallback = part;
         }
         return fallback;
     }

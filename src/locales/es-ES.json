@@ -68,9 +68,7 @@
         "gameMenu": "Menú del juego",
         "gameCanvas": "Juego The Even More Incredible Machine",
         "canvasUnsupported": "Este juego requiere un navegador compatible con Canvas 2D.",
-        "physicsMode": "Modo de física",
-        "physicsOriginal": "Original (18,18 Hz)",
-        "physicsEnhanced": "Mejorado (60 Hz, experimental)",
+        "smoothAnimations": "Animaciones fluidas",
         "about": "Acerca de",
         "viewProject": "Ver proyecto en GitHub"
     },
@@ -192,7 +190,7 @@
             "objective": "Haz que la pelota de béisbol se caiga de la parte inferior de la pantalla."
         },
         "30": {
-            "title": "POP TODOS LOS GLOBOS",
+            "title": "ESTALLA TODOS LOS GLOBOS",
             "objective": "Tu objetivo es hacer estallar ambos globos."
         },
         "31": {
@@ -204,12 +202,12 @@
             "objective": "Tu objetivo es disparar las cinco armas."
         },
         "33": {
-            "title": "ADIÓS A LOS GLOBOS",
+            "title": "ADIÓS AL GLOBO",
             "objective": "Explota el globo."
         },
         "34": {
-            "title": "POP SE VA LA COMADREJA",
-            "objective": "Debes hacer que salte la caja sorpresa."
+            "title": "¡SORPRESA!",
+            "objective": "Debes hacer que el payaso salte de la caja sorpresa."
         },
         "35": {
             "title": "¡WHEEEEEE!",

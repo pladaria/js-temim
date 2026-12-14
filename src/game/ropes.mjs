@@ -183,6 +183,11 @@ export class Ropes {
         return target.behavior.pull?.(this.runtime, source, target, slot, flags, mass, force) ?? 0;
     }
 
+    massTransfer(line, index, excess, mass, otherMass) {
+        const numerator = Math.abs(excess) * (mass - otherMass);
+        return Math.max(1, Math.trunc((numerator + mass) / mass));
+    }
+
     constrain(body) {
         const runtime = this.runtime;
         const line = this.line(body);
@@ -212,12 +217,7 @@ export class Ropes {
         ) {
             let transfer = Math.min(
                 Math.abs(line.lengths[otherIndex]),
-                Math.max(
-                    1,
-                    Math.trunc(
-                        (Math.abs(excess) * (body.mass - other.mass) + body.mass) / body.mass,
-                    ),
-                ),
+                this.massTransfer(line, index, excess, body.mass, other.mass),
             );
             if (transfer) {
                 line.lengths[otherIndex] -= transfer;
@@ -263,8 +263,6 @@ export class Ropes {
         );
         runtime.refreshShape(body);
         // 10a8:41dd / 3c6d assigns a quantized velocity after the integer projection.
-        // Keep this discrete response in native units: dividing by a fine time step
-        // amplifies a one-pixel correction into an artificial sideways impulse.
         body.velocityX = (body.x - body.previousX) * POSITION_SCALE;
         runtime.clampVelocity(body);
         // This is an X comparison in the Windows code, even when the pull is vertical.
@@ -279,10 +277,7 @@ export class Ropes {
                     else if (slot !== 0 && other.part.state > 0) drive = -1;
                 } else if (slot === 0 && other.part.state > 0) drive = -1;
                 else if (slot !== 0 && other.part.state < 2) drive = 1;
-                if (runtime.requestUpdate(body, other)) {
-                    other.part.secondaryState = drive;
-                    other.force = body.force;
-                }
+                runtime.requestUpdate(body, other, drive);
             } else this.pull(body, other, 0, flags);
         }
         return true;

@@ -1,3 +1,4 @@
+import { EXTRA_EFFECT_FILES } from './data/extra-audio.mjs';
 import { PrsArchive } from './io/prs.mjs';
 import { decodeBitmap, decodeShapeTable } from './io/bitmap.mjs';
 import { decodePuzzle } from './io/puzzle.mjs';
@@ -9,6 +10,7 @@ export class Resources {
         this.baseUrl = baseUrl;
         this.fetch = fetchResource;
         this.shapes = new Map();
+        this.encodedEffects = new Map();
     }
 
     async bytes(name) {
@@ -19,10 +21,14 @@ export class Resources {
     }
 
     async load() {
-        const [gameBytes, graphicsBytes] = await Promise.all([
+        const [gameBytes, graphicsBytes, ...extraSounds] = await Promise.all([
             this.bytes('TIMWIN.PRS'),
             this.bytes('TIM256.PRS'),
+            ...Object.values(EXTRA_EFFECT_FILES).map((url) => this.bytes(url)),
         ]);
+        Object.keys(EXTRA_EFFECT_FILES).forEach((id, index) => {
+            this.encodedEffects.set(id, extraSounds[index]);
+        });
         this.game = new PrsArchive(gameBytes, 'TIMWIN.PRS');
         this.graphics = new PrsArchive(graphicsBytes, 'TIM256.PRS');
         this.puzzles = this.game.entries

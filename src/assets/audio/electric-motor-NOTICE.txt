@@ -1,0 +1,13 @@
+Electric motor
+
+Author: Nox_Sound
+Original title: Machine_Motor_Pump_Idle_Engine_Stereo_01.wav
+Source: https://freesound.org/people/Nox_Sound/sounds/529216/
+License: Creative Commons CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+
+The original WAV download requires login. This port uses the public HQ MP3 preview:
+https://cdn.freesound.org/previews/529/529216_9250976-hq.mp3
+
+Converted to stereo 48 kHz Ogg Opus at 96 kbit/s variable bitrate.
+The full recording loops while at least one electric motor is running.

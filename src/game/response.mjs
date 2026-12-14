@@ -48,7 +48,7 @@ export function bounceOffSurface(body) {
     snapFractions(body);
 }
 
-export function rollOnSurface(body, timeScale = 1) {
+export function rollOnSurface(body) {
     const angle = adjustedAngle(body);
     const acceleration = body.environment.acceleration;
     const target = body.contact.target.part;
@@ -70,47 +70,23 @@ export function rollOnSurface(body, timeScale = 1) {
         Math.abs(Math.imul(c, signed(Math.imul(normal, friction) >>> 8)) >> 14) +
         (body.part.flags & 0x20 ? 32 : 2);
     const downhill = Math.imul(signed(Math.imul(s, Math.abs(acceleration)) >> 14), Math.abs(c));
-    // Rolling resistance contains a velocity-proportional term on uphill surfaces.
-    // Fractional powers of the original affine update preserve its decay per 55 ms;
-    // multiplying that term directly by dt weakens resistance at higher update rates.
-    const decay = aligned ? (Math.abs(c * s) / (16384 * 16384)) * (friction / 256) : 0;
-    const responseTime =
-        timeScale === 1
-            ? 1
-            : decay > 0
-              ? -Math.expm1(Math.log1p(-decay) * timeScale) / decay
-              : timeScale;
-    const horizontal =
-        timeScale === 1
-            ? signed(body.velocityX + signed(downhill >> 14))
-            : body.velocityX + signed(downhill >> 14) * responseTime;
-    const scaledResistance = resistance * responseTime;
+    const horizontal = signed(body.velocityX + signed(downhill >> 14));
     body.velocityX =
         horizontal < 0
-            ? Math.min(0, horizontal + scaledResistance)
-            : Math.max(0, horizontal - scaledResistance);
+            ? Math.min(0, horizontal + resistance)
+            : Math.max(0, horizontal - resistance);
     const vertical = word(angle + 0x4000) & 0x8000 ? -body.velocityX : body.velocityX;
     body.velocityY = signed(Math.imul(sine(-angle), vertical) >> 14);
     clampVelocity(body);
     body.positionY = body.y * POSITION_SCALE + (acceleration >= 0 ? POSITION_SCALE - 1 : 0);
 }
 
-function collisionCenter(body, sampleStep) {
-    return {
-        x:
-            Math.floor(body.x + (body.velocityX * sampleStep) / POSITION_SCALE) +
-            (body.part.width >> 1),
-        y:
-            Math.floor(body.y + (body.velocityY * sampleStep) / POSITION_SCALE) +
-            (body.part.height >> 1),
+export function collideMovingBodies(body, other) {
+    const firstCenter = { x: body.x + (body.part.width >> 1), y: body.y + (body.part.height >> 1) };
+    const secondCenter = {
+        x: other.x + (other.part.width >> 1),
+        y: other.y + (other.part.height >> 1),
     };
-}
-
-// sampleStep is measured in original ticks. Only the normal is sampled; collision detection,
-// velocities, masses, damping and the bodies' actual positions keep their existing rules.
-export function collideMovingBodies(body, other, sampleStep = 0) {
-    const firstCenter = collisionCenter(body, sampleStep);
-    const secondCenter = collisionCenter(other, sampleStep);
     const angle = word(
         direction(firstCenter.x - secondCenter.x, secondCenter.y - firstCenter.y) + 0xc000,
     );

@@ -4,11 +4,13 @@ import { COLLISION_BORDERS } from '../data/collision-borders.mjs';
 import { Appearance, PartType, TILED_TYPES, partDefinition } from './parts.mjs';
 import {
     between,
+    cosine,
     direction,
     extendEndpoint,
     intersection,
     quadrant,
     signed,
+    sine,
     word,
 } from './math.mjs';
 
@@ -304,9 +306,13 @@ function movementAngle(body) {
 
 // 1050:00f0 retains a compatible prior contact when moving along a surface.
 function followsPrevious(context, angle) {
-    if (!context.previous || quadrant(angle) !== quadrant(context.previous.angle)) return false;
+    return !!context.previous && compatibleSurfaceAngles(angle, context.previous.angle);
+}
+
+export function compatibleSurfaceAngles(angle, previousAngle) {
+    if (quadrant(angle) !== quadrant(previousAngle)) return false;
     let first = word(angle + 0x2000);
-    let second = word(context.previous.angle + 0x2000);
+    let second = word(previousAngle + 0x2000);
     const valid = () =>
         signed(first) >= 0 &&
         signed(first) <= 0x4000 &&
@@ -314,11 +320,11 @@ function followsPrevious(context, angle) {
         signed(second) <= 0x4000;
     if (!valid()) {
         first = word(angle + 0xa000);
-        second = word(context.previous.angle + 0xa000);
+        second = word(previousAngle + 0xa000);
         if (!valid()) return false;
     }
     return (
-        angle === context.previous.angle ||
+        angle === previousAngle ||
         first === 0x2000 ||
         second === 0x2000 ||
         (signed(first) < 0x2000 && signed(second) < 0x2000) ||
@@ -473,23 +479,7 @@ function sweepVertices(context, target, reverse) {
 }
 
 // 1050:02db. Targets follow the original static-then-moving list order.
-export function detectContacts(body, targets, recentContact = null) {
-    const retainedContact = body.contact;
-    const previousFor = (target) => {
-        if (retainedContact) return retainedContact;
-        // Fine updates can briefly leave one static support before touching the next.
-        // History classifies that transition; it never creates a contact across empty space
-        // or turns another impact on the same surface into rolling.
-        if (
-            !target ||
-            !recentContact ||
-            target.dynamic ||
-            recentContact.target.dynamic ||
-            target === recentContact.target
-        )
-            return null;
-        return recentContact;
-    };
+export function detectContacts(body, targets) {
     const context = {
         body,
         previous: body.contact,
@@ -502,12 +492,13 @@ export function detectContacts(body, targets, recentContact = null) {
     const check = (target, retained) => {
         if (
             target === body ||
+            // 1050:02db calls 1090:158b for the retained target and every new candidate.
+            (body.part.type === PartType.BUCKET && body.contents?.includes(target)) ||
             !target.border.length ||
             ignoresPhysicalContact(body.part, target.part) ||
             target.part.appearance & Appearance.HIDDEN
         )
             return;
-        context.previous = previousFor(target);
         if (overlaps(body, target) && sweepVertices(context, target, false)) {
             context.movement = movementAngle(body);
         }
@@ -520,7 +511,6 @@ export function detectContacts(body, targets, recentContact = null) {
     body.contact = context.contact;
     body.contactLeft = context.left;
     body.contactRight = context.right;
-    context.previous = previousFor(context.contact?.target);
     body.rolling = !!context.contact && followsPrevious(context, context.contact.angle);
     body.part.flags &= 0xfff8;
     if (context.contact) {

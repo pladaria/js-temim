@@ -61,14 +61,14 @@ function launchSpeed(type) {
     return 4096;
 }
 
-function intersectsLaunchEdge(source, body, line) {
+function intersectsLaunchEdge(source, body, line, position = body) {
     return body.border.some((point, index, border) => {
         const end = point.end ?? border[(index + 1) % border.length];
         return intersection(line, {
-            x1: body.x + point.x - source.x,
-            y1: body.y + point.y - source.y,
-            x2: body.x + end.x - source.x,
-            y2: body.y + end.y - source.y,
+            x1: position.x + point.x - source.x,
+            y1: position.y + point.y - source.y,
+            x2: position.x + end.x - source.x,
+            y2: position.y + end.y - source.y,
         }).intersects;
     });
 }
@@ -125,9 +125,7 @@ export const teeter = {
         } else if (edge === 6) {
             if (target.part.state === 2) return true;
         } else return true;
-        if (!runtime.requestUpdate(mover, target)) return true;
-        target.part.secondaryState = drive;
-        target.force = mover.force;
+        if (!runtime.requestUpdate(mover, target, drive)) return true;
         mover.contact = null;
         return false;
     },
@@ -149,9 +147,23 @@ export const teeter = {
                 const [x1, y1, x2, y2] = launchEdges[part.state];
                 const center = body.x + (part.width >> 1);
                 const hit = runtime.bodies
-                    .filter((target) => intersectsLaunchEdge(body, target, { x1, y1, x2, y2 }))
+                    .filter((target) =>
+                        intersectsLaunchEdge(
+                            body,
+                            target,
+                            { x1, y1, x2, y2 },
+                            runtime.mechanismPosition(target),
+                        ),
+                    )
                     .reverse();
                 for (const target of hit) {
+                    const position = runtime.mechanismPosition(target);
+                    if (position !== target) {
+                        // The native launch rays start at the preceding mechanism sample.
+                        target.x = target.previousX = position.x;
+                        target.y = position.y;
+                        target.positionX = position.positionX;
+                    }
                     const speed = launchSpeed(target.part.type);
                     const left = target.x + (target.part.width >> 1) < center;
                     target.velocityX = (left ? -1 : 1) * (speed >> 2);

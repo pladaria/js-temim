@@ -1,3 +1,4 @@
+import { ExtraEffect } from '../../data/extra-audio.mjs';
 import { Appearance, PartType } from '../parts.mjs';
 import { signed, word } from '../math.mjs';
 
@@ -53,7 +54,7 @@ export const electricMotor = {
     update(runtime, body) {
         drivePartner(runtime, body, body.part.secondaryState ? -opposite(body.part) : 0);
         if (body.part.secondaryState) {
-            runtime.loopSound(12);
+            runtime.loopSample(ExtraEffect.ELECTRIC_MOTOR_LOOP);
             body.part.state = body.part.state === 0 ? 2 : body.part.state - 1;
         }
     },
@@ -185,7 +186,7 @@ export const generator = {
         )
             body.part.secondaryState = 0;
         if (body.part.secondaryState) {
-            runtime.loopSound(12);
+            runtime.loopSample(ExtraEffect.GENERATOR_LOOP);
             const frame = body.part.state & 3;
             runtime.setState(
                 body,

@@ -68,9 +68,7 @@
         "gameMenu": "Menu do jogo",
         "gameCanvas": "Jogo The Even More Incredible Machine",
         "canvasUnsupported": "Este jogo requer um browser com suporte para Canvas 2D.",
-        "physicsMode": "Modo de física",
-        "physicsOriginal": "Original (18,18 Hz)",
-        "physicsEnhanced": "Melhorado (60 Hz, experimental)",
+        "smoothAnimations": "Animações suaves",
         "about": "Sobre",
         "viewProject": "Ver projeto no GitHub"
     },
@@ -204,12 +202,12 @@
             "objective": "O seu objetivo é disparar sobre todas as cinco armas."
         },
         "33": {
-            "title": "UM ADEUS AOS BALÕES",
+            "title": "UM ADEUS AO BALÃO",
             "objective": "Rebenta o balão."
         },
         "34": {
-            "title": "POP VAI A DOINHA",
-            "objective": "Deve fazer com que a caixa surpresa apareça."
+            "title": "SURPRESA!",
+            "objective": "Faz o palhaço saltar da caixa surpresa."
         },
         "35": {
             "title": "WHEEEEEEE!",

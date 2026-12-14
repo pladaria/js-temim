@@ -1,0 +1,16 @@
+Boxing glove punch
+
+Original title: Community kick
+Author: Sadiquecat
+Source: https://freesound.org/people/Sadiquecat/sounds/886288/
+License: Creative Commons CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Original download requires login; this port uses the public HQ MP3 preview:
+https://cdn.freesound.org/previews/886/886288_5287430-hq.mp3
+
+The complete recording is retained; the preview already starts immediately.
+Applied gain: -3.910 dB; decoded peak: -1.054 dBFS without clipping.
+Converted to mono 48 kHz Ogg Opus at 96 kbit/s variable bitrate.
+Duration: 1.290500 seconds.
+Plays once when the boxing glove starts to extend, at the original cue's animation frame.

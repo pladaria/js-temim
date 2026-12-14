@@ -1,0 +1,22 @@
+Jack-in-the-box spring and clown laugh
+
+Clown Laugh 03
+Author: alexisrivera3d
+Source: https://freesound.org/people/alexisrivera3d/sounds/808419/
+Public HQ MP3 preview: https://cdn.freesound.org/previews/808/808419_12674763-hq.mp3
+
+cartoon-sound-single-boing
+Author: sdroliasnick
+Source: https://freesound.org/people/sdroliasnick/sounds/731262/
+Public HQ MP3 preview: https://cdn.freesound.org/previews/731/731262_15869491-hq.mp3
+
+Both recordings: Creative Commons CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+Original downloads require login; this port uses the public HQ MP3 previews above.
+
+Removed leading silence: 1.708 ms from the laugh and 0.188 ms from the spring recording.
+The recordings already start almost immediately. Each trimmed onset has a 0.25 ms fade in.
+Mixed in mono with both onsets at time zero; both complete tails are retained.
+Applied shared gain: -3.546 dB; decoded peak: -1.053 dBFS.
+Converted to mono 48 kHz Ogg Opus at 96 kbit/s variable bitrate.
+Duration: 3.442 seconds. Plays once when the clown begins to emerge.

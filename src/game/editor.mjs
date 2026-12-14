@@ -43,8 +43,8 @@ export class Editor {
         );
     }
 
-    checkpoint() {
-        this.history.push(this.world.snapshot());
+    checkpoint(snapshot = this.world.snapshot()) {
+        this.history.push(snapshot);
         if (this.history.length > HISTORY_LIMIT) this.history.shift();
         this.future.length = 0;
     }
@@ -75,6 +75,15 @@ export class Editor {
         this.world.restore(this.future.pop());
         this.selection = null;
         return true;
+    }
+
+    previewPlacement(source, x, y) {
+        const part = structuredClone(source);
+        Object.assign(part, { x, y, group: 'placed' });
+        resetDesignPart(part, this.options.frameSize);
+        this.constrain(part);
+        const visibleParts = [...this.world.visibleParts, part];
+        return { part, valid: validPlacement({ visibleParts }, part) };
     }
 
     place(inventoryId, x, y) {
@@ -221,11 +230,12 @@ export class Editor {
         this.resizing = null;
     }
 
-    beginConnection(id) {
+    beginConnection(id, end = 1) {
         this.connection?.cancel();
         const part = this.world.part(id);
         if (!part || ![PartType.BELT, PartType.ROPE].includes(part.type)) return false;
-        this.connection = new ConnectionEditor(this, part);
+        if (part.group !== 'inventory' && !this.editable(part)) return false;
+        this.connection = new ConnectionEditor(this, part, end);
         this.selection = part.id;
         return true;
     }
@@ -262,6 +272,8 @@ export class Editor {
         this.checkpoint();
         if ([PartType.TEETER_TOTTER, PartType.LIGHT_BULB].includes(part.type))
             part.state = part.state === 0 ? 2 : 0;
+        // 1080:1427: both incline handles invoke the same horizontal flip callback.
+        else if (part.type === PartType.INCLINE) part.appearance ^= Appearance.FLIP_X;
         else if (part.type === PartType.CURVED_PIPE) part.state ^= vertical ? 2 : 1;
         else part.appearance ^= vertical ? Appearance.FLIP_Y : Appearance.FLIP_X;
         resetDesignPart(part, this.options.frameSize);

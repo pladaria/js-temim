@@ -68,9 +68,7 @@
         "gameMenu": "ゲームメニュー",
         "gameCanvas": "さらに信じられないほどのマシン ゲーム",
         "canvasUnsupported": "このゲームには Canvas 2D をサポートするブラウザが必要です。",
-        "physicsMode": "物理演算モード",
-        "physicsOriginal": "オリジナル（18.18 Hz）",
-        "physicsEnhanced": "改良版（60 Hz、実験的）",
+        "smoothAnimations": "滑らかなアニメーション",
         "about": "このゲームについて",
         "viewProject": "GitHub でプロジェクトを見る"
     },
@@ -208,8 +206,8 @@
             "objective": "風船を割ります。"
         },
         "34": {
-            "title": "ポップがイタチに乗る",
-            "objective": "びっくり箱を出現させる必要があります。"
+            "title": "びっくり！",
+            "objective": "びっくり箱からピエロを飛び出させよう。"
         },
         "35": {
             "title": "うぇぇぇぇぇ！",

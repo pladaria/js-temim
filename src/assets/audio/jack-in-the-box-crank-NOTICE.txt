@@ -1,0 +1,16 @@
+Jack-in-the-box crank
+
+Author: KVV_Audio
+Original title: MECHRolr_Rotation Of The Metal Wheel 03_KVV_FREE
+Source: https://freesound.org/people/KVV_Audio/sounds/730336/
+License: Creative Commons CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+
+The original WAV download requires login. This port uses the public HQ MP3 preview:
+https://cdn.freesound.org/previews/730/730336_12846320-hq.mp3
+
+The first 2.9 seconds are retained, giving 260 ms beyond the normal 2.64-second winding phase.
+Applied gain: +3.124 dB; decoded peak measured -0.967 dBFS without clipping.
+Applied 5 ms fades at each edge to soften repeated playback boundaries.
+Converted to mono 48 kHz Ogg Opus at 96 kbit/s variable bitrate.
+Playback stops when winding stops or the clown springs out.

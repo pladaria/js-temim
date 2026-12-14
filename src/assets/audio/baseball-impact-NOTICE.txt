@@ -1,0 +1,15 @@
+Baseball impact
+
+Author: SocializedArtist45
+Original title: Baseball Hitting Glove.wav
+Source: https://freesound.org/people/SocializedArtist45/sounds/266594/
+License: Creative Commons Attribution 3.0 Unported (CC BY 3.0)
+https://creativecommons.org/licenses/by/3.0/
+
+The original WAV download requires login. This port uses the public HQ MP3 preview:
+https://cdn.freesound.org/previews/266/266594_4969808-hq.mp3
+
+Removed 166 ms of leading silence, keeping 2 ms before the impact.
+Applied gain: -3.883 dB; decoded peak measured -1.035 dBFS without clipping.
+Converted to mono 48 kHz Ogg Opus at 96 kbit/s variable bitrate.
+Playback volume follows impact strength; weak or rolling contacts are silent.

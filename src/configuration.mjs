@@ -11,10 +11,12 @@ export const configuration = Object.freeze({
     ropeAntialiasing: true,
     // Smooth the final canvas when fitting it to the viewport.
     smoothing: true,
-    // Nominal 55 ms message-clock quantum; original-runtime pacing still needs comparison.
-    updatesPerSecond: 1000 / 55,
-    // Saved menu choice takes precedence; enhanced physics is experimental.
-    physicsMode: 'enhanced',
+    // Gameplay playback multiplier. Use 1 for the original pace.
+    simulationSpeed: 1.2,
+    // Repeating sprite animations use real time, independently of simulationSpeed.
+    spriteAnimationFps: 15,
+    // Interpolate drawing between original 55 ms physics updates; saved choice wins.
+    smoothAnimations: true,
     // Keep physics running after victory; zero shows the summary immediately.
     completionDelaySeconds: 1.5,
 });

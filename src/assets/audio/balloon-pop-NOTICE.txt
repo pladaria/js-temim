@@ -1,0 +1,16 @@
+Balloon pop
+
+Original title: balonexplose1.wav
+Author: lematt
+Source: https://freesound.org/people/lematt/sounds/54874/
+License: Creative Commons CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Original download requires login; this port uses the public HQ MP3 preview:
+https://cdn.freesound.org/previews/54/54874_187468-hq.mp3
+
+Removed 0.542 ms of leading silence; the full reverberation tail is retained.
+Applied gain: -1.410 dB; decoded peak: -1.004 dBFS without clipping.
+Applied a 3 ms fade at the end to avoid a playback discontinuity.
+Converted to mono 48 kHz Ogg Opus at 96 kbit/s variable bitrate.
+Duration: 0.858604 seconds. Plays once when the balloon begins to pop.

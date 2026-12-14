@@ -1,10 +1,11 @@
 import { bindConnections } from './connections.mjs';
 import { orderParts } from './ordering.mjs';
+import { normalizePartOrientation } from './parts.mjs';
 
 export class World {
     constructor(puzzle) {
         this.puzzle = puzzle;
-        this.parts = structuredClone(puzzle.parts);
+        this.parts = structuredClone(puzzle.parts).map(normalizePartOrientation);
         bindConnections(this.parts);
         this.ticks = 0;
         this.beltAnchors = null;
@@ -31,7 +32,7 @@ export class World {
     }
 
     restore(parts) {
-        this.parts = structuredClone(parts);
+        this.parts = structuredClone(parts).map(normalizePartOrientation);
         bindConnections(this.parts);
         this.ticks = 0;
         this.beltAnchors = null;
