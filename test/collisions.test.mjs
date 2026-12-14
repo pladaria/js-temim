@@ -128,6 +128,10 @@ test(
                     angle,
                     body.border.length,
                     switchCase ? -4 : target.border.length,
+                    part.designWidth,
+                    part.designHeight,
+                    targetPart.designWidth,
+                    targetPart.designHeight,
                     ...body.border.flatMap(({ x, y }) => [x, y]),
                     ...targetPoints.flat(),
                 ];
@@ -141,7 +145,71 @@ test(
                     Number(body.rolling),
                     Number(body.contactLeft),
                     Number(body.contactRight),
+                    body.contact?.borderIndex ?? -1,
                 ]);
+            }
+            // 1050:0550/08fe at native ticks 128/129 of the supplied puzzle-29 design.
+            // Render bounds and factory-center bounds are passed independently to the oracle.
+            for (const [x, y, px, py, prior, priorAngle, result] of [
+                [350, 165, 353, 160, 0, 0, [352, 161, 62992, 0, 1, 0, 0]],
+                [350, 161, 352, 161, 1, 62992, [350, 160, 57968, 1, 1, 0, 0]],
+            ]) {
+                const part = createPart(PartType.CANNONBALL, 0, x, y);
+                Object.assign(part, { width: 24, height: 23, designWidth: 24, designHeight: 23 });
+                const ramp = createPart(PartType.INCLINE, 1, 296, 168);
+                Object.assign(ramp, {
+                    state: 3,
+                    width: 64,
+                    height: 32,
+                    designWidth: 64,
+                    designHeight: 32,
+                });
+                const target = { part: ramp, x: ramp.x, y: ramp.y, border: collisionBorder(ramp) };
+                const body = {
+                    part,
+                    x,
+                    y,
+                    previousX: px,
+                    previousY: py,
+                    border: collisionBorder(part),
+                    contact: prior ? { target, angle: priorAngle } : null,
+                };
+                inputs.push(
+                    [
+                        x,
+                        y,
+                        px,
+                        py,
+                        24,
+                        23,
+                        296,
+                        168,
+                        64,
+                        32,
+                        prior,
+                        priorAngle,
+                        body.border.length,
+                        target.border.length,
+                        23,
+                        23,
+                        64,
+                        32,
+                        ...body.border.flatMap(({ x, y }) => [x, y]),
+                        ...target.border.flatMap(({ x, y }) => [x, y]),
+                    ].join(' '),
+                );
+                detectContacts(body, [target, body]);
+                const actual = [
+                    body.x,
+                    body.y,
+                    body.contact?.angle ?? -1,
+                    Number(body.rolling),
+                    Number(body.contactLeft),
+                    Number(body.contactRight),
+                    body.contact?.borderIndex ?? -1,
+                ];
+                assert.deepEqual(actual, result, 'Native endpoint frame');
+                cases.push(actual);
             }
             assert.ok(switchContacts > 10, 'Exercise actual switch contacts');
             const process = spawnSync(binary, [], {

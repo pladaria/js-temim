@@ -1,0 +1,97 @@
+{
+    "changes": [
+        {
+            "id": 25,
+            "fields": {
+                "group": "placed",
+                "y": 56
+            }
+        },
+        {
+            "id": 26,
+            "fields": {
+                "group": "placed",
+                "state": 2,
+                "x": 280,
+                "y": 104,
+                "ropes": [
+                    {
+                        "position": [6, 3],
+                        "connection": null
+                    },
+                    {
+                        "position": [74, 27],
+                        "connection": null
+                    }
+                ]
+            }
+        },
+        {
+            "id": 27,
+            "fields": {
+                "group": "placed",
+                "x": 184,
+                "y": 152
+            }
+        },
+        {
+            "id": 28,
+            "fields": {
+                "group": "placed",
+                "y": 248
+            }
+        },
+        {
+            "id": 29,
+            "fields": {
+                "group": "placed",
+                "state": 2,
+                "x": 280,
+                "y": 200,
+                "ropes": [
+                    {
+                        "position": [6, 3],
+                        "connection": null
+                    },
+                    {
+                        "position": [74, 27],
+                        "connection": null
+                    }
+                ]
+            }
+        },
+        {
+            "id": 30,
+            "fields": {
+                "group": "placed",
+                "state": 2,
+                "x": 280,
+                "y": 296,
+                "ropes": [
+                    {
+                        "position": [6, 3],
+                        "connection": null
+                    },
+                    {
+                        "position": [74, 27],
+                        "connection": null
+                    }
+                ]
+            }
+        },
+        {
+            "id": 31,
+            "fields": {
+                "x": 488,
+                "y": 296
+            }
+        },
+        {
+            "id": 32,
+            "fields": {
+                "x": 168,
+                "y": 280
+            }
+        }
+    ]
+}

@@ -103,8 +103,17 @@ test('the title ball rebounds from the same corner and closes scissors on its fi
         const ball = demo.simulation.bodies.find((body) => body.part.type === T.BASEBALL);
         const scissors = demo.simulation.targets.find((body) => body.part.type === T.SCISSORS);
         let impact = null;
+        let cornerTick = null;
         for (let step = 0; demo.index === 0 && step < 1000; step++) {
             demo.update();
+            if (
+                cornerTick === null &&
+                ball.contact?.target.part.type === T.INCLINE &&
+                ball.contact.borderIndex === 2
+            ) {
+                assert.ok(ball.velocityY > 0, 'The underside corner must deflect the ball down');
+                cornerTick = demo.world.ticks;
+            }
             if (!impact && ball.contact?.target === scissors)
                 impact = {
                     edge: ball.contact.borderIndex,
@@ -116,7 +125,8 @@ test('the title ball rebounds from the same corner and closes scissors on its fi
                 assert.ok(impact, mode);
                 assert.equal(impact.edge, 0, mode);
                 assert.ok(demo.world.ticks - impact.tick <= 1, mode);
-                results.push({ ...impact, closedAt: demo.world.ticks });
+                assert.notEqual(cornerTick, null, mode);
+                results.push({ ...impact, flightTicks: demo.world.ticks - cornerTick });
                 break;
             }
         }
@@ -124,7 +134,8 @@ test('the title ball rebounds from the same corner and closes scissors on its fi
     assert.equal(results.length, 2);
     assert.ok(Math.abs(results[0].x - results[1].x) <= 2);
     assert.ok(Math.abs(results[0].y - results[1].y) <= 2);
-    assert.ok(Math.abs(results[0].closedAt - results[1].closedAt) <= 2);
+    // Compare the local flight, since earlier actors control when the cannon/glove fires.
+    assert.ok(Math.abs(results[0].flightTicks - results[1].flightTicks) <= 2);
 });
 
 test('a trampoline hit between logic ticks retains the first full compression interval', () => {

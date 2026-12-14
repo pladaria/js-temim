@@ -12,6 +12,7 @@ const types = new Map([
     ['.json', 'application/json; charset=utf-8'],
     ['.svg', 'image/svg+xml'],
     ['.png', 'image/png'],
+    ['.opus', 'audio/ogg'],
 ]);
 
 export function createDevelopmentServer() {

@@ -23,10 +23,11 @@ instruction addresses or dispatch keys. Windows and x86 are not emulated.
 - Placement checks, screen-relative mechanism grids, movable-part pixel positioning, flips, resize
   handles, undo/redo, and freeform locking. Connection tools can route through pulleys and reconnect
   existing ends. Loading a TIM reconstructs shared ownership from its indexed records.
-- Original PCM effects and MIDI events. Effects retain their samples, sample rates, logical-ID
-  mapping and single-channel interruption. MIDI is synthesized in JavaScript with SpessaSynth and an
-  optimized GeneralUser GS SoundFont, using an audio-thread sample clock. See
-  [audio-reference.md](audio-reference.md) for the subset and validation details.
+- Original PCM effects and MIDI events. Effects retain their samples, sample rates and logical-ID
+  mapping. Distinct effects mix, and conveyors loop their complete sample while running. Basketball
+  impacts use an additional CC BY 4.0 recording credited in the README. MIDI is synthesized in
+  JavaScript with SpessaSynth and an optimized GeneralUser GS SoundFont, using an audio-thread
+  sample clock. See [audio-reference.md](audio-reference.md) for the subset and validation details.
 - `.TIM` import/export and localStorage at `js-temim:save:v1`. Progress, score, designs, freeform
   environment/description settings and preferences are stored separately. Older machine arrays
   remain readable.
@@ -62,6 +63,11 @@ Direct comparison with a running Win16 original has not been performed. In parti
 The [part geometry audit](part-geometry-reference.md) records the source rules for internal
 connection records, temporary effects, sprite aliases and collision outlines across all 66 types.
 
+The [original physics audit](original-physics-audit.md) checks the relevant 18 Hz motion, collision,
+surface response, bucket and rope rules against the original routines. Independent C checks include
+normal/edge selection and explicit endpoint frames. Code equivalence is the reference criterion for
+those audited rules; whole-game equivalence is not inferred from them.
+
 ## Experimental 60 Hz mode
 
 The Speed menu offers original physics and enhanced physics (experimental, enabled by default). The
@@ -73,6 +79,28 @@ motion integration, collision sweeps, rope constraints and contact responses at 
 second. Velocities keep their original units; displacement, gravity and rolling resistance account
 for the shorter time step. Mechanisms, animation frames, sounds and goal counters remain on the
 nominal 55 ms clock. Discrete animation frames are not interpolated.
+
+Queued teeter reactions retain the original phase ordering (`1080:1464`, `10a8:4509`): mechanisms
+update before motion and contacts. A request discovered between native clock boundaries must wait
+until the update after its containing contact tick. It cannot run early through the ordinary
+mechanism pass either. The supplied puzzle-27 layout therefore fires both guns on cycle 20 and
+misses the left balloon in both modes; its free-falling balloons already match at common times.
+
+Repeated fine contacts with a yielding teeter are coalesced by mechanism and native cycle, retaining
+the strongest mover and its requested direction (`10a8:4509`, `10d0:0000`). A later cycle cannot
+overwrite or postpone an eligible reaction; obsolete pushes at an end stop are ignored. Released
+support pointers remain released between callbacks instead of becoming artificial rolling contacts.
+
+Teeter launch selection and its collision rays (`10d0:0240`, `1090:1289`) use passengers at the
+preceding mechanism sample, including their fractional horizontal position. Original mechanisms run
+before that tick's motion; testing already-advanced fine-step positions can miss a passenger or
+launch the wrong ball. The supplied puzzle-28 design fills all six pots in both modes and its
+bowling ball retains the native rebound range. Motion still updates at 60 Hz.
+
+New gun bullets and cannonballs (`1078:1b3e`, `1048:125a`) receive the original birth update's
+motion plus the fine clock's overshoot on their first sweep, including gravity. Subsequent motion
+uses the normal fine step. Delaying the reaction without retaining that birth movement made shots
+lag behind their original trajectories. Unrelated spawns do not receive this adjustment.
 
 Free motion preserves the original updated-velocity integration: each substep adds the missing
 `deltaVelocity * (1 - timeScale) / 2` displacement when unconstrained. Only actual continuous

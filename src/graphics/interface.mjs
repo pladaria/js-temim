@@ -1,4 +1,5 @@
 import { ORIGINAL_INTERFACE } from '../data/interface.mjs';
+import { MachinePreview } from './machine-preview.mjs';
 import { PUZZLE_LIST } from '../input/puzzle-list.mjs';
 import {
     texts as TEXT,
@@ -45,6 +46,7 @@ export class InterfaceRenderer {
         this.panelLabels = new Map();
         this.waveImages = new Map();
         this.paragraphLayouts = new Map();
+        this.preview = new MachinePreview(sprites, renderScale);
     }
 
     begin() {
@@ -376,6 +378,27 @@ export class InterfaceRenderer {
         this.score(app);
     }
 
+    connectionTargets(connection, targets, hovered, camera) {
+        if (!connection) return;
+        this.clip(PLAYFIELD.left, PLAYFIELD.top, 560, 352, () => {
+            for (const target of targets) {
+                const active = target === hovered;
+                if (connection.first && !active) continue;
+                const x = target.x - camera.x;
+                const y = target.y - camera.y;
+                this.context.beginPath();
+                this.context.arc(x, y, active ? 5 : 3, 0, Math.PI * 2);
+                this.context.strokeStyle = COLOR[0];
+                this.context.lineWidth = 3;
+                this.context.stroke();
+                this.context.strokeStyle = COLOR[active ? 10 : 14];
+                this.context.lineWidth = 1;
+                this.context.stroke();
+                if (active) this.fill(x - 1, y - 1, 2, 2, COLOR[10]);
+            }
+        });
+    }
+
     connectionTool(connection, pointer) {
         if (!connection || connection.last || !pointer.inside) return;
         // Connection records have no body sprite; carry their original drawer icon instead.
@@ -518,14 +541,7 @@ export class InterfaceRenderer {
             68,
             { lineSpacing: 2 },
         );
-        const extent = Math.max(...(puzzle.scrollLimits ?? [-8, -8]));
-        const scale = Math.trunc(262144 / (extent + 560));
-        this.sprites.world(app.world, {
-            clip: { left: 272, top: 72, right: 528, bottom: 232 },
-            offsetX: app.camera.x,
-            offsetY: app.camera.y,
-            projection: { x: 272, y: 72, scale },
-        });
+        this.preview.draw(this.context, app.world, { x: 272, y: 72, width: 256, height: 160 });
         this.paper(44, 66, 208, 265);
         this.panelLabel(3, TEXT.controlPanel, 83, 66);
         this.panelLabel(5, TEXT.gravity, 100, 178);

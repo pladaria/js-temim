@@ -160,6 +160,7 @@ export class Ropes {
                     for (const item of [line, second]) {
                         item.lengths = [0, 1].map((index) => this.distance(item, index).length);
                         item.owner.part.ropeLengths = item.lengths;
+                        item.transferBudgets = [];
                     }
                     return true;
                 }
@@ -181,6 +182,26 @@ export class Ropes {
         force = source.force,
     ) {
         return target.behavior.pull?.(this.runtime, source, target, slot, flags, mass, force) ?? 0;
+    }
+
+    massTransfer(line, index, excess, mass, otherMass) {
+        const numerator = Math.abs(excess) * (mass - otherMass);
+        if ((this.runtime.motionTimeScale ?? 1) === 1)
+            return Math.max(1, Math.trunc((numerator + mass) / mass));
+        // 10a8:3cc1 rounds the entire mass-weighted displacement, not just its
+        // integer part. Group fine requests in one native window so small loads
+        // do not gain extra rounding pixels and heavy loads do not lose fractions
+        // at every substep, repeatedly projecting the bucket back and stopping it.
+        const tick = this.runtime.world.ticks + (this.runtime.logicStep ? 1 : 0);
+        line.transferBudgets ??= [];
+        let budget = line.transferBudgets[index];
+        if (budget?.tick !== tick)
+            budget = line.transferBudgets[index] = { tick, weighted: 0, transferred: 0 };
+        budget.weighted += numerator / mass;
+        const total = Math.trunc(budget.weighted + 1);
+        const transfer = total - budget.transferred;
+        budget.transferred = total;
+        return transfer;
     }
 
     constrain(body) {
@@ -212,12 +233,7 @@ export class Ropes {
         ) {
             let transfer = Math.min(
                 Math.abs(line.lengths[otherIndex]),
-                Math.max(
-                    1,
-                    Math.trunc(
-                        (Math.abs(excess) * (body.mass - other.mass) + body.mass) / body.mass,
-                    ),
-                ),
+                this.massTransfer(line, index, excess, body.mass, other.mass),
             );
             if (transfer) {
                 line.lengths[otherIndex] -= transfer;
@@ -279,10 +295,7 @@ export class Ropes {
                     else if (slot !== 0 && other.part.state > 0) drive = -1;
                 } else if (slot === 0 && other.part.state > 0) drive = -1;
                 else if (slot !== 0 && other.part.state < 2) drive = 1;
-                if (runtime.requestUpdate(body, other)) {
-                    other.part.secondaryState = drive;
-                    other.force = body.force;
-                }
+                runtime.requestUpdate(body, other, drive);
             } else this.pull(body, other, 0, flags);
         }
         return true;

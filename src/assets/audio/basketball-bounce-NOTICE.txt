@@ -1,0 +1,13 @@
+Basketball bounce sound
+
+Author: andre.nascimento
+Original title: basket_ball_03_drop.wav.wav
+Source: https://freesound.org/people/andre.nascimento/sounds/51462/
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+Converted from the user-supplied WAV to mono 48 kHz Ogg Opus,
+96 kbit/s variable bitrate. Duration is preserved.
+Peak normalized to approximately -1 dBFS, re-encoded from the supplied WAV.
+Applied gain: -1.173 dB after resampling.
+Decoded Opus peak: -0.984 dBFS; no clipping detected.

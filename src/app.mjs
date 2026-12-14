@@ -3,6 +3,7 @@ import { Score } from './game/score.mjs';
 import { decodePassword, encodePassword } from './game/password.mjs';
 import { configuration } from './configuration.mjs';
 import { PuzzleList } from './input/puzzle-list.mjs';
+import { connectionTargets, nearestConnectionTarget } from './input/connection-targets.mjs';
 import { Resources } from './resources.mjs';
 import { World } from './game/world.mjs';
 import { Editor, PLAYFIELD } from './game/editor.mjs';
@@ -98,6 +99,7 @@ export class TemimApp {
         this.pointer = { x: 0, y: 0, inside: false };
         this.camera = { x: -8, y: -8 };
         this.pendingPart = null;
+        this.drawerDrag = null;
         this.hoveredPart = null;
         this.slider = null;
         this.heldButton = null;
@@ -141,28 +143,7 @@ export class TemimApp {
     installInput() {
         const options = { signal: this.abort.signal };
         this.canvas.addEventListener('pointerdown', (event) => this.pointerDown(event), options);
-        this.canvas.addEventListener(
-            'pointermove',
-            (event) => {
-                if (this.puzzleListTouch) {
-                    this.movePuzzleListTouch(event);
-                    return;
-                }
-                Object.assign(this.pointer, this.coordinates(event), { inside: true });
-                if (this.slider) this.updateSlider(this.slider);
-                if (this.editor?.resizing)
-                    this.editor.resizeTo(
-                        this.pointer.x + this.camera.x,
-                        this.pointer.y + this.camera.y,
-                    );
-                if (this.editor?.drag)
-                    this.editor.move(
-                        this.pointer.x + this.camera.x,
-                        this.pointer.y + this.camera.y,
-                    );
-            },
-            options,
-        );
+        this.canvas.addEventListener('pointermove', (event) => this.pointerMove(event), options);
         this.canvas.addEventListener(
             'pointerleave',
             () => {
@@ -170,35 +151,8 @@ export class TemimApp {
             },
             options,
         );
-        const release = (event) => {
-            if (this.puzzleListTouch) {
-                this.endPuzzleListTouch(event);
-                return;
-            }
-            const button = this.heldButton;
-            this.heldButton = null;
-            this.pressedAction = null;
-            if (
-                button &&
-                event?.type === 'pointerup' &&
-                event.button === 0 &&
-                button.screen === this.screen &&
-                button.dialog === this.dialog &&
-                !button.repeatTicks &&
-                this.ui.hit(this.pointer.x, this.pointer.y)?.action === button.action
-            )
-                this.command(button.action);
-            this.slider = null;
-            if (this.editor?.resizing) {
-                this.editor.endResize();
-                this.persistMachine();
-            }
-            if (this.editor?.drag) {
-                if (this.editor.endDrag()) this.persistMachine();
-            }
-        };
         for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) {
-            this.canvas.addEventListener(name, release, options);
+            this.canvas.addEventListener(name, (event) => this.pointerUp(event), options);
         }
         this.canvas.addEventListener('contextmenu', (event) => event.preventDefault(), options);
         this.canvas.addEventListener('dblclick', (event) => this.doubleClick(event), options);
@@ -223,7 +177,7 @@ export class TemimApp {
         window.addEventListener(
             'blur',
             () => {
-                release();
+                this.pointerUp();
                 if (this.playback === Playback.RUNNING) this.playback = Playback.PAUSED;
             },
             options,
@@ -233,8 +187,10 @@ export class TemimApp {
             () => {
                 this.accumulator = 0;
                 this.lastFrame = null;
-                if (document.hidden && this.playback === Playback.RUNNING)
-                    this.playback = Playback.PAUSED;
+                if (document.hidden) {
+                    this.audio.stopLoopEffects?.();
+                    if (this.playback === Playback.RUNNING) this.playback = Playback.PAUSED;
+                }
             },
             options,
         );
@@ -248,8 +204,188 @@ export class TemimApp {
         };
     }
 
+    updatePointer(event) {
+        const point = this.coordinates(event);
+        Object.assign(this.pointer, point, {
+            inside:
+                point.x >= 0 &&
+                point.x < this.options.width &&
+                point.y >= 0 &&
+                point.y < this.options.height,
+        });
+    }
+
+    pointerInPlayfield() {
+        const { x, y, inside } = this.pointer;
+        return (
+            inside &&
+            x >= PLAYFIELD.left &&
+            x < PLAYFIELD.right &&
+            y >= PLAYFIELD.top &&
+            y < PLAYFIELD.bottom
+        );
+    }
+
+    pointerMove(event) {
+        if (this.puzzleListTouch) {
+            this.movePuzzleListTouch(event);
+            return;
+        }
+        if (this.drawerDrag && event.pointerId !== this.drawerDrag.pointerId) return;
+        this.updatePointer(event);
+        if (this.drawerDrag) {
+            const drag = this.drawerDrag;
+            if (Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) >= 6)
+                drag.moved = true;
+            return;
+        }
+        if (this.slider) this.updateSlider(this.slider);
+        const x = this.pointer.x + this.camera.x;
+        const y = this.pointer.y + this.camera.y;
+        if (this.editor?.resizing) this.editor.resizeTo(x, y);
+        if (this.editor?.drag) this.editor.move(x, y);
+    }
+
+    pointerUp(event) {
+        if (this.puzzleListTouch) {
+            this.endPuzzleListTouch(event);
+            return;
+        }
+        if (this.drawerDrag) {
+            this.endDrawerDrag(event);
+            return;
+        }
+        if (event && event.type !== 'lostpointercapture') this.updatePointer(event);
+        const button = this.heldButton;
+        this.heldButton = null;
+        this.pressedAction = null;
+        if (
+            button &&
+            event?.type === 'pointerup' &&
+            event.button === 0 &&
+            button.screen === this.screen &&
+            button.dialog === this.dialog &&
+            !button.repeatTicks &&
+            this.pointer.inside &&
+            this.ui.hit(this.pointer.x, this.pointer.y)?.action === button.action
+        )
+            this.command(button.action);
+        this.slider = null;
+        const cancel = event?.type !== 'pointerup';
+        if (this.editor?.resizing) {
+            this.editor.endResize(cancel);
+            if (!cancel) this.persistMachine();
+        }
+        if (this.editor?.drag) {
+            if (cancel) this.editor.undo();
+            else if (this.editor.endDrag()) this.persistMachine();
+        }
+    }
+
+    beginDrawerDrag(action, event) {
+        if (this.editor.drag) this.editor.undo();
+        this.command(action);
+        if (!this.pendingPart && !this.editor.connection) return;
+        this.drawerDrag = {
+            pointerId: event.pointerId,
+            startX: event.clientX,
+            startY: event.clientY,
+            moved: false,
+            editor: this.editor,
+            connection: this.editor.connection,
+        };
+        event.preventDefault();
+        this.canvas.setPointerCapture(event.pointerId);
+    }
+
+    cancelDrawerDrag() {
+        if (!this.drawerDrag) return;
+        if (this.drawerDrag.connection === this.editor?.connection) this.editor.cancelConnection();
+        this.drawerDrag = null;
+        this.pendingPart = null;
+    }
+
+    endDrawerDrag(event) {
+        const drag = this.drawerDrag;
+        if (event && event.pointerId !== drag.pointerId) return;
+        if (
+            event?.type !== 'pointerup' ||
+            event.button !== 0 ||
+            this.screen !== Screen.MACHINE ||
+            this.playback !== Playback.STOPPED ||
+            this.dialog ||
+            this.suspended ||
+            this.editor !== drag.editor
+        ) {
+            this.cancelDrawerDrag();
+            return;
+        }
+        this.pointerMove(event);
+        if (!drag.moved) {
+            this.drawerDrag = null;
+            return;
+        }
+        if (this.pointerInPlayfield()) {
+            if (this.pendingPart) {
+                const preview = this.pendingPlacement();
+                if (preview?.valid) this.placePendingPart(preview.part.x, preview.part.y);
+            } else if (this.editor.connection) {
+                const target = this.connectionTarget();
+                if (target && this.editor.connection.attach(target.part, target.attachX)) {
+                    this.drawerDrag = null;
+                    if (!this.editor.connection) this.persistMachine();
+                    return;
+                }
+            }
+        }
+        this.cancelDrawerDrag();
+    }
+
+    pendingPlacement() {
+        if (!this.pendingPart) return null;
+        const source = this.pendingPart.freeform
+            ? createPart(this.pendingPart.type, -1, 0, 0)
+            : this.world.part(this.pendingPart.id);
+        if (!source) return null;
+        const centered = this.drawerDrag?.moved;
+        return this.editor.previewPlacement(
+            source,
+            this.pointer.x + this.camera.x - (centered ? source.width / 2 : 0),
+            this.pointer.y + this.camera.y - (centered ? source.height / 2 : 0),
+        );
+    }
+
+    placePendingPart(x, y) {
+        const part = this.pendingPart.freeform
+            ? this.editor.add(this.pendingPart.type, x, y)
+            : this.editor.place(this.pendingPart.id, x, y);
+        if (!part) return false;
+        this.pendingPart = null;
+        this.persistMachine();
+        return true;
+    }
+
+    connectionTarget(targets = this.connectionTargets()) {
+        const connection = this.editor?.connection;
+        if (!connection || !this.pointerInPlayfield()) return null;
+        const x = this.pointer.x + this.camera.x;
+        const y = this.pointer.y + this.camera.y;
+        const near = nearestConnectionTarget(targets, x, y);
+        if (near) return near;
+        const part = this.sprites.hit(this.world, x, y, { connections: false });
+        if (!connection.accepts(part, x)) return null;
+        const slot = connection.kind === PartType.ROPE ? connection.ropeSlot(part, x) : 0;
+        return targets.find((target) => target.part === part && target.slot === slot) ?? null;
+    }
+
+    connectionTargets() {
+        return connectionTargets(this.editor?.connection, (part) =>
+            this.sprites.attachmentOrigin(part),
+        );
+    }
+
     pointerDown(event) {
-        if (this.puzzleListTouch) return;
+        if (this.puzzleListTouch || this.drawerDrag) return;
         this.audio.unlock();
         Object.assign(this.pointer, this.coordinates(event), { inside: true });
         this.canvas.focus();
@@ -307,6 +443,10 @@ export class TemimApp {
         }
         const region = this.ui.hit(x, y);
         if (region) {
+            if (this.screen === Screen.MACHINE && region.action.startsWith('part:')) {
+                this.beginDrawerDrag(region.action, event);
+                return;
+            }
             if (
                 (this.screen === Screen.CONTROL_PANEL && PANEL_BUTTONS.has(region.action)) ||
                 (this.screen === Screen.PUZZLES && SELECTOR_BUTTONS.has(region.action)) ||
@@ -349,13 +489,7 @@ export class TemimApp {
         const worldX = x + this.camera.x;
         const worldY = y + this.camera.y;
         if (this.pendingPart) {
-            const part = this.pendingPart.freeform
-                ? this.editor.add(this.pendingPart.type, worldX, worldY)
-                : this.editor.place(this.pendingPart.id, worldX, worldY);
-            if (part) {
-                this.pendingPart = null;
-                this.persistMachine();
-            }
+            this.placePendingPart(worldX, worldY);
             return;
         }
         const part = this.sprites.hit(this.world, worldX, worldY, {
@@ -367,7 +501,8 @@ export class TemimApp {
             return;
         }
         if (this.editor.connection) {
-            this.editor.connection.attach(part, worldX);
+            const target = this.connectionTarget();
+            if (target) this.editor.connection.attach(target.part, target.attachX);
             if (!this.editor.connection) this.persistMachine();
             return;
         }
@@ -546,7 +681,8 @@ export class TemimApp {
         }
         if (key === 'escape') {
             event.preventDefault();
-            if (this.pendingPart) this.pendingPart = null;
+            if (this.drawerDrag) this.cancelDrawerDrag();
+            else if (this.pendingPart) this.pendingPart = null;
             else if (
                 this.screen === Screen.MACHINE ||
                 this.screen === Screen.CATALOG ||
@@ -604,6 +740,7 @@ export class TemimApp {
         }
         if (action.startsWith('part:')) {
             if (this.screen !== Screen.MACHINE || this.playback !== Playback.STOPPED) return;
+            this.editor.cancelConnection();
             const part = this.world.part(Number(action.split(':')[1]));
             if (part && [PartType.BELT, PartType.ROPE].includes(part.type)) {
                 this.editor.beginConnection(part.id);
@@ -1001,6 +1138,7 @@ export class TemimApp {
     }
 
     beginSimulation() {
+        this.cancelDrawerDrag();
         this.editor?.cancelConnection();
         if (this.editor?.drag && !this.editor.endDrag()) return false;
         if (this.screen !== Screen.MACHINE || !this.world) return false;
@@ -1084,6 +1222,7 @@ export class TemimApp {
     }
 
     stop() {
+        this.cancelDrawerDrag();
         this.editor?.cancelConnection();
         this.editor?.endResize(true);
         if (this.editor?.drag) this.editor.undo();
@@ -1242,10 +1381,13 @@ export class TemimApp {
 
     frame(timestamp) {
         if (this.graphicsLoading) {
+            this.audio?.stopLoopEffects?.();
             this.lastFrame = null;
             this.animationFrame = requestAnimationFrame(this.frame);
             return;
         }
+        if (this.suspended || this.dialog || document.hidden || this.playback === Playback.PAUSED)
+            this.audio.stopLoopEffects?.();
         if (
             this.screen === Screen.STARTUP &&
             this.lastFrame !== null &&
@@ -1380,6 +1522,8 @@ export class TemimApp {
                   this.pointer.y + this.camera.y,
                   { connections: !this.editor.connection },
               );
+        const targets = this.connectionTargets();
+        const target = this.connectionTarget(targets);
         if (connection?.last && this.pointer.inside) {
             const slot = connection.last.type === PartType.PULLEY ? 1 : connection.firstSlot;
             const point =
@@ -1387,12 +1531,7 @@ export class TemimApp {
                     ? connection.last.beltPosition
                     : connection.last.ropes[slot].position;
             // 1068:0b0c/0d9f and 04d8: green for an accepted target, red otherwise.
-            const validTarget =
-                this.pointer.x >= PLAYFIELD.left &&
-                this.pointer.x < PLAYFIELD.right &&
-                this.pointer.y >= PLAYFIELD.top &&
-                this.pointer.y < PLAYFIELD.bottom &&
-                connection.accepts(part, this.pointer.x + this.camera.x);
+            const validTarget = Boolean(target);
             this.context.fillStyle = ORIGINAL_INTERFACE.palette[validTarget ? 10 : 12];
             this.context.save();
             this.context.beginPath();
@@ -1400,11 +1539,12 @@ export class TemimApp {
             this.context.clip();
             const startX = connection.last.x + point[0] - this.camera.x;
             const startY = connection.last.y + point[1] - this.camera.y;
-            const endX = Math.round(this.pointer.x);
-            const endY = Math.round(this.pointer.y);
+            const endX = Math.round(target ? target.x - this.camera.x : this.pointer.x);
+            const endY = Math.round(target ? target.y - this.camera.y : this.pointer.y);
             this.sprites.connectionLine(startX, startY, endX, endY);
             this.context.restore();
         }
+        this.ui.connectionTargets(connection, targets, target, this.camera);
         if (!this.pointer.inside && !this.editor.drag) this.hoveredPart = null;
         if (part && this.editor.canInspect(part)) this.hoveredPart = part.id;
         const hovered = this.world.part(this.hoveredPart);
@@ -1421,25 +1561,17 @@ export class TemimApp {
                 this.hoveredPart = null;
         }
         const selected = this.editor.drag ? part : this.world.part(this.hoveredPart);
-        if (selected && this.playback === Playback.STOPPED && !this.pendingPart) {
+        if (selected && this.playback === Playback.STOPPED && !this.pendingPart && !connection) {
             this.editor.selection = selected.id;
             this.ui.handles(this, selected);
         }
-        if (this.pendingPart && this.pointer.inside) {
-            const source = this.pendingPart.freeform
-                ? createPart(this.pendingPart.type, -1, 0, 0)
-                : this.world.part(this.pendingPart.id);
-            if (source) {
-                const ghost = {
-                    ...source,
-                    x: this.pointer.x + this.camera.x,
-                    y: this.pointer.y + this.camera.y,
-                    group: 'placed',
-                };
-                this.editor.constrain(ghost);
+        if (this.pendingPart && this.pointerInPlayfield()) {
+            const preview = this.pendingPlacement();
+            if (preview) {
                 const commands = [];
-                this.sprites.commands(ghost, 0, commands);
+                this.sprites.commands(preview.part, 0, commands);
                 this.ui.clip(8, 8, 559, 351, () => {
+                    this.context.globalAlpha = preview.valid ? 0.8 : 0.4;
                     for (const command of commands) {
                         if (!command.kind)
                             this.sprites.frame(
@@ -1449,6 +1581,18 @@ export class TemimApp {
                                 command.y - this.camera.y,
                                 command,
                             );
+                    }
+                    this.context.globalAlpha = 1;
+                    if (!preview.valid) {
+                        const { x, y, width, height } = preview.part;
+                        this.context.strokeStyle = ORIGINAL_INTERFACE.palette[12];
+                        this.context.lineWidth = 1;
+                        this.context.strokeRect(
+                            x - this.camera.x,
+                            y - this.camera.y,
+                            width,
+                            height,
+                        );
                     }
                 });
             }

@@ -77,6 +77,15 @@ export class Editor {
         return true;
     }
 
+    previewPlacement(source, x, y) {
+        const part = structuredClone(source);
+        Object.assign(part, { x, y, group: 'placed' });
+        resetDesignPart(part, this.options.frameSize);
+        this.constrain(part);
+        const visibleParts = [...this.world.visibleParts, part];
+        return { part, valid: validPlacement({ visibleParts }, part) };
+    }
+
     place(inventoryId, x, y) {
         const part = this.world.part(inventoryId);
         if (part?.group !== 'inventory') return null;
@@ -262,6 +271,8 @@ export class Editor {
         this.checkpoint();
         if ([PartType.TEETER_TOTTER, PartType.LIGHT_BULB].includes(part.type))
             part.state = part.state === 0 ? 2 : 0;
+        // 1080:1427: both incline handles invoke the same horizontal flip callback.
+        else if (part.type === PartType.INCLINE) part.appearance ^= Appearance.FLIP_X;
         else if (part.type === PartType.CURVED_PIPE) part.state ^= vertical ? 2 : 1;
         else part.appearance ^= vertical ? Appearance.FLIP_Y : Appearance.FLIP_X;
         resetDesignPart(part, this.options.frameSize);

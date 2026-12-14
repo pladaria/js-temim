@@ -55,6 +55,8 @@ export function collectBucketContents(runtime, bucket) {
             !(bucket.previousY + 20 < bottom && bottom < bucket.previousY + bucket.part.height + 4)
         )
             continue;
+        if (!bucket.contents?.includes(body))
+            runtime.playImpactSound(PartType.BUCKET, body.velocityY - bucket.velocityY);
         contents.unshift(body);
         body.part.properties |= 0x10;
         body.velocityX = bucket.velocityX;
@@ -62,6 +64,9 @@ export function collectBucketContents(runtime, bucket) {
         body.timer = bucket.y + 20;
         body.part.clipBottom = body.timer;
     }
+    // 1090:1480 / 158b: collision sweeps consult the latest collected load list.
+    // Keep ownership directional: a passenger can still strike the bucket's interior.
+    bucket.contents = contents;
     return contents;
 }
 

@@ -637,9 +637,9 @@ int stub_1050_02db(struct Part *part) {
 }
 
 int main(void) {
-    int mx,my,px,py,mw,mh,tx,ty,tw,th,prior,angle,mc,tc;
-    while(scanf("%d %d %d %d %d %d %d %d %d %d %d %d %d %d",&mx,&my,&px,&py,
-            &mw,&mh,&tx,&ty,&tw,&th,&prior,&angle,&mc,&tc)==14) {
+    int mx,my,px,py,mw,mh,tx,ty,tw,th,prior,angle,mc,tc,mdw,mdh,tdw,tdh;
+    while(scanf("%d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d",&mx,&my,&px,&py,
+            &mw,&mh,&tx,&ty,&tw,&th,&prior,&angle,&mc,&tc,&mdw,&mdh,&tdw,&tdh)==18) {
         struct BorderPoint mb[32],tb[32];struct Part m={0},t={0};
         /* A negative target count supplies the full normal buffer, then exposes one edge
            exactly as switch reset 1070:008c does. The sweep routines stay unchanged. */
@@ -650,14 +650,14 @@ int main(void) {
         for(int i=0;i<tc;i++){int x,y;scanf("%d %d",&x,&y);tb[i].x=x;tb[i].y=y;}
         m.type=0;t.type=1;t.flags1=F1_4000;
         m.pos=(struct ShortVec){mx,my};m.pos_prev1=(struct ShortVec){px,py};
-        m.size=m.size_something2=(struct ShortVec){mw,mh};
-        t.pos=t.pos_prev1=(struct ShortVec){tx,ty};t.size=t.size_something2=(struct ShortVec){tw,th};
+        m.size=(struct ShortVec){mw,mh};m.size_something2=(struct ShortVec){mdw,mdh};
+        t.pos=t.pos_prev1=(struct ShortVec){tx,ty};t.size=(struct ShortVec){tw,th};t.size_something2=(struct ShortVec){tdw,tdh};
         m.borders_data=mb;m.num_borders=mc;t.borders_data=tb;t.num_borders=tc;
         part_calculate_border_normals(&m);part_calculate_border_normals(&t);
         if(open_target)t.num_borders=1;
         root=&t;t.next=&m;if(prior){m.bounce_part=&t;m.bounce_angle=angle;}
         stub_1050_02db(&m);
-        printf("%d %d %d %d %d %d\n",m.pos.x,m.pos.y,m.bounce_part?(int)m.bounce_angle:-1,
-            !!(m.flags1&F1_0001),!!m.bounce_field_0x86[0],!!m.bounce_field_0x86[1]);
+        printf("%d %d %d %d %d %d %d\n",m.pos.x,m.pos.y,m.bounce_part?(int)m.bounce_angle:-1,
+            !!(m.flags1&F1_0001),!!m.bounce_field_0x86[0],!!m.bounce_field_0x86[1],m.bounce_part?(int)m.bounce_border_index:-1);
     }
 }

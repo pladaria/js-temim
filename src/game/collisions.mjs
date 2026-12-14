@@ -4,11 +4,13 @@ import { COLLISION_BORDERS } from '../data/collision-borders.mjs';
 import { Appearance, PartType, TILED_TYPES, partDefinition } from './parts.mjs';
 import {
     between,
+    cosine,
     direction,
     extendEndpoint,
     intersection,
     quadrant,
     signed,
+    sine,
     word,
 } from './math.mjs';
 
@@ -304,9 +306,13 @@ function movementAngle(body) {
 
 // 1050:00f0 retains a compatible prior contact when moving along a surface.
 function followsPrevious(context, angle) {
-    if (!context.previous || quadrant(angle) !== quadrant(context.previous.angle)) return false;
+    return !!context.previous && compatibleSurfaceAngles(angle, context.previous.angle);
+}
+
+export function compatibleSurfaceAngles(angle, previousAngle) {
+    if (quadrant(angle) !== quadrant(previousAngle)) return false;
     let first = word(angle + 0x2000);
-    let second = word(context.previous.angle + 0x2000);
+    let second = word(previousAngle + 0x2000);
     const valid = () =>
         signed(first) >= 0 &&
         signed(first) <= 0x4000 &&
@@ -314,11 +320,11 @@ function followsPrevious(context, angle) {
         signed(second) <= 0x4000;
     if (!valid()) {
         first = word(angle + 0xa000);
-        second = word(context.previous.angle + 0xa000);
+        second = word(previousAngle + 0xa000);
         if (!valid()) return false;
     }
     return (
-        angle === context.previous.angle ||
+        angle === previousAngle ||
         first === 0x2000 ||
         second === 0x2000 ||
         (signed(first) < 0x2000 && signed(second) < 0x2000) ||
@@ -358,6 +364,23 @@ function contactSides(context, edge, centerX) {
         else context.right = true;
     } else if (centerX < edge.x2) context.left = true;
     else context.right = true;
+}
+
+// Fine sweeps can cross a ramp vertex only because of the pixel grid or support probe.
+// Preserve native rolling contacts, but reject a new impact whose sampled normal velocity
+// points away from the ramp. Other mechanisms retain their original contact rules.
+function separatesFromIncline(context, target, angle) {
+    if (
+        !context.nativeSampleOffset ||
+        (context.previous?.target !== target && context.recentContact?.target !== target) ||
+        target.dynamic ||
+        target.part.type !== PartType.INCLINE ||
+        (context.wasRolling && followsPrevious(context, angle))
+    )
+        return false;
+    const body = context.body;
+    const sampledY = body.velocityY + body.environment.acceleration * context.nativeSampleOffset;
+    return body.velocityX * sine(angle) + sampledY * cosine(angle) < 0;
 }
 
 // The two original sweep passes differ by which polygon supplies edges and vertices.
@@ -412,6 +435,7 @@ function sweepVertices(context, target, reverse) {
                 let point = intersection(path, line);
                 if (!point.intersects || (point.x === line.x2 && point.y === line.y2)) continue;
                 const angle = word(edge.angle + (reverse ? 0x8000 : 0));
+                if (separatesFromIncline(context, target, angle)) continue;
                 const q = quadrant(angle);
                 const sign = reverse ? -1 : 1;
                 const shifted = {
@@ -473,7 +497,7 @@ function sweepVertices(context, target, reverse) {
 }
 
 // 1050:02db. Targets follow the original static-then-moving list order.
-export function detectContacts(body, targets, recentContact = null) {
+export function detectContacts(body, targets, recentContact = null, nativeSampleOffset = 0) {
     const retainedContact = body.contact;
     const previousFor = (target) => {
         if (retainedContact) return retainedContact;
@@ -492,6 +516,9 @@ export function detectContacts(body, targets, recentContact = null) {
     };
     const context = {
         body,
+        nativeSampleOffset,
+        recentContact,
+        wasRolling: body.rolling,
         previous: body.contact,
         contact: null,
         movement: movementAngle(body),
@@ -502,6 +529,8 @@ export function detectContacts(body, targets, recentContact = null) {
     const check = (target, retained) => {
         if (
             target === body ||
+            // 1050:02db calls 1090:158b for the retained target and every new candidate.
+            (body.part.type === PartType.BUCKET && body.contents?.includes(target)) ||
             !target.border.length ||
             ignoresPhysicalContact(body.part, target.part) ||
             target.part.appearance & Appearance.HIDDEN

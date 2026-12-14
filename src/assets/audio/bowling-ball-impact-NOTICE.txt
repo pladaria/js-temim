@@ -1,0 +1,16 @@
+Bowling ball impact
+
+Author: driftworks
+Original title: Bowling Ball.wav
+Source: https://freesound.org/people/driftworks/sounds/128969/
+License: Creative Commons CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+
+The original WAV download requires login. This port uses the public HQ MP3 preview:
+https://cdn.freesound.org/previews/128/128969_2354545-hq.mp3
+
+Only the first 1.2 seconds are retained.
+A linear fade out runs from 0.9 to 1.2 seconds (the final 300 ms).
+Applied gain: -0.334 dB; decoded peak measured -0.987 dBFS without clipping.
+Converted to mono 48 kHz Ogg Opus at 96 kbit/s variable bitrate.
+Playback volume follows impact strength; weak or rolling contacts are silent.

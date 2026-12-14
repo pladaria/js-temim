@@ -98,6 +98,14 @@ export const TILED_TYPES = new Set([
     PartType.STRAIGHT_PIPE,
 ]);
 
+// Older port saves could flip an incline's image vertically without flipping its outline.
+// This native horizontal orientation preserves the visible slope and uses the original tables.
+export function normalizePartOrientation(part) {
+    if (part.type === PartType.INCLINE && part.appearance & Appearance.FLIP_Y)
+        part.appearance = (part.appearance ^ Appearance.FLIP_X) & ~Appearance.FLIP_Y;
+    return part;
+}
+
 export function partDefinition(type) {
     const definition = PART_TABLES[type];
     if (!definition) throw new RangeError(`Unknown part type ${type}`);

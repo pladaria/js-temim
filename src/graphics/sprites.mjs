@@ -9,12 +9,12 @@ export class SpriteRenderer {
     constructor(
         context,
         resources,
-        { scalingAlgorithm = 'original', ropeAntialiasing = false } = {},
+        { scalingAlgorithm = 'original', ropeAntialiasing = false, rasterCache = null } = {},
     ) {
         this.context = context;
         this.resources = resources;
         this.ropeAntialiasing = ropeAntialiasing;
-        this.rasters = new RasterCache(scalingAlgorithm);
+        this.rasters = rasterCache ?? new RasterCache(scalingAlgorithm);
         this.mirroredImages = new WeakMap();
         this.ropeLengths = new RopeLengths((part) => this.attachmentOrigin(part));
     }

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { ExtraEffect } from '../src/data/extra-audio.mjs';
 import { Appearance, PartType, createPart } from '../src/game/parts.mjs';
 import { World } from '../src/game/world.mjs';
 import { Simulation } from '../src/game/simulation.mjs';
@@ -60,7 +61,7 @@ test('trampoline compresses for three frames before releasing an upward impulse'
     assert.equal(trampoline.part.state, 3);
     touch();
     assert.equal(ball.velocityY, -2524);
-    assert.deepEqual(sounds, [3]);
+    assert.deepEqual(sounds, [ExtraEffect.TRAMPOLINE_SPRING]);
     trampoline.behavior.update(simulation, trampoline);
     trampoline.behavior.update(simulation, trampoline);
     assert.equal(trampoline.part.state, 0);
@@ -78,7 +79,7 @@ test('a popped balloon completes the original six transitions before disappearin
     }
     simulation.update();
     assert.ok(balloon.part.appearance & Appearance.HIDDEN);
-    assert.deepEqual(sounds, [14]);
+    assert.deepEqual(sounds, [ExtraEffect.BALLOON_POP]);
 });
 
 test('bumper launches with original minimum speed and one-frame flash', () => {

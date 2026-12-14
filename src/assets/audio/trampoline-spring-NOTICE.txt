@@ -1,0 +1,16 @@
+Trampoline spring
+
+Original title: SPRING 11.wav
+Author: sandyrb
+Source: https://freesound.org/people/sandyrb/sounds/90955/
+License: Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+Original download requires login; this port uses the public HQ MP3 preview:
+https://cdn.freesound.org/previews/90/90955_14771-hq.mp3
+
+Retained the first 5.000 seconds; applied a linear fade out from 4.000 to 5.000 seconds.
+Applied gain: -0.337 dB; decoded peak: -1.025 dBFS without clipping.
+Converted to mono 48 kHz Ogg Opus at 96 kbit/s variable bitrate.
+Plays once when the trampoline releases its upward impulse, at animation frame 3.
+Playback uses Web Audio playbackRate 2: duration 2.5 seconds, pitch raised by one octave.

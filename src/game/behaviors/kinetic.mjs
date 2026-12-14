@@ -1,3 +1,4 @@
+import { ExtraEffect } from '../../data/extra-audio.mjs';
 import { Appearance, PartType } from '../parts.mjs';
 import { detonate } from './fire.mjs';
 import { direction, signed, word } from '../math.mjs';
@@ -13,7 +14,7 @@ export const balloon = {
             return;
         }
         if (part.secondaryState === 1) runtime.detachRope(body);
-        if (part.state === 0) runtime.sound(14);
+        if (part.state === 0) runtime.sound(ExtraEffect.BALLOON_POP);
         runtime.setState(body, part.state + 1);
     },
     contact(_runtime, mover, target) {
@@ -34,7 +35,7 @@ export const conveyor = {
         )
             part.secondaryState = 0;
         if (!part.secondaryState) return;
-        runtime.loopSound(1);
+        runtime.loopSample(ExtraEffect.CONVEYOR_LOOP);
         const firstFrame = Math.trunc(part.state / 7) * 7;
         const frame = part.state - firstFrame;
         part.state = firstFrame + ((frame + Math.sign(part.secondaryState) + 7) % 7);
@@ -71,7 +72,7 @@ export const trampoline = {
         )
             return;
         part.state++;
-        if (part.state === 3) runtime.sound(3);
+        if (part.state === 3) runtime.sound(ExtraEffect.TRAMPOLINE_SPRING, { playbackRate: 2 });
         if (part.state === 5) {
             part.state = 0;
             part.secondaryState = 0;

@@ -2,9 +2,12 @@ import assert from 'node:assert/strict';
 import { checkUpscaling } from '../test/browser-upscaling.mjs';
 import { checkSpeakerWaves } from '../test/browser-speaker-waves.mjs';
 import { checkGraphics } from '../test/browser-graphics.mjs';
+import { checkMachinePreview } from '../test/browser-machine-preview.mjs';
 import { checkPhysics } from '../test/browser-physics.mjs';
 import { checkButtons } from '../test/browser-buttons.mjs';
 import { checkPuzzleList } from '../test/browser-puzzle-list.mjs';
+import { checkDrawerInput } from '../test/browser-drawer-input.mjs';
+import { checkInclineOrientation } from '../test/browser-incline-orientation.mjs';
 import { checkAudio } from '../test/browser-audio.mjs';
 import { checkLocalization } from '../test/browser-localization.mjs';
 import { checkLanguages } from '../test/browser-languages.mjs';
@@ -145,11 +148,14 @@ try {
     const upscaling = await evaluate(`(${checkUpscaling.toString()})(temim)`);
     const speakerWaves = await evaluate(`(${checkSpeakerWaves.toString()})(temim)`);
     const graphics = await evaluate(`(${checkGraphics.toString()})(temim)`);
+    const machinePreview = await evaluate(`(${checkMachinePreview.toString()})(temim)`);
     // Pressed-control pixel assertions compare the unfiltered original resources.
     await evaluate("temim.setScalingAlgorithm('original')");
     const buttons = await checkButtons({ evaluate, send });
     await evaluate("temim.setScalingAlgorithm('xbrz4x')");
     const puzzleList = await checkPuzzleList({ evaluate, send });
+    const drawerInput = await checkDrawerInput({ evaluate, send, screenshot });
+    const inclines = await checkInclineOrientation({ evaluate, send, screenshot });
     const physics = await evaluate(`(${checkPhysics.toString()})(temim)`);
     // Fidelity regressions below explicitly exercise the original mode.
     await evaluate("temim.setPhysicsMode('original')");
@@ -408,10 +414,13 @@ try {
                 logicalCanvas,
                 backingCanvas,
                 graphics,
+                machinePreview,
                 speakerWaves,
                 upscaling,
                 buttons,
                 puzzleList,
+                drawerInput,
+                inclines,
                 physics,
                 localization,
                 languages,

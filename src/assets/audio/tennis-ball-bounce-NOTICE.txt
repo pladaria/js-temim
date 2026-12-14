@@ -1,0 +1,15 @@
+Tennis ball bounce
+
+Author: rvdw2004
+Original title: SFXTennis-EXT_Hitting a tennis ball-Mia_OwSfx
+Source: https://freesound.org/people/rvdw2004/sounds/709678/
+License: Creative Commons CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+
+The original WAV download requires login. This port uses the public HQ MP3 preview:
+https://cdn.freesound.org/previews/709/709678_14710320-hq.mp3
+
+Converted to mono 48 kHz Ogg Opus at 96 kbit/s variable bitrate.
+Removed 44.104 ms of leading silence, keeping 2 ms before the impact.
+Peak normalized to -1 dBFS before encoding (+20.555 dB gain).
+The decoded Opus peak measured -1.081 dBFS; no clipping was detected.

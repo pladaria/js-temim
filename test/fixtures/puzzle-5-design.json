@@ -1,0 +1,19 @@
+{
+    "changes": [
+        {
+            "id": 29,
+            "fields": {
+                "group": "placed",
+                "state": 2,
+                "x": 296,
+                "ropes": [
+                    { "position": [6, 3], "connection": null },
+                    { "position": [74, 27], "connection": null }
+                ]
+            }
+        },
+        { "id": 30, "fields": { "group": "placed", "x": 72, "y": 104 } },
+        { "id": 31, "fields": { "group": "placed", "x": 253, "y": 265 } },
+        { "id": 32, "fields": { "group": "placed", "appearance": 16, "x": 82, "y": 166 } }
+    ]
+}

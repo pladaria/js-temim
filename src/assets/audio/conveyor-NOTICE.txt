@@ -1,0 +1,12 @@
+Conveyor belt
+
+Author: freemaster2
+Source: https://freesound.org/people/freemaster2/sounds/172350/
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+The original FLAC download requires login. This port uses the public HQ MP3 preview:
+https://cdn.freesound.org/previews/172/172350_334103-hq.mp3
+
+Converted to mono 48 kHz Ogg Opus, 64 kbit/s variable bitrate.
+The complete recording is preserved and repeated while conveyors run.
