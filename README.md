@@ -28,7 +28,8 @@ effects, freeform editing and local saves. See
 - High-resolution font rendering
 - Game text translated into multiple languages.
 - Puzzle list scrolling with the mouse wheel or one finger, and double-click to open unlocked
-- Drag and drop pieces with a mouse or touchscreen, with visible rope and belt connection points.
+- Drag and drop pieces or move either end of a rope or belt with a mouse or touchscreen.
+- Highlight available rope and belt connection points.
 - Automatic local saves for progress, designs and preferences.
 - Copy-protection check removed.
 
@@ -120,6 +121,13 @@ Pages → Deploy from a branch → gh-pages → / (root)** once. The game will b
 - [Boxing glove punch](https://freesound.org/people/Sadiquecat/sounds/886288/) by
   [Sadiquecat](https://freesound.org/people/Sadiquecat/), under
   [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Volume normalized.
+- [Electric motor](https://freesound.org/people/Nox_Sound/sounds/529216/) by
+  [Nox_Sound](https://freesound.org/people/Nox_Sound/), under
+  [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+- [Fridge fan and engine](https://freesound.org/people/bolkmar/sounds/473746/) by
+  [bolkmar](https://freesound.org/people/bolkmar/), under
+  [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Edited into a loop for the
+  generator.
 - [Conveyor belt](https://freesound.org/people/freemaster2/sounds/172350/) by
   [freemaster2](https://freesound.org/people/freemaster2/), under
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

@@ -302,8 +302,8 @@ try {
         }
         temim.command('run');
         let goalTick = null;
-        const delayUpdates = Math.ceil(temim.options.completionDelaySeconds *
-            temim.simulation.updatesPerSecond - 1e-9);
+        const delayUpdates = Math.ceil(temim.options.completionDelaySeconds * 1000 /
+            temim.playbackIntervalMs - 1e-9);
         for (let tick = 0; tick < 200 + delayUpdates && !temim.victory; tick++) {
             temim.advanceSimulation();
             if (temim.simulation.completed) goalTick ??= temim.world.ticks;
@@ -323,8 +323,8 @@ try {
     await click(300, 180);
     assert.equal(await evaluate('temim.dialog.buttons[0].action'), 'replay');
     await evaluate(`temim.command('replay');
-        const replayUpdates = 200 + Math.ceil(temim.options.completionDelaySeconds *
-            temim.simulation.updatesPerSecond);
+        const replayUpdates = 200 + Math.ceil(temim.options.completionDelaySeconds * 1000 /
+            temim.playbackIntervalMs);
         for (let tick = 0; tick < replayUpdates && !temim.dialog; tick++) temim.advanceSimulation();
         temim.draw()`);
     assert.equal(await evaluate('temim.save.data.score'), completion.score);

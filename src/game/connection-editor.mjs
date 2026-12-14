@@ -1,11 +1,12 @@
 import { PartType } from './parts.mjs';
+import { reverseRope } from './connection-order.mjs';
 import { orientPulley } from './design.mjs';
 
 const NO_LINK = 0xffff;
 
 // Original 1068:09f1 / 0b2a. A rope may visit pulleys; a belt connects exactly two shafts.
 export class ConnectionEditor {
-    constructor(editor, part) {
+    constructor(editor, part, end) {
         this.editor = editor;
         this.world = editor.world;
         this.before = this.world.snapshot();
@@ -15,7 +16,13 @@ export class ConnectionEditor {
         this.last = null;
         this.firstSlot = 0;
         this.pulleys = [];
-        editor.checkpoint();
+        // The routing code extends the last end. Restore the original order when committing.
+        this.reconnecting = part.group !== 'inventory';
+        this.reversed = this.reconnecting && end === 0;
+        if (this.reversed) {
+            if (this.kind === PartType.BELT) part.belt.reverse();
+            else reverseRope(this.world, part);
+        }
         part.group = 'placed';
         if (part.type === PartType.ROPE && !part.ropes[0].connection)
             part.ropes[0].connection = { parts: [NO_LINK, NO_LINK], slots: [0, 0] };
@@ -102,13 +109,13 @@ export class ConnectionEditor {
                 this.first = this.last = part;
                 this.part.belt = [part.id, NO_LINK];
             } else {
-                const ends = [this.first.id, part.id];
+                const ends = this.reversed ? [part.id, this.first.id] : [this.first.id, part.id];
                 this.part.belt = ends;
                 this.first.belt = [...ends];
                 part.belt = [...ends];
                 this.first.appearance |= 2;
                 part.appearance |= 2;
-                this.editor.connection = null;
+                this.finish();
             }
             return true;
         }
@@ -136,8 +143,9 @@ export class ConnectionEditor {
             part.ropes[slot].connection = connection;
             connection.parts[1] = part.id;
             connection.slots[1] = slot;
+            if (this.reversed) reverseRope(this.world, this.part);
             for (const pulley of this.pulleys) orientPulley(this.world, pulley);
-            this.editor.connection = null;
+            this.finish();
         }
         return true;
     }
@@ -146,9 +154,14 @@ export class ConnectionEditor {
         for (const pulley of this.pulleys) orientPulley(this.world, pulley, pointer);
     }
 
+    finish() {
+        // A cancelled gesture must leave both undo and redo stacks intact.
+        this.editor.checkpoint(this.before);
+        this.editor.connection = null;
+    }
+
     cancel() {
         this.world.restore(this.before);
-        this.editor.history.pop();
         this.editor.connection = null;
     }
 }

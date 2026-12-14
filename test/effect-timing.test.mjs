@@ -171,8 +171,6 @@ test('native and interpolated conveyors keep sample loops alive on their animati
 test('a second mechanism update within the same native tick keeps sound alive without retriggering', () => {
     for (const [type, effect] of [
         [PartType.FAN, 9],
-        [PartType.ELECTRIC_MOTOR, 12],
-        [PartType.GENERATOR, 12],
         [PartType.VACUUM_CLEANER, 21],
     ]) {
         const part = createPart(type, 0, 100, 100);
@@ -198,6 +196,74 @@ test('a second mechanism update within the same native tick keeps sound alive wi
         body.behavior.update(simulation, body);
         assert.deepEqual(calls, [effect, effect], `Next native tick, part type ${type}`);
     }
+});
+
+test('electric motors share one continuous loop that stops on the last power cut at playback speed', () => {
+    const { audio, context, voices } = backend();
+    const effect = ExtraEffect.ELECTRIC_MOTOR_LOOP;
+    audio.effects.set(effect, { duration: 4.4245 });
+    const parts = [0, 1].map((id) => {
+        const part = createPart(PartType.ELECTRIC_MOTOR, id, 100 + id * 100, 100);
+        part.group = 'fixed';
+        part.secondaryState = 1;
+        return part;
+    });
+    const simulation = new Simulation(
+        new World({ parts, freeform: true, gravity: 272, airPressure: 67 }),
+        { audio, playbackIntervalMs: 1000 / 30 },
+    );
+    for (let tick = 1; tick <= 150; tick++) {
+        context.currentTime = tick / 30;
+        if (tick === 2) simulation.body(0).part.secondaryState = 0;
+        simulation.update();
+    }
+    assert.equal(voices.length, 1);
+    const [voice] = voices;
+    assert.equal(audio.effectChannels.get(effect), voice);
+    assert.equal(voice.loop, true);
+    near(voice.loopEnd, 4.4245);
+    assert.deepEqual(voice.stops, []);
+    simulation.body(1).part.secondaryState = 0;
+    context.currentTime = 151 / 30;
+    simulation.update();
+    assert.equal(audio.effectChannels.has(effect), false);
+    near(voice.stops[0] - voice.started, 5);
+});
+
+test('generators share a loop independently of the electric motor', () => {
+    const { audio, voices } = backend();
+    const generator = ExtraEffect.GENERATOR_LOOP;
+    const motor = ExtraEffect.ELECTRIC_MOTOR_LOOP;
+    audio.effects.set(generator, { duration: 7.317 });
+    audio.effects.set(motor, { duration: 4.4245 });
+    const parts = [PartType.GENERATOR, PartType.GENERATOR, PartType.ELECTRIC_MOTOR].map(
+        (type, id) => {
+            const part = createPart(type, id, 100 + id * 100, 100);
+            part.group = 'fixed';
+            part.secondaryState = id === 1 ? -1 : 1;
+            return part;
+        },
+    );
+    const simulation = new Simulation(
+        new World({ parts, freeform: true, gravity: 272, airPressure: 67 }),
+        { audio },
+    );
+    simulation.update();
+    const loop = audio.effectChannels.get(generator);
+    const motorLoop = audio.effectChannels.get(motor);
+    assert.equal(loop.loop, true);
+    near(loop.loopEnd, 7.317);
+    simulation.body(0).part.secondaryState = 0;
+    simulation.update();
+    assert.equal(audio.effectChannels.get(generator), loop);
+    assert.deepEqual(loop.stops, []);
+    simulation.body(1).part.secondaryState = 0;
+    simulation.update();
+    assert.equal(voices.length, 2);
+    assert.equal(loop.stops.length, 1);
+    assert.equal(audio.effectChannels.has(generator), false);
+    assert.equal(audio.effectChannels.get(motor), motorLoop);
+    assert.deepEqual(motorLoop.stops, []);
 });
 
 test('sample loops retain one voice and repeat the complete original recording', () => {

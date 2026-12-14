@@ -47,6 +47,18 @@ export async function checkAudio(app) {
         );
     check(rms(bikeSamples) > 0.01, 'The scheduled bike must remain audible');
     check(bikePeriodError < 0.0001, 'Bike restarts must keep the original 55 ms waveform period');
+    const motor = app.audio.effects.get(ExtraEffect.ELECTRIC_MOTOR_LOOP);
+    check(
+        motor.numberOfChannels === 2 && Math.abs(motor.duration - 4.4245) < 0.002,
+        'The full stereo electric motor loop must decode',
+    );
+    check(rms(motor.getChannelData(0)) > 0.01, 'The electric motor must be audible');
+    const generator = app.audio.effects.get(ExtraEffect.GENERATOR_LOOP);
+    check(
+        generator.numberOfChannels === 2 && Math.abs(generator.duration - 7.317) < 0.002,
+        'The stereo generator loop must decode',
+    );
+    check(rms(generator.getChannelData(0)) > 0.01, 'The generator must be audible');
     const beltBuffer = app.audio.effects.get(ExtraEffect.CONVEYOR_LOOP);
     const rawBelt = beltBuffer.getChannelData(0);
     const beltLength = beltBuffer.length;

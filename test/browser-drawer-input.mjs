@@ -66,7 +66,7 @@ export async function checkDrawerInput({ evaluate, send, screenshot }) {
             preview,
         );
         assert.equal(await evaluate('temim.world.part(20).group'), 'placed');
-        assert.equal(await evaluate('temim.drawerDrag'), null);
+        assert.equal(await evaluate('temim.placementDrag'), null);
         await evaluate('temim.editor.undo(); temim.draw()');
         assert.equal(await evaluate('temim.world.part(20).group'), 'inventory');
 
@@ -91,6 +91,30 @@ export async function checkDrawerInput({ evaluate, send, screenshot }) {
             [312, 216],
         );
 
+        await prepare(1, 14);
+        const shaft = await evaluate(`(() => {
+            const editor = temim.editor;
+            editor.beginConnection(14);
+            const points = [8, 9, 2].map(id => {
+                const target = temim.connectionTargets().find(t => t.part.id === id);
+                return { x: target.x-temim.camera.x, y: target.y-temim.camera.y };
+            });
+            for (const id of [8, 9]) editor.connection.attach(temim.world.part(id));
+            temim.draw();
+            return points;
+        })()`);
+        await mouse('mousePressed', shaft[0].x, shaft[0].y);
+        await mouse('mouseMoved', shaft[2].x, shaft[2].y);
+        assert.equal(await evaluate('temim.connectionTarget().part.id'), 2);
+        await mouse('mouseReleased', shaft[2].x, shaft[2].y);
+        assert.deepEqual(await evaluate('temim.world.part(14).belt'), [2, 9]);
+        assert.deepEqual(
+            await evaluate("temim.save.loadMachine('puzzle:1').find(p => p.id === 14).belt"),
+            [2, 9],
+        );
+        await evaluate('temim.editor.undo(); temim.draw()');
+        assert.deepEqual(await evaluate('temim.world.part(14).belt'), [8, 9]);
+
         await send('Emulation.setDeviceMetricsOverride', {
             width: 390,
             height: 844,
@@ -102,7 +126,7 @@ export async function checkDrawerInput({ evaluate, send, screenshot }) {
         end = await destination();
         await touch('touchStart', source.x, source.y);
         await touch('touchMove', end.x, end.y);
-        assert.ok(await evaluate('temim.drawerDrag?.moved'));
+        assert.ok(await evaluate('temim.placementDrag?.moved'));
         preview = await evaluate(
             '[temim.pendingPlacement().part.x, temim.pendingPlacement().part.y]',
         );
@@ -133,7 +157,7 @@ export async function checkDrawerInput({ evaluate, send, screenshot }) {
         if (screenshot) await screenshot('rope-first-connection');
         await touch('touchEnd');
         assert.equal(await evaluate('temim.editor.connection.first.id'), 9);
-        assert.equal(await evaluate('temim.drawerDrag'), null);
+        assert.equal(await evaluate('temim.placementDrag'), null);
         const second = await evaluate(`(() => {
             const target = temim.connectionTargets().find(t => t.part.id === 11);
             return { x: target.x-temim.camera.x, y: target.y-temim.camera.y };
@@ -145,6 +169,24 @@ export async function checkDrawerInput({ evaluate, send, screenshot }) {
         const saved = await evaluate(`temim.save.loadMachine('puzzle:25').find(p => p.id === 15)
             .ropes[0].connection.parts`);
         assert.deepEqual(saved, [9, 11]);
+        await touch('touchStart', anchor.x, anchor.y);
+        const third = await evaluate(`(() => {
+            const target = temim.connectionTargets().find(t => t.part.id === 10);
+            return { x: target.x-temim.camera.x, y: target.y-temim.camera.y };
+        })()`);
+        await touch('touchMove', third.x, third.y);
+        await touch('touchEnd');
+        assert.deepEqual(
+            await evaluate('temim.world.part(15).ropes[0].connection.parts'),
+            [10, 11],
+        );
+        assert.deepEqual(
+            await evaluate(`temim.save.loadMachine('puzzle:25').find(p => p.id === 15)
+            .ropes[0].connection.parts`),
+            [10, 11],
+        );
+        await evaluate('temim.editor.undo(); temim.draw()');
+        assert.deepEqual(await evaluate('temim.world.part(15).ropes[0].connection.parts'), [9, 11]);
         await evaluate('temim.editor.undo(); temim.draw()');
         assert.equal(await evaluate('temim.world.part(15).group'), 'inventory');
         return {
@@ -155,12 +197,14 @@ export async function checkDrawerInput({ evaluate, send, screenshot }) {
             clickPlacement: true,
             ropeFirstAnchor: true,
             ropeCompletion: true,
+            mouseBeltReconnection: true,
+            touchRopeReconnection: true,
             undo: true,
         };
     } finally {
         await send('Emulation.setTouchEmulationEnabled', { enabled: false });
         await send('Emulation.clearDeviceMetricsOverride');
-        await evaluate(`temim.cancelDrawerDrag(); temim.editor?.cancelConnection();
+        await evaluate(`temim.cancelPlacementDrag(); temim.editor?.cancelConnection();
             temim.dialog = null; temim.save.data = ${JSON.stringify(initial.save)};
             temim.openPuzzle(${initial.id}); temim.save.write();
             temim.suspended = ${initial.suspended}; temim.draw()`);

@@ -74,6 +74,12 @@ The Speed menu offers a single Smooth animations checkbox, enabled by default. I
 is `preferences.smoothAnimations`; older physics-mode preferences migrate on load.
 
 Every machine, including the title and credits, uses the original complete 55 ms simulation step.
+During gameplay, `simulationSpeed` controls the pace. Use 1 for the original speed or 1.65 for 30
+updates per second. The title, credits and victory delay retain their original timing.
+
+Repeating sprite animations run on a separate clock set by `spriteAnimationFps` (15 by default).
+This affects drawing only. Impacts, changes of activity and one-shot actions follow the simulation.
+
 Rendering interpolates positions between consecutive steps at the display refresh rate. Sprite
 frames, collisions, rope constraints, sounds, goal counters and saved designs keep their original
 state. Rope endpoints follow their rendered objects; cached belt anchors keep the original crank

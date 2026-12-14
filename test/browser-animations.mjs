@@ -36,7 +36,7 @@ export async function checkAnimations(app) {
         ball.velocityX = 1024;
         const previousX = ball.x;
         app.advanceSimulation();
-        app.accumulator = 27.5;
+        app.accumulator = app.playbackIntervalMs / 2;
         const state = JSON.stringify(app.world.parts);
         let rendered;
         app.sprites.world = function (world, options) {

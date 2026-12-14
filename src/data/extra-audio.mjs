@@ -6,6 +6,8 @@ export const ExtraEffect = Object.freeze({
     TENNIS_BALL_BOUNCE: 'tennis-ball-bounce',
     BUCKET_IMPACT: 'bucket-impact',
     CONVEYOR_LOOP: 'conveyor-loop',
+    ELECTRIC_MOTOR_LOOP: 'electric-motor-loop',
+    GENERATOR_LOOP: 'generator-loop',
     JACK_CRANK: 'jack-in-the-box-crank',
     JACK_POP: 'jack-in-the-box-pop',
     BALLOON_POP: 'balloon-pop',
@@ -43,6 +45,11 @@ export const EXTRA_EFFECT_FILES = Object.freeze({
     [ExtraEffect.BASEBALL_IMPACT]: new URL('../assets/audio/baseball-impact.opus', import.meta.url),
     [ExtraEffect.BUCKET_IMPACT]: new URL('../assets/audio/bucket-impact.opus', import.meta.url),
     [ExtraEffect.CONVEYOR_LOOP]: new URL('../assets/audio/conveyor.opus', import.meta.url),
+    [ExtraEffect.ELECTRIC_MOTOR_LOOP]: new URL(
+        '../assets/audio/electric-motor.opus',
+        import.meta.url,
+    ),
+    [ExtraEffect.GENERATOR_LOOP]: new URL('../assets/audio/generator.opus', import.meta.url),
     [ExtraEffect.JACK_POP]: new URL('../assets/audio/jack-in-the-box-pop.opus', import.meta.url),
     [ExtraEffect.JACK_CRANK]: new URL(
         '../assets/audio/jack-in-the-box-crank.opus',

@@ -7,9 +7,10 @@ import { connectionTargets, nearestConnectionTarget } from './input/connection-t
 import { Resources } from './resources.mjs';
 import { World } from './game/world.mjs';
 import { Editor, PLAYFIELD } from './game/editor.mjs';
-import { PartType, createPart, partDefinition } from './game/parts.mjs';
+import { Appearance, PartType, createPart, partDefinition } from './game/parts.mjs';
 import { Simulation, UnsupportedPartError } from './game/simulation.mjs';
-import { UPDATES_PER_SECOND } from './game/timing.mjs';
+import { UPDATE_INTERVAL_MS, UPDATES_PER_SECOND } from './game/timing.mjs';
+import { SpriteAnimations } from './graphics/sprite-animations.mjs';
 import { MotionInterpolation } from './graphics/motion-interpolation.mjs';
 import { SpriteRenderer } from './graphics/sprites.mjs';
 import { resolveScalingAlgorithm } from './graphics/scaling/algorithms.mjs';
@@ -57,12 +58,17 @@ export const Playback = Object.freeze({ STOPPED: 'stopped', RUNNING: 'running', 
 export class TemimApp {
     constructor(canvas, options = {}) {
         this.options = { ...configuration, ...options };
+        const { simulationSpeed } = this.options;
+        if (!Number.isFinite(simulationSpeed) || simulationSpeed <= 0 || simulationSpeed > 10) {
+            throw new RangeError('simulationSpeed must be greater than zero and at most 10');
+        }
         if (
             !Number.isFinite(this.options.completionDelaySeconds) ||
             this.options.completionDelaySeconds < 0
         ) {
             throw new RangeError('completionDelaySeconds must be a non-negative number');
         }
+        this.spriteAnimations = new SpriteAnimations(this.options.spriteAnimationFps);
         this.canvas = canvas;
         canvas.style.imageRendering = this.options.smoothing ? 'auto' : 'pixelated';
         // An alpha-capable canvas keeps text antialiasing grayscale instead of LCD subpixel RGB.
@@ -99,7 +105,7 @@ export class TemimApp {
         this.pointer = { x: 0, y: 0, inside: false };
         this.camera = { x: -8, y: -8 };
         this.pendingPart = null;
-        this.drawerDrag = null;
+        this.placementDrag = null;
         this.hoveredPart = null;
         this.slider = null;
         this.heldButton = null;
@@ -235,10 +241,10 @@ export class TemimApp {
             this.movePuzzleListTouch(event);
             return;
         }
-        if (this.drawerDrag && event.pointerId !== this.drawerDrag.pointerId) return;
+        if (this.placementDrag && event.pointerId !== this.placementDrag.pointerId) return;
         this.updatePointer(event);
-        if (this.drawerDrag) {
-            const drag = this.drawerDrag;
+        if (this.placementDrag) {
+            const drag = this.placementDrag;
             if (Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) >= 6)
                 drag.moved = true;
             return;
@@ -255,8 +261,8 @@ export class TemimApp {
             this.endPuzzleListTouch(event);
             return;
         }
-        if (this.drawerDrag) {
-            this.endDrawerDrag(event);
+        if (this.placementDrag) {
+            this.endPlacementDrag(event);
             return;
         }
         if (event && event.type !== 'lostpointercapture') this.updatePointer(event);
@@ -289,8 +295,11 @@ export class TemimApp {
     beginDrawerDrag(action, event) {
         if (this.editor.drag) this.editor.undo();
         this.command(action);
-        if (!this.pendingPart && !this.editor.connection) return;
-        this.drawerDrag = {
+        if (this.pendingPart || this.editor.connection) this.beginPlacementDrag(event);
+    }
+
+    beginPlacementDrag(event) {
+        this.placementDrag = {
             pointerId: event.pointerId,
             startX: event.clientX,
             startY: event.clientY,
@@ -302,15 +311,16 @@ export class TemimApp {
         this.canvas.setPointerCapture(event.pointerId);
     }
 
-    cancelDrawerDrag() {
-        if (!this.drawerDrag) return;
-        if (this.drawerDrag.connection === this.editor?.connection) this.editor.cancelConnection();
-        this.drawerDrag = null;
+    cancelPlacementDrag() {
+        if (!this.placementDrag) return;
+        const { editor, connection } = this.placementDrag;
+        if (connection && connection === editor.connection) editor.cancelConnection();
+        this.placementDrag = null;
         this.pendingPart = null;
     }
 
-    endDrawerDrag(event) {
-        const drag = this.drawerDrag;
+    endPlacementDrag(event) {
+        const drag = this.placementDrag;
         if (event && event.pointerId !== drag.pointerId) return;
         if (
             event?.type !== 'pointerup' ||
@@ -321,28 +331,28 @@ export class TemimApp {
             this.suspended ||
             this.editor !== drag.editor
         ) {
-            this.cancelDrawerDrag();
+            this.cancelPlacementDrag();
             return;
         }
         this.pointerMove(event);
         if (!drag.moved) {
-            this.drawerDrag = null;
+            this.placementDrag = null;
             return;
         }
         if (this.pointerInPlayfield()) {
             if (this.pendingPart) {
                 const preview = this.pendingPlacement();
                 if (preview?.valid) this.placePendingPart(preview.part.x, preview.part.y);
-            } else if (this.editor.connection) {
+            } else if (drag.connection && this.editor.connection === drag.connection) {
                 const target = this.connectionTarget();
                 if (target && this.editor.connection.attach(target.part, target.attachX)) {
-                    this.drawerDrag = null;
+                    this.placementDrag = null;
                     if (!this.editor.connection) this.persistMachine();
                     return;
                 }
             }
         }
-        this.cancelDrawerDrag();
+        this.cancelPlacementDrag();
     }
 
     pendingPlacement() {
@@ -351,7 +361,7 @@ export class TemimApp {
             ? createPart(this.pendingPart.type, -1, 0, 0)
             : this.world.part(this.pendingPart.id);
         if (!source) return null;
-        const centered = this.drawerDrag?.moved;
+        const centered = this.placementDrag?.moved;
         return this.editor.previewPlacement(
             source,
             this.pointer.x + this.camera.x - (centered ? source.width / 2 : 0),
@@ -369,6 +379,37 @@ export class TemimApp {
         return true;
     }
 
+    // Test knots and shafts directly. A knot can extend beyond its parent sprite.
+    connectionEndpoint(x, y, touch = false) {
+        let nearest = null;
+        let distance = Infinity;
+        for (const owner of this.world.visibleParts) {
+            if (owner.type !== PartType.ROPE && owner.type !== PartType.BELT) continue;
+            if (!this.editor.canInspect(owner) || owner.appearance & Appearance.HIDDEN) continue;
+            const ends =
+                owner.type === PartType.BELT ? owner.belt : owner.ropes[0].connection?.parts;
+            if (!ends) continue;
+            for (const [end, id] of ends.entries()) {
+                const part = this.world.part(id);
+                if (!part || part.appearance & Appearance.HIDDEN) continue;
+                const box = this.sprites.selectionBounds(this.world, owner, end);
+                const dx = x - box.x - box.width / 2;
+                const dy = y - box.y - box.height / 2;
+                const padding = touch ? 6 : 1;
+                if (
+                    Math.abs(dx) > box.width / 2 + padding ||
+                    Math.abs(dy) > box.height / 2 + padding
+                )
+                    continue;
+                const d = Math.hypot(dx, dy);
+                if (d >= distance) continue;
+                nearest = { owner, end };
+                distance = d;
+            }
+        }
+        return nearest;
+    }
+
     connectionTarget(targets = this.connectionTargets()) {
         const connection = this.editor?.connection;
         if (!connection || !this.pointerInPlayfield()) return null;
@@ -376,7 +417,7 @@ export class TemimApp {
         const y = this.pointer.y + this.camera.y;
         const near = nearestConnectionTarget(targets, x, y);
         if (near) return near;
-        const part = this.sprites.hit(this.world, x, y, { connections: false });
+        const part = this.sprites.hit(this.world, x, y);
         if (!connection.accepts(part, x)) return null;
         const slot = connection.kind === PartType.ROPE ? connection.ropeSlot(part, x) : 0;
         return targets.find((target) => target.part === part && target.slot === slot) ?? null;
@@ -389,7 +430,7 @@ export class TemimApp {
     }
 
     pointerDown(event) {
-        if (this.puzzleListTouch || this.drawerDrag) return;
+        if (this.puzzleListTouch || this.placementDrag) return;
         this.audio.unlock();
         Object.assign(this.pointer, this.coordinates(event), { inside: true });
         this.canvas.focus();
@@ -496,9 +537,6 @@ export class TemimApp {
             this.placePendingPart(worldX, worldY);
             return;
         }
-        const part = this.sprites.hit(this.world, worldX, worldY, {
-            connections: !this.editor.connection,
-        });
         if (this.editor.drag) {
             this.editor.move(worldX, worldY);
             if (this.editor.endDrag()) this.persistMachine();
@@ -510,14 +548,15 @@ export class TemimApp {
             if (!this.editor.connection) this.persistMachine();
             return;
         }
-        if (
-            part &&
-            [PartType.ROPE, PartType.BELT].includes(part.type) &&
-            this.editor.editable(part)
-        ) {
-            this.editor.beginConnection(part.id);
+        const endpoint = this.connectionEndpoint(worldX, worldY, event.pointerType === 'touch');
+        if (endpoint) {
+            if (this.editor.beginConnection(endpoint.owner.id, endpoint.end)) {
+                this.hoveredPart = null;
+                this.beginPlacementDrag(event);
+            }
             return;
         }
+        const part = this.sprites.hit(this.world, worldX, worldY);
         if (part && this.editor.beginDrag(part.id, worldX, worldY)) {
             this.canvas.setPointerCapture(event.pointerId);
         } else if (!part) this.editor.selection = null;
@@ -685,7 +724,7 @@ export class TemimApp {
         }
         if (key === 'escape') {
             event.preventDefault();
-            if (this.drawerDrag) this.cancelDrawerDrag();
+            if (this.placementDrag) this.cancelPlacementDrag();
             else if (this.pendingPart) this.pendingPart = null;
             else if (
                 this.screen === Screen.MACHINE ||
@@ -867,6 +906,7 @@ export class TemimApp {
                 if (this.beginSimulation()) {
                     this.advanceSimulation();
                     // A manual step must display its completed state immediately.
+                    this.spriteAnimations.reset();
                     this.interpolation.capture(this.world);
                     if (!this.victory) this.playback = Playback.PAUSED;
                 }
@@ -1122,6 +1162,11 @@ export class TemimApp {
         this.draw();
     }
 
+    // Only the time between complete gameplay updates changes.
+    get playbackIntervalMs() {
+        return UPDATE_INTERVAL_MS / this.options.simulationSpeed;
+    }
+
     get smoothAnimations() {
         const saved = this.save.data.preferences.smoothAnimations;
         return typeof saved === 'boolean' ? saved : this.options.smoothAnimations === true;
@@ -1134,7 +1179,7 @@ export class TemimApp {
     }
 
     beginSimulation() {
-        this.cancelDrawerDrag();
+        this.cancelPlacementDrag();
         this.editor?.cancelConnection();
         if (this.editor?.drag && !this.editor.endDrag()) return false;
         if (this.screen !== Screen.MACHINE || !this.world) return false;
@@ -1142,6 +1187,7 @@ export class TemimApp {
         try {
             this.simulation = new Simulation(this.world, {
                 audio: this.audio,
+                playbackIntervalMs: this.playbackIntervalMs,
                 frameSize: (type, state) => {
                     const frame = this.resources.shape(type).frames[state];
                     return frame ? [frame.width, frame.height] : null;
@@ -1170,7 +1216,7 @@ export class TemimApp {
             if (!this.simulation.completed) return;
             // Start the delay at the winning update, retaining victory as physics continues.
             if (this.completionElapsedSeconds === null) this.completionElapsedSeconds = 0;
-            else this.completionElapsedSeconds += 1 / this.simulation.updatesPerSecond;
+            else this.completionElapsedSeconds += this.playbackIntervalMs / 1000;
             if (this.completionElapsedSeconds + 1e-9 >= this.options.completionDelaySeconds)
                 this.finishPuzzle();
         } catch (error) {
@@ -1217,10 +1263,11 @@ export class TemimApp {
     }
 
     stop() {
-        this.cancelDrawerDrag();
+        this.cancelPlacementDrag();
         this.editor?.cancelConnection();
         this.editor?.endResize(true);
         if (this.editor?.drag) this.editor.undo();
+        this.spriteAnimations.reset();
         this.simulation?.stop();
         this.simulation = null;
         this.interpolation = new MotionInterpolation();
@@ -1357,6 +1404,7 @@ export class TemimApp {
     }
 
     openDemonstration(index = 0) {
+        this.spriteAnimations.reset();
         this.demonstration = new Demonstration(
             this.resources,
             {
@@ -1409,7 +1457,8 @@ export class TemimApp {
             !this.suspended &&
             !document.hidden
         ) {
-            this.sceneAccumulator += Math.min(250, timestamp - this.lastFrame);
+            const elapsed = Math.min(250, timestamp - this.lastFrame);
+            this.sceneAccumulator += elapsed;
             const interval = 1000 / this.demonstration.updatesPerSecond;
             while (this.sceneAccumulator >= interval) {
                 this.demonstration.update();
@@ -1417,6 +1466,7 @@ export class TemimApp {
                 this.screen = this.demonstration.index ? Screen.CREDITS : Screen.TITLE;
                 this.sceneAccumulator -= interval;
             }
+            this.spriteAnimations.advance(this.demonstration.simulation, elapsed);
         }
         if (
             this.lastFrame !== null &&
@@ -1442,12 +1492,14 @@ export class TemimApp {
             !this.suspended &&
             !document.hidden
         ) {
-            this.accumulator += Math.min(250, timestamp - this.lastFrame);
-            const interval = 1000 / this.simulation.updatesPerSecond;
-            while (this.accumulator >= interval && this.playback === Playback.RUNNING) {
+            const elapsed = Math.min(250, timestamp - this.lastFrame);
+            this.accumulator += elapsed;
+            const interval = this.playbackIntervalMs;
+            while (this.accumulator + 1e-9 >= interval && this.playback === Playback.RUNNING) {
+                this.accumulator = Math.max(0, this.accumulator - interval);
                 this.advanceSimulation();
-                this.accumulator -= interval;
             }
+            this.spriteAnimations.advance(this.simulation, elapsed);
         }
         this.lastFrame = timestamp;
         this.draw();
@@ -1474,6 +1526,7 @@ export class TemimApp {
                 : this.sceneWorld;
             this.sprites.world(world, {
                 clip: { left: 0, top: 0, right: 640, bottom: 400 },
+                animations: this.spriteAnimations,
                 offsetX: this.demonstration.definition.camera.x,
                 offsetY: this.demonstration.definition.camera.y,
             });
@@ -1509,24 +1562,23 @@ export class TemimApp {
             });
         const world =
             this.smoothAnimations && this.playback !== Playback.STOPPED
-                ? this.interpolation.view(
-                      this.world,
-                      (this.accumulator * UPDATES_PER_SECOND) / 1000,
-                  )
+                ? this.interpolation.view(this.world, this.accumulator / this.playbackIntervalMs)
                 : this.world;
         this.sprites.world(world, {
+            animations: this.simulation ? this.spriteAnimations : null,
             clip: PLAYFIELD,
             offsetX: this.camera.x,
             offsetY: this.camera.y,
         });
+        const worldX = this.pointer.x + this.camera.x;
+        const worldY = this.pointer.y + this.camera.y;
+        const endpoint =
+            !connection && !this.editor.drag && this.playback === Playback.STOPPED
+                ? this.connectionEndpoint(worldX, worldY)
+                : null;
         const part = this.editor.drag
             ? this.world.part(this.editor.drag.id)
-            : this.sprites.hit(
-                  this.world,
-                  this.pointer.x + this.camera.x,
-                  this.pointer.y + this.camera.y,
-                  { connections: !this.editor.connection },
-              );
+            : (endpoint?.owner ?? this.sprites.hit(this.world, worldX, worldY));
         const targets = this.connectionTargets();
         const target = this.connectionTarget(targets);
         if (connection?.last && this.pointer.inside) {
@@ -1542,8 +1594,10 @@ export class TemimApp {
             this.context.beginPath();
             this.context.rect(8, 8, 560, 352);
             this.context.clip();
-            const startX = connection.last.x + point[0] - this.camera.x;
-            const startY = connection.last.y + point[1] - this.camera.y;
+            const origin = this.sprites.attachmentOrigin(connection.last);
+            const center = connection.kind === PartType.BELT ? connection.last.beltWidth / 2 : 0;
+            const startX = Math.round(origin.x + point[0] + center - this.camera.x);
+            const startY = Math.round(origin.y + point[1] + center - this.camera.y);
             const endX = Math.round(target ? target.x - this.camera.x : this.pointer.x);
             const endY = Math.round(target ? target.y - this.camera.y : this.pointer.y);
             this.sprites.connectionLine(startX, startY, endX, endY);
@@ -1551,10 +1605,13 @@ export class TemimApp {
         }
         this.ui.connectionTargets(connection, targets, target, this.camera);
         if (!this.pointer.inside && !this.editor.drag) this.hoveredPart = null;
-        if (part && this.editor.canInspect(part)) this.hoveredPart = part.id;
+        if (part && this.editor.canInspect(part)) {
+            this.hoveredPart = part.id;
+            this.hoveredEnd = endpoint?.end;
+        }
         const hovered = this.world.part(this.hoveredPart);
         if (hovered && this.pointer.inside && !this.editor.drag) {
-            const box = this.sprites.selectionBounds(this.world, hovered);
+            const box = this.sprites.selectionBounds(this.world, hovered, this.hoveredEnd);
             const x = this.pointer.x + this.camera.x;
             const y = this.pointer.y + this.camera.y;
             if (

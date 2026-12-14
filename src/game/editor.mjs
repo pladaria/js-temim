@@ -43,8 +43,8 @@ export class Editor {
         );
     }
 
-    checkpoint() {
-        this.history.push(this.world.snapshot());
+    checkpoint(snapshot = this.world.snapshot()) {
+        this.history.push(snapshot);
         if (this.history.length > HISTORY_LIMIT) this.history.shift();
         this.future.length = 0;
     }
@@ -230,11 +230,12 @@ export class Editor {
         this.resizing = null;
     }
 
-    beginConnection(id) {
+    beginConnection(id, end = 1) {
         this.connection?.cancel();
         const part = this.world.part(id);
         if (!part || ![PartType.BELT, PartType.ROPE].includes(part.type)) return false;
-        this.connection = new ConnectionEditor(this, part);
+        if (part.group !== 'inventory' && !this.editable(part)) return false;
+        this.connection = new ConnectionEditor(this, part, end);
         this.selection = part.id;
         return true;
     }

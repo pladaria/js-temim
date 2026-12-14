@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { SpriteAnimations } from '../src/graphics/sprite-animations.mjs';
 import { MotionInterpolation } from '../src/graphics/motion-interpolation.mjs';
 import { World } from '../src/game/world.mjs';
 import { Simulation } from '../src/game/simulation.mjs';
@@ -164,59 +165,72 @@ test('Smooth animations migrates old preferences without changing progress or ma
     assert.equal(save.data.preferences.smoothAnimations, true);
 });
 
-test('60 display frames consume only 18 original physics updates and preserve the trajectory', () => {
-    const previousDocument = globalThis.document,
-        previousRAF = globalThis.requestAnimationFrame;
-    globalThis.document = { hidden: false };
-    globalThis.requestAnimationFrame = () => 0;
-    try {
-        const positions = [];
-        const world = machine([createPart(T.BASKETBALL, 0, 100, 100)]);
-        const simulation = new Simulation(world);
-        simulation.body(0).velocityX = 1024;
-        const interpolation = new MotionInterpolation();
-        const app = Object.assign(Object.create(TemimApp.prototype), {
-            options: configuration,
-            save: { data: { preferences: {} } },
-            world,
-            simulation,
-            interpolation,
-            screen: Screen.MACHINE,
-            playback: Playback.RUNNING,
-            lastFrame: 0,
-            accumulator: 0,
-            completionElapsedSeconds: null,
-            audio: { stopLoopEffects() {} },
-            updateButtonRepeat() {},
-            draw() {
-                const view = interpolation.view(
-                    world,
-                    (this.accumulator * UPDATES_PER_SECOND) / 1000,
-                );
-                positions.push(view.part(0).x);
-            },
-        });
-        for (let frame = 1; frame <= 60; frame++) app.frame((frame * 1000) / 60);
-        assert.equal(world.ticks, 18);
-        assert.ok(new Set(positions).size > 40, 'Rendering must move between physics updates');
-        assert.ok(positions.some((x) => !Number.isInteger(x)));
-        const reference = new Simulation(machine([createPart(T.BASKETBALL, 0, 100, 100)]));
-        reference.body(0).velocityX = 1024;
-        for (let tick = 0; tick < 18; tick++) reference.update();
-        assert.deepEqual(world.parts, reference.world.parts);
-        const before = world.snapshot();
-        app.setSmoothAnimations = TemimApp.prototype.setSmoothAnimations;
-        app.save.write = () => true;
-        app.setSmoothAnimations(false);
-        assert.equal(app.simulation, simulation);
-        assert.deepEqual(world.parts, before);
-        assert.equal(simulation.updatesPerSecond, UPDATES_PER_SECOND);
-    } finally {
-        if (previousDocument === undefined) delete globalThis.document;
-        else globalThis.document = previousDocument;
-        if (previousRAF === undefined) delete globalThis.requestAnimationFrame;
-        else globalThis.requestAnimationFrame = previousRAF;
-    }
+for (const [speed, ticks] of [
+    [1, 18],
+    [1.1, 20],
+    [1.65, 30],
+]) {
+    test(`One second at ${speed}x plays ${ticks} native updates with the same trajectory`, () => {
+        const previousDocument = globalThis.document,
+            previousRAF = globalThis.requestAnimationFrame;
+        globalThis.document = { hidden: false };
+        globalThis.requestAnimationFrame = () => 0;
+        try {
+            const positions = [];
+            const world = machine([createPart(T.BASKETBALL, 0, 100, 100)]);
+            const simulation = new Simulation(world);
+            // One pixel per step gives fractional positions at two and three draws per tick.
+            simulation.body(0).velocityX = 512;
+            const interpolation = new MotionInterpolation();
+            const app = Object.assign(Object.create(TemimApp.prototype), {
+                options: { ...configuration, simulationSpeed: speed },
+                save: { data: { preferences: {} } },
+                world,
+                simulation,
+                interpolation,
+                screen: Screen.MACHINE,
+                spriteAnimations: new SpriteAnimations(15),
+                playback: Playback.RUNNING,
+                lastFrame: 0,
+                accumulator: 0,
+                completionElapsedSeconds: null,
+                audio: { stopLoopEffects() {} },
+                updateButtonRepeat() {},
+                draw() {
+                    const view = interpolation.view(
+                        world,
+                        this.accumulator / this.playbackIntervalMs,
+                    );
+                    positions.push(view.part(0).x);
+                },
+            });
+            for (let frame = 1; frame <= 60; frame++) app.frame((frame * 1000) / 60);
+            assert.equal(world.ticks, ticks);
+            assert.ok(new Set(positions).size > 40, 'Rendering must move between physics updates');
+            assert.ok(positions.some((x) => !Number.isInteger(x)));
+            const reference = new Simulation(machine([createPart(T.BASKETBALL, 0, 100, 100)]));
+            reference.body(0).velocityX = 512;
+            for (let tick = 0; tick < ticks; tick++) reference.update();
+            assert.deepEqual(world.parts, reference.world.parts);
+            const before = world.snapshot();
+            app.setSmoothAnimations = TemimApp.prototype.setSmoothAnimations;
+            app.save.write = () => true;
+            app.setSmoothAnimations(false);
+            assert.equal(app.simulation, simulation);
+            assert.deepEqual(world.parts, before);
+            assert.equal(simulation.updatesPerSecond, UPDATES_PER_SECOND);
+        } finally {
+            if (previousDocument === undefined) delete globalThis.document;
+            else globalThis.document = previousDocument;
+            if (previousRAF === undefined) delete globalThis.requestAnimationFrame;
+            else globalThis.requestAnimationFrame = previousRAF;
+        }
+    });
+}
+
+test('invalid playback speeds are rejected before creating the canvas', () => {
+    for (const simulationSpeed of [0, -1, NaN, Infinity, 11, '1'])
+        assert.throws(() => new TemimApp(null, { simulationSpeed }), /simulationSpeed/);
 });
 
 test('manual stepping displays the completed native update immediately while paused', () => {
@@ -229,6 +243,7 @@ test('manual stepping displays the completed native update immediately while pau
         simulation,
         interpolation,
         screen: Screen.MACHINE,
+        spriteAnimations: new SpriteAnimations(15),
         playback: Playback.PAUSED,
         accumulator: 0,
         victory: null,

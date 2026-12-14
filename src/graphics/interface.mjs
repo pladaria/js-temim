@@ -383,7 +383,7 @@ export class InterfaceRenderer {
         this.clip(PLAYFIELD.left, PLAYFIELD.top, 560, 352, () => {
             for (const target of targets) {
                 const active = target === hovered;
-                if (connection.first && !active) continue;
+                if (connection.first && !connection.reconnecting && !active) continue;
                 const x = target.x - camera.x;
                 const y = target.y - camera.y;
                 this.context.beginPath();
@@ -723,7 +723,7 @@ export class InterfaceRenderer {
 
     handles(app, part) {
         if (!app.editor.canInspect(part)) return;
-        const box = this.sprites.selectionBounds(app.world, part);
+        const box = this.sprites.selectionBounds(app.world, part, app.hoveredEnd);
         const left = Math.max(8, box.x - app.camera.x);
         const top = Math.max(8, box.y - app.camera.y);
         const right = Math.min(566, box.x - app.camera.x + box.width - 1);

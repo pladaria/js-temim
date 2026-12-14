@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { TemimApp, Playback } from '../src/app.mjs';
 import { configuration } from '../src/configuration.mjs';
+import { SpriteAnimations } from '../src/graphics/sprite-animations.mjs';
 import { MotionInterpolation } from '../src/graphics/motion-interpolation.mjs';
 import { RenderedSimulation } from './helpers/rendered-simulation.mjs';
 import { RenderMode } from './helpers/rendered-simulation.mjs';
@@ -18,11 +19,12 @@ function harness(mode, delay = configuration.completionDelaySeconds) {
     });
     const events = [];
     const app = Object.assign(Object.create(TemimApp.prototype), {
-        options: { completionDelaySeconds: delay },
+        options: { ...configuration, completionDelaySeconds: delay },
         world,
         simulation: new RenderedSimulation(world, { renderMode: mode }),
         completionElapsedSeconds: null,
         interpolation: new MotionInterpolation(),
+        spriteAnimations: new SpriteAnimations(15),
         playback: Playback.RUNNING,
         victory: null,
         resources: { passwords: ['ROBOT'] },
@@ -45,7 +47,7 @@ test('victory honors the configured delay with moving physics in both rendering 
     for (const mode of Object.values(RenderMode)) {
         const { app, events } = harness(mode);
         const delay = app.options.completionDelaySeconds;
-        const steps = Math.ceil(delay * app.simulation.updatesPerSecond - 1e-9);
+        const steps = Math.ceil((delay * 1000) / app.playbackIntervalMs - 1e-9);
         reachGoal(app);
         if (delay === 0) {
             assert.equal(app.victory.summary, true);
@@ -74,6 +76,7 @@ test('victory honors the configured delay with moving physics in both rendering 
 
 test('the delay accepts fractional seconds and zero restores immediate completion', () => {
     const { app } = harness(RenderMode.SMOOTH, 0.25);
+    app.options.simulationSpeed = 1.1;
     reachGoal(app);
     for (let step = 0; step < 4; step++) app.advanceSimulation();
     assert.equal(app.victory, null);

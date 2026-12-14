@@ -20,7 +20,7 @@ import { Ropes } from './ropes.mjs';
 import { BEHAVIORS } from './behaviors/index.mjs';
 import { insertPart } from './ordering.mjs';
 import { ExtraEffect } from '../data/extra-audio.mjs';
-import { UPDATES_PER_SECOND } from './timing.mjs';
+import { UPDATE_INTERVAL_MS, UPDATES_PER_SECOND } from './timing.mjs';
 
 // Impact speeds use pixels per original update, in the engine's fixed-point units.
 const MIN_IMPACT_SOUND_SPEED = POSITION_SCALE * 2;
@@ -205,7 +205,9 @@ export class Simulation {
     }
 
     get soundTime() {
-        return (this.world.ticks + 1) / this.updatesPerSecond;
+        // Schedule effects in playback time so changing speed cannot queue stops seconds ahead.
+        const interval = this.options.playbackIntervalMs ?? UPDATE_INTERVAL_MS;
+        return ((this.world.ticks + 1) * interval) / 1000;
     }
 
     sound(id, options) {
